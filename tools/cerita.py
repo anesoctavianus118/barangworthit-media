@@ -1,0 +1,323 @@
+#!/usr/bin/env python3
+"""Mesin video gaya "cerita 2D" barangworthit (1080x1920, 30 fps).
+
+Ciri: ruangan malam 2D (dinding biru tua, jendela & bulan, lampu gantung dengan sorot cahaya),
+tokoh kepala bulat hitam dengan ekspresi, judul besar Anton kuning di atas, dan subtitle
+per kata: satu potongan kalimat tampil, kata yang sedang "dibaca" menyala oranye.
+
+Pakai sebagai modul:
+    from cerita import *
+    SUBS = [("Tiap mau berangkat,", 0.3, 2.2), ...]          # potongan subtitle + waktunya
+    def scene(t): return svg_isi                              # tokoh & properti pada detik t
+    render(scene, durasi, SUBS, titles, "out.mp4")
+Lihat contoh_cerita.py untuk contoh lengkap.
+"""
+import math, subprocess, sys
+
+W, H, FPS = 1080, 1920, 30
+FLOOR_Y = 1330            # batas dinding/lantai (belakang)
+STAGE_Y = 1470            # kaki tokoh berdiri di sini
+YELLOW, ORANGE, WHITE = "#ffd34d", "#ffa13d", "#ffffff"
+
+def clamp(x, a=0.0, b=1.0): return max(a, min(b, x))
+def ease_out(t): t = clamp(t); return 1 - (1 - t) ** 3
+def ease_io(t): t = clamp(t); return 3 * t * t - 2 * t * t * t
+def ease_back(t, s=1.8): t = clamp(t) - 1; return t * t * ((s + 1) * t + s) + 1
+def prog(t, a, d): return clamp((t - a) / d)
+def lerp(a, b, k): return a + (b - a) * k
+def esc(s): return s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+def rad(d): return math.radians(d)
+
+DEFS = '''<defs>
+<linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#141b44"/><stop offset="1" stop-color="#2b377a"/></linearGradient>
+<linearGradient id="wallm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fb7e8"/><stop offset="1" stop-color="#c9dcf2"/></linearGradient>
+<linearGradient id="floor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#161c40"/><stop offset="1" stop-color="#0b0f26"/></linearGradient>
+<linearGradient id="floorm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7f8fb4"/><stop offset="1" stop-color="#5d6a8c"/></linearGradient>
+<linearGradient id="cone" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe7a3" stop-opacity=".42"/><stop offset="1" stop-color="#ffe7a3" stop-opacity="0.03"/></linearGradient>
+<radialGradient id="pool" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffe7a3" stop-opacity=".28"/><stop offset="1" stop-color="#ffe7a3" stop-opacity="0"/></radialGradient>
+<radialGradient id="vig" cx=".5" cy=".46" r=".75"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".65"/></radialGradient>
+<radialGradient id="halo" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffd34d" stop-opacity=".55"/><stop offset="1" stop-color="#ffd34d" stop-opacity="0"/></radialGradient>
+<linearGradient id="capfade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".55"/></linearGradient>
+</defs>'''
+
+# ---------------------------------------------------------------- ruangan
+def room(t, morning=0.0, lamp_on=1.0, door=0.0, clock=None):
+    """Latar ruangan. morning 0..1 = malam→pagi, door 0..1 = pintu muncul, clock = jam (desimal) atau None."""
+    s = [f'<rect width="{W}" height="{H}" fill="url(#wall)"/>']
+    if morning > 0:
+        s.append(f'<rect width="{W}" height="{H}" fill="url(#wallm)" opacity="{morning*0.55:.3f}"/>')
+    # list dinding
+    s.append(f'<rect x="0" y="{FLOOR_Y-18}" width="{W}" height="18" fill="#10163a"/>')
+    s.append(f'<rect x="0" y="{FLOOR_Y}" width="{W}" height="{H-FLOOR_Y}" fill="url(#floor)"/>')
+    if morning > 0:
+        s.append(f'<rect x="0" y="{FLOOR_Y}" width="{W}" height="{H-FLOOR_Y}" fill="url(#floorm)" opacity="{morning*0.45:.3f}"/>')
+    # papan lantai
+    for i in range(1, 6):
+        y = FLOOR_Y + i * i * 22
+        s.append(f'<line x1="0" y1="{y}" x2="{W}" y2="{y}" stroke="#000" stroke-opacity=".18" stroke-width="3"/>')
+    # jendela
+    wx, wy, ww, wh = 90, 700, 250, 300
+    sky = "#26336e" if morning < .5 else "#9ccaf5"
+    s.append(f'<rect x="{wx-14}" y="{wy-14}" width="{ww+28}" height="{wh+28}" rx="8" fill="#0d1230"/>')
+    s.append(f'<rect x="{wx}" y="{wy}" width="{ww}" height="{wh}" fill="#22306a"/>')
+    if morning > 0:
+        s.append(f'<rect x="{wx}" y="{wy}" width="{ww}" height="{wh}" fill="#a9d4ff" opacity="{morning:.3f}"/>')
+    if morning < 1:
+        s.append(f'<circle cx="{wx+75}" cy="{wy+80}" r="34" fill="#f4f1e0" opacity="{1-morning:.3f}"/>')
+        for i, (sx, sy) in enumerate([(170, 60), (210, 150), (60, 200), (190, 240)]):
+            tw = 0.5 + 0.5 * math.sin(t * 3 + i * 1.7)
+            s.append(f'<circle cx="{wx+sx}" cy="{wy+sy}" r="{2.5+tw*1.5:.1f}" fill="#fff" opacity="{(1-morning)*(.4+.6*tw):.2f}"/>')
+    if morning > 0:
+        sy = wy + 210 - 120 * morning
+        s.append(f'<circle cx="{wx+175}" cy="{sy:.1f}" r="40" fill="#ffd36b" opacity="{morning:.3f}"/>')
+    s.append(f'<rect x="{wx+ww/2-6}" y="{wy}" width="12" height="{wh}" fill="#0d1230"/>')
+    s.append(f'<rect x="{wx}" y="{wy+wh/2-6}" width="{ww}" height="12" fill="#0d1230"/>')
+    # sinar pagi masuk lewat jendela
+    if morning > 0:
+        s.append(f'<polygon points="{wx},{wy} {wx+ww},{wy} {wx+ww+330},{FLOOR_Y+260} {wx+90},{FLOOR_Y+260}" fill="#fff6c9" opacity="{morning*0.22:.3f}"/>')
+    # bingkai poster kanan
+    s.append('<rect x="760" y="730" width="170" height="120" rx="6" fill="#0d1230"/><rect x="774" y="744" width="142" height="92" fill="#33418a"/>'
+             '<path d="M806 812 L835 776 L860 802 L876 786 L900 812 Z" fill="#4e60b5"/><circle cx="890" cy="766" r="9" fill="#6f80d0"/>')
+    # jam dinding
+    if clock is not None:
+        cx, cy = 845, 640
+        s.append(f'<circle cx="{cx}" cy="{cy}" r="58" fill="#0d1230"/><circle cx="{cx}" cy="{cy}" r="48" fill="#e9ecf7"/>')
+        for k in range(12):
+            a = rad(k * 30)
+            s.append(f'<line x1="{cx+38*math.sin(a):.1f}" y1="{cy-38*math.cos(a):.1f}" x2="{cx+44*math.sin(a):.1f}" y2="{cy-44*math.cos(a):.1f}" stroke="#2b377a" stroke-width="4"/>')
+        ah, am = rad((clock % 12) * 30), rad((clock % 1) * 360)
+        s.append(f'<line x1="{cx}" y1="{cy}" x2="{cx+24*math.sin(ah):.1f}" y2="{cy-24*math.cos(ah):.1f}" stroke="#111" stroke-width="7" stroke-linecap="round"/>')
+        s.append(f'<line x1="{cx}" y1="{cy}" x2="{cx+38*math.sin(am):.1f}" y2="{cy-38*math.cos(am):.1f}" stroke="#e5484d" stroke-width="4" stroke-linecap="round"/>')
+        s.append(f'<circle cx="{cx}" cy="{cy}" r="5" fill="#111"/>')
+    # pintu
+    if door > 0:
+        k = ease_out(door)
+        dx = lerp(80, 0, k)
+        s.append(f'<g opacity="{k:.3f}" transform="translate({dx:.1f},0)">'
+                 f'<rect x="808" y="{FLOOR_Y-470}" width="230" height="470" fill="#0d1230"/>'
+                 f'<rect x="822" y="{FLOOR_Y-456}" width="202" height="456" fill="#5a3b2a"/>'
+                 f'<rect x="846" y="{FLOOR_Y-430}" width="154" height="170" rx="6" fill="#4a3022"/>'
+                 f'<rect x="846" y="{FLOOR_Y-230}" width="154" height="190" rx="6" fill="#4a3022"/>'
+                 f'<circle cx="842" cy="{FLOOR_Y-235}" r="11" fill="#e8c060"/></g>')
+    # lampu gantung + sorot cahaya
+    lx, ly = 540, 600
+    sway = 6 * math.sin(t * 1.3)
+    on = lamp_on * (0.93 + 0.07 * math.sin(t * 13) * math.sin(t * 7.1))
+    s.append(f'<line x1="{lx}" y1="0" x2="{lx+sway:.1f}" y2="{ly-40}" stroke="#0a0e24" stroke-width="5"/>')
+    if on > 0.02:
+        s.append(f'<polygon points="{lx+sway-62:.1f},{ly} {lx+sway+62:.1f},{ly} {lx+330},{STAGE_Y+30} {lx-330},{STAGE_Y+30}" fill="url(#cone)" opacity="{on:.3f}"/>')
+        s.append(f'<ellipse cx="{lx}" cy="{STAGE_Y+10}" rx="380" ry="90" fill="url(#pool)" opacity="{on:.3f}"/>')
+        for i in range(14):  # debu melayang di sorot cahaya
+            ph = i * 2.399
+            px = lx + math.sin(ph * 3.1 + t * 0.35) * (80 + 18 * i)
+            py = ly + 80 + ((i * 97 + t * 28) % 760)
+            spread = (py - ly) / (STAGE_Y - ly) * 300 + 50
+            if abs(px - lx) < spread:
+                s.append(f'<circle cx="{px:.1f}" cy="{py:.1f}" r="{2+(i%3)}" fill="#fff3c4" opacity="{on*0.45:.2f}"/>')
+    s.append(f'<path d="M{lx+sway-62:.1f} {ly} L{lx+sway-26:.1f} {ly-44} L{lx+sway+26:.1f} {ly-44} L{lx+sway+62:.1f} {ly} Z" fill="#0d1230"/>')
+    s.append(f'<ellipse cx="{lx+sway:.1f}" cy="{ly+4}" rx="22" ry="10" fill="#fff0b8" opacity="{max(on,0.15):.3f}"/>')
+    return "".join(s)
+
+# ---------------------------------------------------------------- tokoh
+def person(x, y=STAGE_Y, s=1.0, shirt="#2fd4a7", cap="#2fd4a7", la=(8, 10), ra=(-8, -10), ll=4, rl=-4,
+           look=0.0, mood="normal", blink=0.0, tilt=0.0, bob=0.0, flip=False):
+    """Tokoh kepala bulat. la/ra = (sudut lengan atas, tekukan siku) derajat; 0 = lurus ke bawah,
+    + = ke kanan layar. ll/rl = sudut kaki. look -1..1 arah mata. mood: normal|worried|happy|shock|think.
+    Mengembalikan (svg, {"L": (x,y), "R": (x,y)}) posisi tangan di layar."""
+    f = -1 if flip else 1
+    hipY, shY, headY, r = -250 + bob, -470 + bob, -572 + bob, 80
+    hands, g = {}, []
+    def P(px, py): return (x + f * px * s, y + py * s)
+    # kaki
+    for hx, a in ((-26, ll), (26, rl)):
+        ex, ey = hx + 250 * math.sin(rad(a)), hipY + 250 * math.cos(rad(a))
+        g.append(f'<line x1="{hx}" y1="{hipY}" x2="{ex:.1f}" y2="{ey:.1f}" stroke="#0a0a12" stroke-width="24" stroke-linecap="round"/>')
+        g.append(f'<ellipse cx="{ex+10:.1f}" cy="{ey+4:.1f}" rx="26" ry="13" fill="#0a0a12"/>')
+    # celana pendek & badan
+    g.append(f'<path d="M-54 {hipY-20} L54 {hipY-20} L58 {hipY+40} L6 {hipY+40} L0 {hipY+10} L-6 {hipY+40} L-58 {hipY+40} Z" fill="#1d2340"/>')
+    g.append(f'<rect x="-62" y="{shY}" width="124" height="{hipY-shY+8}" rx="34" fill="{shirt}"/>')
+    g.append(f'<rect x="-62" y="{hipY-40}" width="124" height="30" fill="#000" opacity=".12"/>')
+    g.append(f'<rect x="-14" y="{shY-26}" width="28" height="34" fill="#0a0a12"/>')
+    # lengan
+    for side, (a1, a2), key in ((-1, la, "L"), (1, ra, "R")):
+        sx, sy = side * 56, shY + 30
+        ex, ey = sx + 118 * math.sin(rad(a1)), sy + 118 * math.cos(rad(a1))
+        hx, hy = ex + 112 * math.sin(rad(a1 + a2)), ey + 112 * math.cos(rad(a1 + a2))
+        g.append(f'<line x1="{ex:.1f}" y1="{ey:.1f}" x2="{hx:.1f}" y2="{hy:.1f}" stroke="#0a0a12" stroke-width="20" stroke-linecap="round"/>')
+        g.append(f'<line x1="{sx}" y1="{sy}" x2="{ex:.1f}" y2="{ey:.1f}" stroke="{shirt}" stroke-width="34" stroke-linecap="round"/>')
+        g.append(f'<circle cx="{hx:.1f}" cy="{hy:.1f}" r="15" fill="#0a0a12"/>')
+        hands[key if not flip else ("R" if key == "L" else "L")] = P(hx, hy)
+    # kepala
+    lx = look * 20
+    h = [f'<circle cx="0" cy="0" r="{r}" fill="#0a0a12"/>']
+    if cap:
+        h.append(f'<path d="M-78 -18 Q-80 -92 0 -94 Q80 -92 78 -18 Z" fill="{cap}"/><rect x="-82" y="-26" width="164" height="18" rx="9" fill="{cap}"/>'
+                 f'<rect x="-82" y="-26" width="164" height="18" rx="9" fill="#000" opacity=".18"/><circle cx="0" cy="-96" r="12" fill="{cap}"/>')
+    ey, eh = 14, max(0.08, 1 - blink)
+    if mood == "happy":
+        for ex in (-28, 28):
+            h.append(f'<path d="M{ex+lx-15} {ey+6} Q{ex+lx} {ey-14} {ex+lx+15} {ey+6}" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round"/>')
+        h.append(f'<path d="M{lx-20} 42 Q{lx} 62 {lx+20} 42" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round"/>')
+    else:
+        big = 1.25 if mood == "shock" else 1.0
+        for ex in (-28, 28):
+            h.append(f'<ellipse cx="{ex+lx:.1f}" cy="{ey}" rx="{16*big:.1f}" ry="{20*big*eh:.1f}" fill="#fff"/>')
+            if eh > 0.3:
+                pr = 6 if mood == "shock" else 9
+                h.append(f'<circle cx="{ex+lx*1.35:.1f}" cy="{ey+3}" r="{pr}" fill="#0a0a12"/>')
+        if mood == "worried":
+            h.append(f'<line x1="{lx-46}" y1="{ey-22}" x2="{lx-14}" y2="{ey-32}" stroke="#fff" stroke-width="6" stroke-linecap="round"/>'
+                     f'<line x1="{lx+46}" y1="{ey-22}" x2="{lx+14}" y2="{ey-32}" stroke="#fff" stroke-width="6" stroke-linecap="round"/>'
+                     f'<path d="M{lx-16} 52 Q{lx-8} 44 {lx} 52 Q{lx+8} 60 {lx+16} 52" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/>')
+        elif mood == "shock":
+            h.append(f'<ellipse cx="{lx}" cy="52" rx="10" ry="13" fill="#fff"/>'
+                     f'<line x1="{lx-48}" y1="{ey-36}" x2="{lx-14}" y2="{ey-38}" stroke="#fff" stroke-width="6" stroke-linecap="round"/>'
+                     f'<line x1="{lx+48}" y1="{ey-36}" x2="{lx+14}" y2="{ey-38}" stroke="#fff" stroke-width="6" stroke-linecap="round"/>')
+        elif mood == "think":
+            h.append(f'<line x1="{lx-44}" y1="{ey-26}" x2="{lx-14}" y2="{ey-26}" stroke="#fff" stroke-width="6" stroke-linecap="round"/>'
+                     f'<line x1="{lx+44}" y1="{ey-34}" x2="{lx+14}" y2="{ey-24}" stroke="#fff" stroke-width="6" stroke-linecap="round"/>'
+                     f'<line x1="{lx-10}" y1="50" x2="{lx+14}" y2="46" stroke="#fff" stroke-width="5" stroke-linecap="round"/>')
+        else:
+            h.append(f'<path d="M{lx-14} 46 Q{lx} 54 {lx+14} 46" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/>')
+    g.append(f'<g transform="translate(0,{headY-8}) rotate({tilt:.2f}) scale(1.14)">{"".join(h)}</g>')
+    sx = f * s
+    svg = f'<ellipse cx="{x:.1f}" cy="{y+6:.1f}" rx="{120*s:.1f}" ry="{20*s:.1f}" fill="#000" opacity=".35"/>' \
+          f'<g transform="translate({x:.1f},{y:.1f}) scale({sx:.3f},{s:.3f})">{"".join(g)}</g>'
+    return svg, hands
+
+def walk(t, speed=2.2, amp=22):
+    """Pose jalan: (ll, rl, la, ra, bob)."""
+    p = math.sin(t * speed * math.pi)
+    return amp * p, -amp * p, (-amp * p * 0.8, 12), (amp * p * 0.8, -12), -abs(math.cos(t * speed * math.pi)) * 8
+
+# ---------------------------------------------------------------- properti & efek
+def pop_scale(t, start, dur=0.35): return ease_back(prog(t, start, dur)) if t >= start else 0.0
+
+def at(x, y, sc, inner, rot=0):
+    if sc <= 0.001: return ""
+    return f'<g transform="translate({x:.1f},{y:.1f}) rotate({rot:.1f}) scale({sc:.3f})">{inner}</g>'
+
+def qmark(x, y, t, start):
+    sc = pop_scale(t, start)
+    wob = 8 * math.sin((t - start) * 6)
+    return at(x, y - 20 * ease_out(prog(t, start, .6)), sc,
+              '<text x="0" y="0" text-anchor="middle" font-family="Anton" font-size="110" fill="#ffd34d" stroke="#0a0a12" stroke-width="8" paint-order="stroke">?</text>', wob)
+
+def sweat(x, y, t, start):
+    k = prog(t, start, .9)
+    if k <= 0 or k >= 1: return ""
+    return f'<path transform="translate({x},{y+60*k:.1f})" d="M0 -22 Q16 2 0 12 Q-16 2 0 -22 Z" fill="#8fd3ff" opacity="{1-k:.2f}"/>'
+
+def sparkle(x, y, t, start, size=30):
+    sc = pop_scale(t, start) * (0.8 + 0.2 * math.sin((t - start) * 8))
+    d = f"M0 {-size} Q{size*.18} {-size*.18} {size} 0 Q{size*.18} {size*.18} 0 {size} Q{-size*.18} {size*.18} {-size} 0 Q{-size*.18} {-size*.18} 0 {-size} Z"
+    return at(x, y, sc, f'<path d="{d}" fill="#fff3b0"/>', (t - start) * 40)
+
+def check(x, y, t, start, r=46):
+    sc = pop_scale(t, start)
+    return at(x, y, sc, f'<circle r="{r}" fill="#2fd4a7"/><path d="M{-r*.45:.1f} 0 L{-r*.1:.1f} {r*.35:.1f} L{r*.5:.1f} {-r*.35:.1f}" stroke="#fff" stroke-width="{r*.2:.1f}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>')
+
+KEYS = ('<g><circle cx="0" cy="0" r="16" fill="none" stroke="#ffd34d" stroke-width="7"/>'
+        '<path d="M12 8 L44 30 M32 22 L38 14 M40 27 L46 20" stroke="#ffd34d" stroke-width="7" stroke-linecap="round"/>'
+        '<path d="M-6 14 L-14 50 M-14 50 L-6 48" stroke="#cfd6e6" stroke-width="7" stroke-linecap="round" fill="none"/></g>')
+WALLET = '<g><rect x="-34" y="-22" width="68" height="46" rx="8" fill="#8a5a3c"/><rect x="6" y="-8" width="30" height="18" rx="6" fill="#6b4329"/><circle cx="24" cy="1" r="4" fill="#e8c060"/></g>'
+PHONE = '<g><rect x="-20" y="-36" width="40" height="72" rx="8" fill="#0a0a12"/><rect x="-15" y="-28" width="30" height="54" rx="4" fill="#4e7dff"/></g>'
+def bowl(x, y, glow=0.0):
+    s = ""
+    if glow > 0: s += f'<ellipse cx="{x}" cy="{y-10}" rx="{150*glow:.1f}" ry="{70*glow:.1f}" fill="url(#halo)"/>'
+    return s + (f'<path d="M{x-80} {y-28} Q{x} {y+40} {x+80} {y-28} Z" fill="#c98a4b"/>'
+                f'<ellipse cx="{x}" cy="{y-28}" rx="80" ry="16" fill="#8a5a2c"/><ellipse cx="{x}" cy="{y-30}" rx="70" ry="11" fill="#6e4520"/>')
+def shelf(x, y):
+    return (f'<rect x="{x-110}" y="{y}" width="220" height="22" rx="6" fill="#6a4630"/>'
+            f'<rect x="{x-96}" y="{y+22}" width="16" height="{FLOOR_Y-y-22}" fill="#4f3322"/><rect x="{x+80}" y="{y+22}" width="16" height="{FLOOR_Y-y-22}" fill="#4f3322"/>')
+
+def fly(t, start, dur, p0, p1, h=160):
+    """Posisi benda yang dilempar melengkung dari p0 ke p1."""
+    k = ease_io(prog(t, start, dur))
+    return lerp(p0[0], p1[0], k), lerp(p0[1], p1[1], k) - h * 4 * k * (1 - k), k
+
+# ---------------------------------------------------------------- judul & subtitle
+def title(t, small, big, start, end=None, y=250):
+    """Judul atas: baris kecil putih + 1–2 baris besar Anton kuning."""
+    a = ease_out(prog(t, start, .45)) * (1 - (ease_out(prog(t, end, .3)) if end else 0))
+    if a <= 0.01: return ""
+    sc = 0.9 + 0.1 * ease_back(prog(t, start, .5))
+    out = f'<g opacity="{a:.3f}" transform="translate(540,{y}) scale({sc:.3f}) translate(-540,{-y})">'
+    out += f'<text x="540" y="{y}" text-anchor="middle" font-family="Inter" font-weight="800" font-size="40" letter-spacing="6" fill="#e9ecff">{esc(small)}</text>'
+    for i, line in enumerate(big):
+        fs = min(122, int(900 / (0.47 * max(len(l) for l in big))))
+        out += (f'<text x="540" y="{y+126+i*130}" text-anchor="middle" font-family="Anton" font-size="{fs}" fill="{YELLOW}" '
+                f'stroke="#0a0a12" stroke-width="10" paint-order="stroke">{esc(line)}</text>')
+    return out + "</g>"
+
+def _wrap(words, n=20):
+    rows, cur = [], []
+    for w in words:
+        if cur and len(" ".join(cur + [w])) > n: rows.append(cur); cur = [w]
+        else: cur.append(w)
+    rows.append(cur); return rows
+
+def word_times(text, start, end):
+    """Waktu mulai tiap kata (dibagi menurut panjang kata)."""
+    words = text.split()
+    wts = [len(w) + 2 for w in words]
+    span = (end - start - 0.15)
+    out, acc = [], start
+    for w in wts:
+        out.append(acc); acc += span * w / sum(wts)
+    return words, out
+
+def subtitle(t, chunks, y=1640):
+    """chunks: [(teks, mulai, selesai)]. Kata aktif menyala oranye (dan sedikit membesar)."""
+    for c in chunks:
+        text, a, b = c[:3]
+        if a <= t < b:
+            # 5 kolom = (teks, tampil_mulai, tampil_selesai, bicara_mulai, bicara_selesai) dari suara narator
+            words, times = word_times(text, c[3], c[4] + 0.15) if len(c) == 5 else word_times(text, a, b)
+            idx = max((i for i, tt in enumerate(times) if tt <= t), default=0)
+            rows = _wrap(words)
+            sc = 0.9 + 0.1 * ease_back(prog(t, a, .25))
+            op = ease_out(prog(t, a, .12)) * (1 - prog(t, b - 0.08, .08))
+            out = f'<g opacity="{op:.3f}" transform="translate(540,{y}) scale({sc:.3f}) translate(-540,{-y})">'
+            k = 0
+            for r, row in enumerate(rows):
+                yy = y + r * 84 - (len(rows) - 1) * 42
+                spans = []
+                for w in row:
+                    col = ORANGE if k == idx else WHITE
+                    spans.append(f'<tspan fill="{col}">{esc(w)}</tspan>')
+                    k += 1
+                out += (f'<text x="540" y="{yy}" xml:space="preserve" text-anchor="middle" font-family="Inter" font-weight="800" font-size="70" '
+                        f'stroke="#0a0a12" stroke-width="12" stroke-linejoin="round" paint-order="stroke">{" ".join(spans)}</text>')
+            return out + "</g>"
+    return ""
+
+# ---------------------------------------------------------------- render
+def compose(scene, t, chunks, titles, dips=()):
+    body = scene(t)
+    top = "".join(title(t, *tt) for tt in titles)
+    dip = 0.0
+    for d in dips:
+        dip = max(dip, 1 - abs(t - d) / 0.18) if abs(t - d) < 0.18 else dip
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">{DEFS}{body}'
+            f'<rect width="{W}" height="{H}" fill="url(#vig)"/>'
+            f'<rect x="0" y="{H-520}" width="{W}" height="520" fill="url(#capfade)"/>{top}'
+            f'<text x="60" y="110" font-family="Inter" font-weight="700" font-size="34" fill="#ffffff" opacity=".75">@barangworthit.id</text>'
+            f'{subtitle(t, chunks)}'
+            + (f'<rect width="{W}" height="{H}" fill="#000" opacity="{dip:.3f}"/>' if dip > 0 else "") + '</svg>')
+
+def still(scene, t, chunks, titles, out_png, dips=()):
+    svg = compose(scene, t, chunks, titles, dips)
+    subprocess.run(["rsvg-convert", "-w", str(W), "-h", str(H), "-o", out_png], input=svg.encode(), check=True)
+
+def render(scene, dur, chunks, titles, out, dips=()):
+    ff = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "image2pipe", "-framerate", str(FPS), "-c:v", "png", "-i", "-",
+                           "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-pix_fmt", "yuv420p", "-r", str(FPS), out],
+                          stdin=subprocess.PIPE)
+    n = int(round(dur * FPS))
+    for i in range(n):
+        svg = compose(scene, i / FPS, chunks, titles, dips)
+        png = subprocess.run(["rsvg-convert", "-w", str(W), "-h", str(H), "-f", "png"], input=svg.encode(), capture_output=True, check=True).stdout
+        ff.stdin.write(png)
+    ff.stdin.close(); ff.wait()
+    if ff.returncode != 0: sys.exit("ffmpeg gagal")
