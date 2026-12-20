@@ -1,0 +1,38 @@
+#!/usr/bin/env python3
+"""Efek suara kecil orisinal (sintesis) ditumpuk di atas musik: pop, ding, whoosh, boing.
+Pakai: python3 sfx.py music.wav out.wav "ding:3.2,pop:5.1,whoosh:7.0"
+Contoh pemakaian: ding saat trik/centang muncul, pop saat benda muncul, whoosh saat pindah babak,
+boing saat tokoh kaget."""
+import sys, numpy as np
+from scipy.io import wavfile
+from scipy.signal import butter, lfilter
+
+def make(kind, sr):
+    rng = np.random.default_rng(3)
+    if kind == "pop":
+        tt = np.arange(int(.12 * sr)) / sr
+        return .35 * np.sin(2 * np.pi * (500 + 1400 * tt / .12) * tt) * np.exp(-tt * 35)
+    if kind == "ding":
+        tt = np.arange(int(.9 * sr)) / sr
+        return .22 * (np.sin(2 * np.pi * 1568 * tt) + .5 * np.sin(2 * np.pi * 2349 * tt) + .25 * np.sin(2 * np.pi * 3136 * tt)) * np.exp(-tt * 5) * np.minimum(1, tt / .004)
+    if kind == "whoosh":
+        n = int(.35 * sr); tt = np.arange(n) / sr
+        b, a = butter(2, [500 / (sr / 2), 3500 / (sr / 2)], "band")
+        return .5 * lfilter(b, a, rng.standard_normal(n)) * np.sin(np.pi * tt / .35) ** 2
+    if kind == "boing":
+        tt = np.arange(int(.4 * sr)) / sr
+        f = 260 + 120 * np.sin(2 * np.pi * 9 * tt) * np.exp(-tt * 6)
+        return .3 * np.sin(2 * np.pi * np.cumsum(f) / sr) * np.exp(-tt * 7)
+    raise ValueError(kind)
+
+if __name__ == "__main__":
+    sr, m = wavfile.read(sys.argv[1])
+    m = m.astype(np.float64) / 32768
+    if m.ndim == 1: m = m[:, None]
+    for item in filter(None, sys.argv[3].split(",")):
+        k, at = item.split(":"); i0 = int(float(at) * sr)
+        s = make(k, sr); n = min(len(s), len(m) - i0)
+        if n > 0: m[i0:i0 + n] += s[:n, None]
+    m /= max(1.0, np.max(np.abs(m)) / 0.95)
+    wavfile.write(sys.argv[2], sr, (m * 32767).astype(np.int16))
+    print("ok", sys.argv[2])

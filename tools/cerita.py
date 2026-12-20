@@ -41,9 +41,19 @@ DEFS = '''<defs>
 </defs>'''
 
 # ---------------------------------------------------------------- ruangan
-def room(t, morning=0.0, lamp_on=1.0, door=0.0, clock=None):
-    """Latar ruangan. morning 0..1 = malam→pagi, door 0..1 = pintu muncul, clock = jam (desimal) atau None."""
+def room(t, morning=0.0, lamp_on=1.0, door=0.0, clock=None, rain=0.0, tiles=False, poster=True):
+    """Latar ruangan. morning 0..1 = malam→pagi, door 0..1 = pintu muncul, clock = jam (desimal) atau None.
+    rain 0..1 = hujan di jendela (musim hujan), tiles=True = dinding keramik dapur/kamar mandi,
+    poster=False = tanpa bingkai poster (mis. kalau ada kulkas/lemari di kanan).
+    Contoh: room(t, rain=1, tiles=True)"""
     s = [f'<rect width="{W}" height="{H}" fill="url(#wall)"/>']
+    if tiles:  # keramik setengah dinding bawah
+        ty = 1010
+        s.append(f'<rect x="0" y="{ty}" width="{W}" height="{FLOOR_Y-ty}" fill="#3c4c94" opacity=".55"/>')
+        for i in range(0, W, 90):
+            s.append(f'<line x1="{i}" y1="{ty}" x2="{i}" y2="{FLOOR_Y}" stroke="#0d1230" stroke-opacity=".5" stroke-width="3"/>')
+        for j in range(ty, FLOOR_Y, 80):
+            s.append(f'<line x1="0" y1="{j}" x2="{W}" y2="{j}" stroke="#0d1230" stroke-opacity=".5" stroke-width="3"/>')
     if morning > 0:
         s.append(f'<rect width="{W}" height="{H}" fill="url(#wallm)" opacity="{morning*0.55:.3f}"/>')
     # list dinding
@@ -70,13 +80,19 @@ def room(t, morning=0.0, lamp_on=1.0, door=0.0, clock=None):
     if morning > 0:
         sy = wy + 210 - 120 * morning
         s.append(f'<circle cx="{wx+175}" cy="{sy:.1f}" r="40" fill="#ffd36b" opacity="{morning:.3f}"/>')
+    if rain > 0:  # garis hujan miring + awan gelap di jendela
+        s.append(f'<ellipse cx="{wx+90}" cy="{wy+40}" rx="110" ry="46" fill="#3b4677" opacity="{rain*.9:.2f}"/><ellipse cx="{wx+190}" cy="{wy+55}" rx="90" ry="38" fill="#323d6b" opacity="{rain*.9:.2f}"/>')
+        for i in range(18):
+            rx = wx + 8 + (i * 53) % (ww - 20)
+            ry = wy + 70 + ((i * 71 + t * 900) % (wh - 80))
+            s.append(f'<line x1="{rx:.1f}" y1="{ry:.1f}" x2="{rx-10:.1f}" y2="{ry+34:.1f}" stroke="#bfe3ff" stroke-width="3" opacity="{rain*.75:.2f}" stroke-linecap="round"/>')
     s.append(f'<rect x="{wx+ww/2-6}" y="{wy}" width="12" height="{wh}" fill="#0d1230"/>')
     s.append(f'<rect x="{wx}" y="{wy+wh/2-6}" width="{ww}" height="12" fill="#0d1230"/>')
     # sinar pagi masuk lewat jendela
     if morning > 0:
         s.append(f'<polygon points="{wx},{wy} {wx+ww},{wy} {wx+ww+330},{FLOOR_Y+260} {wx+90},{FLOOR_Y+260}" fill="#fff6c9" opacity="{morning*0.22:.3f}"/>')
     # bingkai poster kanan
-    s.append('<rect x="760" y="730" width="170" height="120" rx="6" fill="#0d1230"/><rect x="774" y="744" width="142" height="92" fill="#33418a"/>'
+    if poster: s.append('<rect x="760" y="730" width="170" height="120" rx="6" fill="#0d1230"/><rect x="774" y="744" width="142" height="92" fill="#33418a"/>'
              '<path d="M806 812 L835 776 L860 802 L876 786 L900 812 Z" fill="#4e60b5"/><circle cx="890" cy="766" r="9" fill="#6f80d0"/>')
     # jam dinding
     if clock is not None:
@@ -320,6 +336,94 @@ def bowl(x, y, glow=0.0):
 def shelf(x, y):
     return (f'<rect x="{x-110}" y="{y}" width="220" height="22" rx="6" fill="#6a4630"/>'
             f'<rect x="{x-96}" y="{y+22}" width="16" height="{FLOOR_Y-y-22}" fill="#4f3322"/><rect x="{x+80}" y="{y+22}" width="16" height="{FLOOR_Y-y-22}" fill="#4f3322"/>')
+
+def stink(x, y, t, start, end=None, col="#9be36b"):
+    """Ikon bau: 3 garis bergelombang hijau naik dari (x,y). Contoh: stink(600, 900, t, 1.2, 6.0)"""
+    if t < start or (end is not None and t > end + 0.3): return ""
+    a = ease_out(prog(t, start, .4)) * (1 - (prog(t, end, .3) if end is not None else 0))
+    out = f'<g opacity="{a:.3f}">'
+    for i in range(3):
+        dx = (i - 1) * 46
+        ph = (t - start) * 3 + i
+        rise = ((t - start) * 60 + i * 30) % 60
+        d = f"M{x+dx:.1f} {y-rise:.1f}"
+        for k in range(1, 5):
+            d += f" Q{x+dx+ (20 if k%2 else -20)*math.cos(ph):.1f} {y-rise-k*30+15:.1f} {x+dx:.1f} {y-rise-k*30:.1f}"
+        out += f'<path d="{d}" stroke="{col}" stroke-width="9" fill="none" stroke-linecap="round"/>'
+    return out + "</g>"
+
+def fridge(x, open_k=0.0, glow=0.0, inside=""):
+    """Kulkas 2 pintu di lantai (x = tengah). open_k 0..1 pintu bawah terbuka (berayun ke kanan),
+    glow = cahaya dalam kulkas, inside = svg isi rak (koordinat relatif: rak di y -330, -210, -90 dari lantai).
+    Contoh: fridge(800, open_k=prog(t, 2, .5), inside=at(0, -340, 1, BOX))"""
+    y = FLOOR_Y + 40
+    w, h = 300, 720
+    s = [f'<g transform="translate({x:.1f},{y})">']
+    s.append(f'<rect x="{-w/2}" y="{-h}" width="{w}" height="{h}" rx="22" fill="#dfe6f3"/>')
+    s.append(f'<rect x="{-w/2}" y="{-h}" width="{w}" height="{h}" rx="22" fill="none" stroke="#0a0a12" stroke-width="8"/>')
+    s.append(f'<line x1="{-w/2}" y1="{-h+230}" x2="{w/2}" y2="{-h+230}" stroke="#0a0a12" stroke-width="6"/>')
+    s.append(f'<rect x="{-w/2+24}" y="{-h+60}" width="12" height="110" rx="6" fill="#9aa6bf"/>')
+    # ruang dalam (terlihat saat pintu terbuka)
+    if open_k > 0:
+        s.append(f'<rect x="{-w/2+12}" y="{-h+242}" width="{w-24}" height="{h-254}" rx="10" fill="#f6fbff"/>')
+        if glow > 0: s.append(f'<rect x="{-w/2+12}" y="{-h+242}" width="{w-24}" height="{h-254}" rx="10" fill="#fff6c9" opacity="{glow*.5:.2f}"/>')
+        for ry in (-330, -210, -90):
+            s.append(f'<rect x="{-w/2+12}" y="{ry}" width="{w-24}" height="8" fill="#b8c7dd"/>')
+        s.append(inside)
+        dw = (w - 4) * math.cos(rad(80 * open_k))  # pintu berayun
+        s.append(f'<path d="M{w/2} {-h+234} L{w/2+dw*0.35:.1f} {-h+250} L{w/2+dw*0.35:.1f} {-8} L{w/2} 0 Z" fill="#c9d2e4" stroke="#0a0a12" stroke-width="6"/>')
+    else:
+        s.append(f'<rect x="{-w/2+24}" y="{-h+270}" width="12" height="150" rx="6" fill="#9aa6bf"/>')
+    return "".join(s) + "</g>"
+
+def tshirt(col="#e07ab8", dirty=0.0):
+    """Ikon kaos kecil (pusat 0,0, ±70px) untuk jemuran/cucian. dirty 0..1 = noda lembap gelap."""
+    s = f'<path d="M-30 -60 L-70 -40 L-56 -6 L-40 -14 L-40 60 L40 60 L40 -14 L56 -6 L70 -40 L30 -60 Q0 -40 -30 -60 Z" fill="{col}" stroke="#0a0a12" stroke-width="6" stroke-linejoin="round"/>'
+    if dirty > 0:
+        s += f'<ellipse cx="-8" cy="20" rx="26" ry="20" fill="#3b3550" opacity="{dirty*.45:.2f}"/><ellipse cx="18" cy="-6" rx="14" ry="10" fill="#3b3550" opacity="{dirty*.35:.2f}"/>'
+    return s
+
+def rack(x, y=FLOOR_Y + 40, w=420, h=560, items=()):
+    """Jemuran lipat di lantai; items = [(svg_kaos, offset_x)] digantung pada palang atas."""
+    s = [f'<g transform="translate({x:.1f},{y})">']
+    s.append(f'<line x1="{-w/2}" y1="0" x2="{-w/2+40}" y2="{-h}" stroke="#c0c8d8" stroke-width="12" stroke-linecap="round"/>')
+    s.append(f'<line x1="{w/2}" y1="0" x2="{w/2-40}" y2="{-h}" stroke="#c0c8d8" stroke-width="12" stroke-linecap="round"/>')
+    s.append(f'<line x1="{-w/2+40}" y1="{-h}" x2="{w/2-40}" y2="{-h}" stroke="#dfe6f3" stroke-width="12" stroke-linecap="round"/>')
+    s.append(f'<line x1="{-w/2+20}" y1="{-h/2}" x2="{w/2-20}" y2="{-h/2}" stroke="#aab3c6" stroke-width="8" stroke-linecap="round"/>')
+    for svg, ox in items:
+        s.append(f'<path d="M{ox} {-h} l0 14" stroke="#0a0a12" stroke-width="4"/><g transform="translate({ox},{-h+76})">{svg}</g>')
+    return "".join(s) + "</g>"
+
+def split_vs(t, start, left_svg, right_svg, lab_l="SEBELUM", lab_r="SESUDAH"):
+    """Layar dibagi sebelum–sesudah: dua kartu bergeser masuk dari kiri & kanan (y 700..1250).
+    left_svg/right_svg digambar relatif ke tengah kartu (0,0)."""
+    k = ease_out(prog(t, start, .45))
+    if k <= 0: return ""
+    out = ""
+    for i, (svg, lab, col) in enumerate(((left_svg, lab_l, "#e5484d"), (right_svg, lab_r, "#2fd4a7"))):
+        cx = (290 if i == 0 else 790) + (1 - k) * (-600 if i == 0 else 600)
+        out += (f'<g transform="translate({cx:.1f},980)"><rect x="-235" y="-270" width="470" height="540" rx="28" fill="#0d1230" stroke="{col}" stroke-width="10"/>'
+                f'{svg}<rect x="-130" y="200" width="260" height="56" rx="28" fill="{col}"/>'
+                f'<text x="0" y="240" text-anchor="middle" font-family="Anton" font-size="40" fill="#0a0a12">{lab}</text></g>')
+    return out
+
+def fan(x, t, on=1.0, y=FLOOR_Y + 40, face=1):
+    """Kipas angin berdiri (baling-baling berputar bila on>0, garis angin ke arah face=1 kanan / -1 kiri)."""
+    hy = -430
+    s = [f'<g transform="translate({x:.1f},{y})">']
+    s.append(f'<ellipse cx="0" cy="-6" rx="80" ry="18" fill="#cfd6e6"/><rect x="-9" y="{hy}" width="18" height="{-hy-6}" fill="#cfd6e6"/>')
+    s.append(f'<circle cx="0" cy="{hy}" r="96" fill="#0d1230" opacity=".35"/><circle cx="0" cy="{hy}" r="96" fill="none" stroke="#e9ecf7" stroke-width="8"/>')
+    ang = (t * 1500 * on) % 360
+    for k in range(3):
+        s.append(f'<ellipse cx="0" cy="-48" rx="26" ry="46" fill="#7fc8ff" transform="translate(0,{hy}) rotate({ang+k*120:.1f})"/>')
+    s.append(f'<circle cx="0" cy="{hy}" r="16" fill="#e9ecf7"/>')
+    if on > 0:
+        for i in range(4):
+            ph = ((t * 1.6 + i * .25) % 1)
+            wx = face * (120 + ph * 300)
+            yy = hy - 60 + i * 40
+            s.append(f'<path d="M{wx:.1f} {yy} q{face*40} -18 {face*80} 0 t{face*80} 0" stroke="#ffffff" stroke-width="6" fill="none" stroke-linecap="round" opacity="{on*(1-ph)*.8:.2f}"/>')
+    return "".join(s) + "</g>"
 
 def fly(t, start, dur, p0, p1, h=160):
     """Posisi benda yang dilempar melengkung dari p0 ke p1."""
