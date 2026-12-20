@@ -383,8 +383,25 @@ def subtitle(t, chunks, y=1640):
     return ""
 
 # ---------------------------------------------------------------- render
-def compose(scene, t, chunks, titles, dips=()):
+def punch(t, moments, amount=0.12, cx=540, cy=1050):
+    """Kamera 'punch-in': zoom cepat lalu kembali pelan di detik-detik penting (kaget, kata kunci).
+    Mengembalikan (skala, cx, cy) untuk parameter camera di render()."""
+    z = 0.0
+    for m in moments:
+        if t >= m:
+            d = t - m
+            z = max(z, (ease_out(d / 0.12) if d < 0.12 else math.exp(-(d - 0.12) * 2.2)) * amount)
+    return 1.0 + z, cx, cy
+
+def compose(scene, t, chunks, titles, dips=(), camera=None):
     body = scene(t)
+    if camera:
+        z, cx, cy = camera(t)
+        if abs(z - 1) > 1e-3:
+            body = f'<g transform="translate({cx},{cy}) scale({z:.4f}) translate({-cx},{-cy})">{body}</g>'
+    else:
+        z = 1.02 + 0.02 * math.sin(t * 0.4)  # gerak kamera halus default
+        body = f'<g transform="translate(540,1050) scale({z:.4f}) translate(-540,-1050)">{body}</g>'
     top = "".join(title(t, *tt) for tt in titles)
     dip = 0.0
     for d in dips:
@@ -396,17 +413,17 @@ def compose(scene, t, chunks, titles, dips=()):
             f'{subtitle(t, chunks)}'
             + (f'<rect width="{W}" height="{H}" fill="#000" opacity="{dip:.3f}"/>' if dip > 0 else "") + '</svg>')
 
-def still(scene, t, chunks, titles, out_png, dips=()):
-    svg = compose(scene, t, chunks, titles, dips)
+def still(scene, t, chunks, titles, out_png, dips=(), camera=None):
+    svg = compose(scene, t, chunks, titles, dips, camera)
     subprocess.run(["rsvg-convert", "-w", str(W), "-h", str(H), "-o", out_png], input=svg.encode(), check=True)
 
-def render(scene, dur, chunks, titles, out, dips=()):
+def render(scene, dur, chunks, titles, out, dips=(), camera=None):
     ff = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "image2pipe", "-framerate", str(FPS), "-c:v", "png", "-i", "-",
                            "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-pix_fmt", "yuv420p", "-r", str(FPS), out],
                           stdin=subprocess.PIPE)
     n = int(round(dur * FPS))
     for i in range(n):
-        svg = compose(scene, i / FPS, chunks, titles, dips)
+        svg = compose(scene, i / FPS, chunks, titles, dips, camera)
         png = subprocess.run(["rsvg-convert", "-w", str(W), "-h", str(H), "-f", "png"], input=svg.encode(), capture_output=True, check=True).stdout
         ff.stdin.write(png)
     ff.stdin.close(); ff.wait()

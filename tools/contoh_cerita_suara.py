@@ -6,7 +6,7 @@ Pakai: python3 contoh_cerita_suara.py out.mp4 | --still T f.png
 import sys, os, json
 sys.path.insert(0, os.path.dirname(__file__))
 import contoh_cerita as C
-from cerita import render, still
+from cerita import render, still, punch
 
 OFF = 0.35  # suara mulai pada detik ini
 SPEAK = [(0.01, 0.88), (1.08, 2.85), (3.39, 4.97), (5.34, 6.71), (7.33, 8.70), (8.96, 11.00), (11.54, 12.52), (12.77, 13.73)]
@@ -38,10 +38,12 @@ for i, ((txt, a, b), (sa, sb)) in enumerate(zip(C.SUBS, SPEAK)):
     CHUNKS.append((txt, sa - 0.06, show_end, sa, sb))
 TITLES = [(s, big, to_new(a), (to_new(e) if e else None)) for s, big, a, e in C.TITLES]
 CUTS = [round(to_new(c), 2) for c in C.CUTS]
+MOMENTS = [to_new(1.0), to_new(C.T_RUMAH)] + [to_new(x + 0.5) for x in C.T_ITEMS] + [to_new(16.5)]
+def camera(t): return punch(t, MOMENTS, 0.10, 540, 1000)
 
 if __name__ == "__main__":
     if sys.argv[1] == "--still":
-        still(scene, float(sys.argv[2]), CHUNKS, TITLES, sys.argv[3])
+        still(scene, float(sys.argv[2]), CHUNKS, TITLES, sys.argv[3], camera=camera)
     else:
-        render(scene, DUR, CHUNKS, TITLES, sys.argv[1])
+        render(scene, DUR, CHUNKS, TITLES, sys.argv[1], camera=camera)
         print(json.dumps({"duration": DUR, "cuts": CUTS, "speech_offset": OFF}))
