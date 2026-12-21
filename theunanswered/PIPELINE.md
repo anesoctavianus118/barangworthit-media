@@ -30,7 +30,8 @@ Bahasa: Indonesia. Logo: simbol **U?** (U putih + ? emas). Contoh acuan gaya: `v
 - Style (isi lewat kotak "Describe the voice style", pakai form_input): *"Narator dokumenter misteri berbahasa Indonesia: suara rendah, tenang, misterius, artikulasi jelas. Tempo sedang agak cepat seperti narator video TikTok, jeda antar kalimat singkat. Seluruh narasi harus selesai dalam sekitar 55 detik."*
 - **Hati-hati:** pastikan teks naskah diketik di kotak "Speech block text", bukan di kotak Style.
 - Angka ditulis dengan kata ("tujuh November", "seribu tujuh ratus") supaya dibaca benar.
-- Run → tunggu sampai `document.querySelector('audio').duration` stabil.
+- Run → tunggu sampai `document.querySelector('audio').duration` stabil. **Segera hentikan pemutar** (`document.querySelectorAll('audio').forEach(a=>{a.pause();a.muted=true})`) agar suara tidak keluar dari speaker laptop pemilik yang sedang bekerja. Cara ekstraksi MediaRecorder tidak berbunyi.
+- Jangan memindahkan/menampilkan panel browser ke depan (jangan tabs_select / set display) supaya tidak mengganggu pemilik.
 - **Tombol Download tidak menyimpan file** di browser bawaan. Ambil audio lewat javascript_tool: decode `audio.src` (data:audio/wav) → putar ke MediaStreamDestination → MediaRecorder opus 32 kbps → simpan base64 di `window.__mc` (jalankan async, lalu poll). Kembalikan `"B64START"+b64+"B64END"`; hasil besar otomatis tersimpan di file /tmp/claude-tool-results/… → ekstrak dengan regex + base64 → `narr_raw.webm` → ffmpeg ke wav.
 - Lalu `align.py` (ubah daftar kalimat) → `compress.py` (jeda antar kalimat 0.42 dtk) → `ffmpeg -af atempo=1.12–1.15` bila > 62 dtk → `timeline_s.json`.
 
