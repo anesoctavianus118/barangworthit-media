@@ -24,6 +24,16 @@ Bahasa: Indonesia. Logo: simbol **U?** (U putih + ? emas). Contoh acuan gaya: `v
 - Topik yang boleh: misteri belum terpecahkan (kapal/pesawat/orang hilang, kasus aneh), tempat & legenda mistis Indonesia dan dunia, fenomena aneh. Hindari: kasus kriminal dengan korban yang masih hidup/keluarga dekat yang mudah dikenali, tragedi baru (<10 tahun), isu SARA, politik, klaim medis, dan ajakan ritual.
 - Variasikan: selang-seling misteri dunia ↔ misteri/legenda Indonesia. Cek `topik.md` agar tidak mengulang topik.
 
+
+### 2a. Pemeriksaan fakta independen (WAJIB, sebelum suara dibuat)
+Penonton niche misteri banyak yang teliti; satu fakta salah bisa jadi bumerang. Setelah naskah ditulis dan SEBELUM suara dibuat, naskah diperiksa oleh **subagent pemeriksa fakta terpisah** yang tidak ikut menulis naskah:
+- Pecah naskah menjadi klaim-klaim (tanggal, angka, nama, tempat, urutan kejadian, kutipan, status "belum terpecahkan").
+- Verifikasi tiap klaim dengan web search ke sumber tepercaya (museum/arsip, ensiklopedia, jurnal, media besar, situs resmi pemerintah/instansi). Minimal 2 sumber independen untuk angka & tanggal; jangan menerima sumber blog/konten AI/forum sebagai bukti.
+- Tandai: BENAR / PERLU DILUNAKKAN (mis. "konon", "menurut legenda", "sekitar") / SALAH / TIDAK BISA DIVERIFIKASI. Legenda boleh diceritakan asal jelas disebut legenda/kepercayaan warga, bukan fakta.
+- Kembalikan: daftar klaim + status + sumber (URL) + usulan perbaikan kalimat. Penulis memperbaiki naskah; klaim SALAH/tak terverifikasi dihapus atau dilunakkan. Ulangi pemeriksaan hanya untuk kalimat yang diubah.
+- Teks layar & caption juga ikut dicek (angka di subtitle harus sama dengan naskah).
+- Simpan hasil di episodes/YYYY-MM-DD-N.json field "cek_fakta" (ringkas: jumlah klaim, yang diperbaiki, sumber).
+
 ## 3. Suara narator (Google AI Studio, lewat browser bawaan Claude di laptop pemilik)
 - Buka `https://aistudio.google.com/generate-speech` (sudah login akun Google pemilik).
 - New chat → Create new dialog → Speaker settings → suara **Neno** (Deep and velvety, Deep pitch).
