@@ -55,6 +55,15 @@ Bahasa: Indonesia. Logo: simbol **U?** (U putih + ? emas). Contoh acuan gaya: `v
 - Beri gerak halus: bernapas (skala tubuh 1–1.5%), kepala menoleh pelan, lentera/obor bergoyang, jubah/rambut tertiup angin (offset sinus kecil), langkah lambat melintas frame, atau bayangan memanjang. Rig sederhana: kepala/badan/lengan/kaki sebagai layer terpisah yang diputar di sendi (lihat human.py di /home/claude/sample bila ada sebagai referensi rig).
 - Contoh pemakaian: kapten menatap laut, awak berkumpul, penduduk desa memegang obor, saksi yang menunjuk, sosok berdiri di ujung lorong.
 
+
+### 4b. Efek suara (WAJIB di setiap video) — tools/horror_sfx.py
+- Efek orisinal hasil sintesis (bebas hak cipta): langkah, langkah_lari, pintu_derit, pintu_banting, ketukan, ledakan, petir, dentum, screech, jeritan_jauh, detak, bisikan, rantai, kaca_pecah, riser, stinger, angin, air_tetes, napas. Contoh semua efek: `python3 horror_sfx.py --demo demo.wav`.
+- Pakai SETELAH mix narasi+ambient (mc_audio.py), SEBELUM loudnorm: `python3 horror_sfx.py mix.wav mix_sfx.wav "langkah:6.2@0.7,pintu_banting:14.8@0.6,stinger:44.0@0.8"`.
+- Pilih 4–7 efek yang COCOK dengan cerita & visual (kapal → angin/derit/rantai; gedung angker → langkah/pintu/bisikan/air_tetes; perang/kecelakaan → dentum/ledakan jauh; hilang di hutan → napas/detak/langkah_lari). Sinkronkan ke adegan & kata di timeline (mis. kata "pintu" → pintu_banting tepat di situ).
+- Pola: riser 2–3 dtk sebelum fakta paling aneh → stinger/dentum tepat di fakta itu. Hook 0–2 dtk boleh langsung 1 efek kuat.
+- Jangan menutupi narasi: efek keras (ledakan, pintu_banting, screech, dentum, petir) diletakkan di jeda antar kalimat, volume @0.5–0.8; maksimal 1 efek keras per ±10 dtk; jangan ada jumpscare berlebihan (tetap sinematik, bukan horor murahan).
+- Dengarkan ulang dengan melihat bentuk gelombang/level (ffmpeg astats): puncak efek tidak boleh lebih keras dari puncak narasi.
+
 ## 5. Hosting & posting
 - Push video ke repo ini: `theunanswered/videos/YYYY-MM-DD/<file>.mp4` → URL publik `https://anesoctavianus118.github.io/barangworthit-media/theunanswered/videos/YYYY-MM-DD/<file>.mp4` (GitHub Pages butuh 1–3 menit).
 - TikTok: Buffer org `6b278791d12dd721ceced4c8`, channel **theunanswered.id** `6b28d21e01be4a856c9768ca` (JANGAN pakai channel tiktokaffiliate7189 — itu barangworthit). upload_asset (url) → tunggu "ready" → create_post mode "shareNow", metadata {tiktok:{isAiGenerated:true}} (narasi suara AI), text = caption TikTok.
