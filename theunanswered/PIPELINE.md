@@ -64,6 +64,12 @@ Bahasa: Indonesia. Logo: simbol **U?** (U putih + ? emas). Contoh acuan gaya: `v
 - Jangan menutupi narasi: efek keras (ledakan, pintu_banting, screech, dentum, petir) diletakkan di jeda antar kalimat, volume @0.5–0.8; maksimal 1 efek keras per ±10 dtk; jangan ada jumpscare berlebihan (tetap sinematik, bukan horor murahan).
 - Dengarkan ulang dengan melihat bentuk gelombang/level (ffmpeg astats): puncak efek tidak boleh lebih keras dari puncak narasi.
 
+
+### 4c. Skill penunjang kualitas (baca bila tersedia di sesi)
+- **animation-studio:animation-studio** dan **anthropic-skills:video-making**: ambil teknik gerak kamera, timing, easing, sinkron audio–gambar, dan cek kualitas; TETAP pakai gaya, palet, engine & aset The Unanswered (jangan ganti gaya visual).
+- **social-media-skills:short-form-video-script** + **hook-writer**: untuk naskah & hook. **social-media-skills:ai-music-and-sound**: aturan audio aman lisensi (tetap pakai efek sintesis sendiri, bukan lagu/sound trending berhak cipta).
+- Cek akhir sebelum kirim ke pemilik: 6 frame (hook, tengah, foto arsip, figur, fakta terseram, penutup) tajam & teks utuh; narasi jelas di atas efek; tidak ada jeda hening >1,2 dtk; durasi 50–65 dtk.
+
 ## 5. Hosting & posting
 - Push video ke repo ini: `theunanswered/videos/YYYY-MM-DD/<file>.mp4` → URL publik `https://anesoctavianus118.github.io/barangworthit-media/theunanswered/videos/YYYY-MM-DD/<file>.mp4` (GitHub Pages butuh 1–3 menit).
 - TikTok: Buffer org `6b278791d12dd721ceced4c8`, channel **theunanswered.id** `6b28d21e01be4a856c9768ca` (JANGAN pakai channel tiktokaffiliate7189 — itu barangworthit). upload_asset (url) → tunggu "ready" → create_post mode "shareNow", metadata {tiktok:{isAiGenerated:true}} (narasi suara AI), text = caption TikTok.
