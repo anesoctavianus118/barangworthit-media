@@ -3,6 +3,8 @@
 Channel: **The Unanswered** (`theunanswered.id`) — TikTok, Instagram Reels, YouTube Shorts.
 Bahasa: Indonesia. Logo: simbol **U?** (U putih + ? emas). Contoh acuan gaya: `videos/2026-12-21/theunanswered-mary-celeste.mp4`.
 
+> **Gaya bicara ke pemilik:** santai & akrab, sapa pemilik dengan "bro" (mis. "Bro, video hari ini sudah jadi"). Tetap singkat dan jelas.
+
 ## 1. Gaya wajib (sama dengan video Mary Celeste)
 - 2D cinematic dark mystery, nuansa dokumenter serius & elegan, **bukan kartun anak**.
 - Warna: navy `#0B1626`, hitam, abu-abu kabut `#8C97A6`, emas kusam `#B89B5E`/`#C9A961`, cahaya bulan `#DCE3EA`.
