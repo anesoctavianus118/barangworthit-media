@@ -67,3 +67,14 @@ Bahasa: Indonesia. Logo: simbol **U?** (U putih + ? emas). Contoh acuan gaya: `v
 - TikTok: 1–2 kalimat hook + pertanyaan + 5–8 hashtag (#misteri #misteriindonesia #theunanswered #faktaunik #kisahnyata …).
 - Instagram: sedikit lebih panjang, 8–12 hashtag, ajakan save & share.
 - YouTube Shorts: judul ≤ 70 karakter + #shorts; deskripsi 2 kalimat + 3–5 hashtag; sebut "Sumber: …" singkat.
+
+## 7. Strategi pertumbuhan (WAJIB di setiap video) — tanpa bot/views palsu
+Jika skill plugin "social-media-skills" tersedia di sesi (mis. hook-writer, short-form-video-script, tiktok-growth, youtube-shorts, social-seo, trend-jacking, reply-and-comment-writer), BACA yang relevan dan pakai. Jika tidak tersedia, ikuti aturan di bawah.
+1. **Hook ≤2 detik**: kalimat pertama = pernyataan paling janggal/kontradiktif dari kisah (contoh "Kapal ini ditemukan utuh… tapi semua orangnya hilang"). Teks hook juga tampil di layar sejak frame pertama (orang menonton tanpa suara). Jangan buka dengan "Halo"/nama channel.
+2. **Retensi**: ganti visual tiap 2–3 detik; sisipkan "open loop" di tengah ("tapi yang paling aneh justru ini…"); akhiri dengan pertanyaan + frame terakhir yang menyambung ke awal (loop) supaya ditonton ulang.
+3. **Cek tren sebelum memilih topik** (web search 1–2 kali: "viral misteri hari ini", berita penemuan/fenomena aneh terbaru, film horor yang sedang tayang di Indonesia). Kalau ada yang cocok dan aman (bukan tragedi baru yang masih berduka, bukan politik/SARA), jadikan topik -2. Jangan menunggangi bencana/kematian yang baru terjadi.
+4. **Seri Part 1 / Part 2**: kisah yang terlalu panjang untuk 60 dtk dipecah. Part 1 tayang 19.00 berakhir menggantung ("Part 2 jam 9 malam ini — follow biar nggak ketinggalan"), Part 2 tayang 21.00 hari yang sama. Maksimal 2–3 seri per minggu.
+5. **SEO sosial**: kata kunci yang dicari orang (mis. "misteri kapal hantu", "legenda Indonesia", nama tempat/tokoh) ada di kalimat pertama caption, di teks layar, dan diucapkan narator. Hashtag 3–5 saja yang relevan (#misteri #faktaunik #misteriindonesia + 1–2 spesifik topik) — bukan 30 hashtag.
+6. **Komentar pertama Instagram**: setelah posting IG, buat komentar pertama dari akun sendiri (instagram_create_comment) berisi pertanyaan pancingan, mis. "Kalau kamu salah satu awaknya, kamu bakal ngapain? 👇". (TikTok/YouTube belum ada alatnya — lewati.)
+7. **Cover/thumbnail**: frame paling dramatis + teks judul besar 3–5 kata; YouTube Shorts judul dengan kata kunci di depan.
+8. **Evaluasi**: laporan Senin membandingkan retensi/views per topik, jam, dan jenis (dunia vs Indonesia, seri vs tunggal); minggu berikutnya perbanyak yang menang.
