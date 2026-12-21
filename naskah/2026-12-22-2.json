@@ -1,0 +1,44 @@
+{
+ "topik": "Tamu dadakan, rumah berantakan",
+ "titles": [
+  [
+   "TAMU DADAKAN",
+   [
+    "5 MENIT",
+    "LAGI SAMPAI?"
+   ]
+  ],
+  [
+   "TENANG",
+   [
+    "JANGAN",
+    "PANIK"
+   ]
+  ],
+  [
+   "TRIKNYA",
+   [
+    "SATU",
+    "KERANJANG"
+   ]
+  ],
+  [
+   "SAVE & FOLLOW",
+   [
+    "@BARANGWORTHIT.ID"
+   ]
+  ]
+ ],
+ "chunks": [
+  "Tamu bilang lima menit lagi sampai?",
+  "Tenang, jangan panik dulu.",
+  "Ambil satu keranjang,",
+  "masukin semua barang yang berserakan.",
+  "Rapikan yang pertama dilihat tamu: pintu dan ruang tamu.",
+  "Terakhir, buka jendela biar udaranya seger.",
+  "Lima menit, rumah kelihatan rapi.",
+  "Simpan buat jaga-jaga!"
+ ],
+ "narasi": "Tamu bilang lima menit lagi sampai? Tenang, jangan panik dulu. Ambil satu keranjang, masukin semua barang yang berserakan. Rapikan yang pertama dilihat tamu: pintu dan ruang tamu. Terakhir, buka jendela biar udaranya seger. Lima menit, rumah kelihatan rapi. Simpan buat jaga-jaga!",
+ "suara": "../suara/2026-12-22-2.webm"
+}

@@ -1,0 +1,44 @@
+{
+ "topik": "Baju bau apek padahal sudah dicuci",
+ "titles": [
+  [
+   "BAJU UDAH DICUCI",
+   [
+    "KOK MASIH",
+    "BAU APEK?"
+   ]
+  ],
+  [
+   "BIANGNYA",
+   [
+    "BUKAN",
+    "SABUNNYA"
+   ]
+  ],
+  [
+   "TRIKNYA",
+   [
+    "LANGSUNG",
+    "JEMUR"
+   ]
+  ],
+  [
+   "SAVE & FOLLOW",
+   [
+    "@BARANGWORTHIT.ID"
+   ]
+  ]
+ ],
+ "chunks": [
+  "Baju udah dicuci, kok masih bau apek?",
+  "Ternyata biangnya bukan sabunnya.",
+  "Cucian basah yang kelamaan didiemin di ember,",
+  "itu yang bikin bau.",
+  "Abis dicuci, langsung jemur.",
+  "Kasih jarak antar baju biar anginnya lewat.",
+  "Simpan cuma kalau udah kering bener.",
+  "Save biar nggak lupa ya!"
+ ],
+ "narasi": "Baju udah dicuci, kok masih bau apek? Ternyata biangnya bukan sabunnya. Cucian basah yang kelamaan didiemin di ember, itu yang bikin bau. Abis dicuci, langsung jemur. Kasih jarak antar baju biar anginnya lewat. Simpan cuma kalau udah kering bener. Save biar nggak lupa ya!",
+ "suara": "../suara/2026-12-21-1.webm"
+}

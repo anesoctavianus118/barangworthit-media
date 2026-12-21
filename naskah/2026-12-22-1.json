@@ -1,0 +1,44 @@
+{
+ "topik": "Kulkas bau",
+ "titles": [
+  [
+   "BUKA KULKAS",
+   [
+    "KECIUM",
+    "BAU ANEH?"
+   ]
+  ],
+  [
+   "PENYEBABNYA",
+   [
+    "TUMPAHAN",
+    "KECIL"
+   ]
+  ],
+  [
+   "TRIKNYA",
+   [
+    "AMPAS KOPI",
+    "KERING"
+   ]
+  ],
+  [
+   "SAVE & FOLLOW",
+   [
+    "@BARANGWORTHIT.ID"
+   ]
+  ]
+ ],
+ "chunks": [
+  "Buka kulkas langsung kecium bau aneh?",
+  "Biasanya dari tumpahan kecil yang nggak kelihatan,",
+  "dan makanan yang nggak ditutup.",
+  "Lap raknya seminggu sekali,",
+  "simpan makanan di wadah tertutup,",
+  "terus taruh semangkuk ampas kopi kering di pojok.",
+  "Kulkas jadi seger lagi.",
+  "Kamu biasanya pakai trik apa? Komen ya!"
+ ],
+ "narasi": "Buka kulkas langsung kecium bau aneh? Biasanya dari tumpahan kecil yang nggak kelihatan, dan makanan yang nggak ditutup. Lap raknya seminggu sekali, simpan makanan di wadah tertutup, terus taruh semangkuk ampas kopi kering di pojok. Kulkas jadi seger lagi. Kamu biasanya pakai trik apa? Komen ya!",
+ "suara": "../suara/2026-12-22-1.webm"
+}

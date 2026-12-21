@@ -1,0 +1,43 @@
+{
+ "topik": "Kamar kos terasa sempit",
+ "titles": [
+  [
+   "KENAPA KAMAR KOS",
+   [
+    "SELALU KERASA",
+    "SEMPIT?"
+   ]
+  ],
+  [
+   "PENYEBABNYA",
+   [
+    "LANTAI",
+    "PENUH BARANG"
+   ]
+  ],
+  [
+   "TRIKNYA",
+   [
+    "KOLONG, PINTU",
+    "& CERMIN"
+   ]
+  ],
+  [
+   "SAVE & FOLLOW",
+   [
+    "@BARANGWORTHIT.ID"
+   ]
+  ]
+ ],
+ "chunks": [
+  "Kenapa kamar kos selalu kerasa sempit?",
+  "Karena lantainya penuh barang.",
+  "Pindahin koper dan kardus ke kolong kasur,",
+  "pasang gantungan di balik pintu,",
+  "dan taruh cermin besar di dinding.",
+  "Kamar langsung kerasa lebih lega.",
+  "Anak kos wajib save ini!"
+ ],
+ "narasi": "Kenapa kamar kos selalu kerasa sempit? Karena lantainya penuh barang. Pindahin koper dan kardus ke kolong kasur, pasang gantungan di balik pintu, dan taruh cermin besar di dinding. Kamar langsung kerasa lebih lega. Anak kos wajib save ini!",
+ "suara": "../suara/2026-12-23-1.webm"
+}

@@ -1,0 +1,43 @@
+{
+ "topik": "Sepatu basah kena hujan jadi bau",
+ "titles": [
+  [
+   "MUSIM HUJAN",
+   [
+    "SEPATU BASAH",
+    "JADI BAU?"
+   ]
+  ],
+  [
+   "JANGAN",
+   [
+    "LANGSUNG",
+    "MASUK RAK"
+   ]
+  ],
+  [
+   "TRIKNYA",
+   [
+    "ISI KORAN",
+    "BEKAS"
+   ]
+  ],
+  [
+   "SAVE & FOLLOW",
+   [
+    "@BARANGWORTHIT.ID"
+   ]
+  ]
+ ],
+ "chunks": [
+  "Sepatu basah kena hujan, besoknya bau?",
+  "Jangan langsung masuk rak.",
+  "Lepas solnya,",
+  "isi bagian dalam pakai koran bekas,",
+  "lalu angin-anginkan di tempat teduh.",
+  "Ganti korannya kalau udah basah.",
+  "Kamu pernah ngalamin juga?"
+ ],
+ "narasi": "Sepatu basah kena hujan, besoknya bau? Jangan langsung masuk rak. Lepas solnya, isi bagian dalam pakai koran bekas, lalu angin-anginkan di tempat teduh. Ganti korannya kalau udah basah. Kamu pernah ngalamin juga?",
+ "suara": "../suara/2026-12-25-1.webm"
+}

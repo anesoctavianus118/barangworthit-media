@@ -1,0 +1,43 @@
+{
+ "topik": "Cucian piring numpuk tiap malam",
+ "titles": [
+  [
+   "TIAP MALAM",
+   [
+    "CUCIAN PIRING",
+    "NUMPUK?"
+   ]
+  ],
+  [
+   "RAHASIANYA",
+   [
+    "KEBIASAAN",
+    "KECIL"
+   ]
+  ],
+  [
+   "TRIKNYA",
+   [
+    "CUCI SAMBIL",
+    "MASAK"
+   ]
+  ],
+  [
+   "SAVE & FOLLOW",
+   [
+    "@BARANGWORTHIT.ID"
+   ]
+  ]
+ ],
+ "chunks": [
+  "Cucian piring numpuk tiap malam?",
+  "Rahasianya bukan rajin, tapi kebiasaan kecil.",
+  "Cuci alat masak sambil nunggu masakan matang.",
+  "Rendam yang berminyak pakai air hangat.",
+  "Abis makan, langsung cuci piring sendiri.",
+  "Malamnya, wastafel udah kosong.",
+  "Tag teman serumahmu!"
+ ],
+ "narasi": "Cucian piring numpuk tiap malam? Rahasianya bukan rajin, tapi kebiasaan kecil. Cuci alat masak sambil nunggu masakan matang. Rendam yang berminyak pakai air hangat. Abis makan, langsung cuci piring sendiri. Malamnya, wastafel udah kosong. Tag teman serumahmu!",
+ "suara": "../suara/2026-12-24-1.webm"
+}

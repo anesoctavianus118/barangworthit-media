@@ -1,0 +1,44 @@
+{
+ "topik": "Sayur cepat layu di kulkas",
+ "titles": [
+  [
+   "BARU BELI SAYUR",
+   [
+    "DUA HARI",
+    "UDAH LAYU?"
+   ]
+  ],
+  [
+   "SALAHNYA",
+   [
+    "LANGSUNG",
+    "DICUCI"
+   ]
+  ],
+  [
+   "TRIKNYA",
+   [
+    "BUNGKUS",
+    "TISU DAPUR"
+   ]
+  ],
+  [
+   "SAVE & FOLLOW",
+   [
+    "@BARANGWORTHIT.ID"
+   ]
+  ]
+ ],
+ "chunks": [
+  "Baru beli sayur, dua hari udah layu?",
+  "Salahnya, sayur langsung dicuci terus dimasukin kulkas.",
+  "Jangan dicuci dulu,",
+  "bungkus pakai tisu dapur,",
+  "lalu simpan di wadah tertutup.",
+  "Cuci pas mau dimasak aja.",
+  "Sayur jadi lebih awet segar.",
+  "Kamu tim cuci dulu atau langsung simpan?"
+ ],
+ "narasi": "Baru beli sayur, dua hari udah layu? Salahnya, sayur langsung dicuci terus dimasukin kulkas. Jangan dicuci dulu, bungkus pakai tisu dapur, lalu simpan di wadah tertutup. Cuci pas mau dimasak aja. Sayur jadi lebih awet segar. Kamu tim cuci dulu atau langsung simpan?",
+ "suara": "../suara/2026-12-23-2.webm"
+}

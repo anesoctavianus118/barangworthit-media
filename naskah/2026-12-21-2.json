@@ -1,0 +1,44 @@
+{
+ "topik": "Kabel charger kusut di laci",
+ "titles": [
+  [
+   "JANGAN LAGI",
+   [
+    "STOP LEMPAR",
+    "KABEL KE LACI!"
+   ]
+  ],
+  [
+   "AKIBATNYA",
+   [
+    "KUSUT &",
+    "TELAT"
+   ]
+  ],
+  [
+   "TRIKNYA",
+   [
+    "GULUNG",
+    "& JEPIT"
+   ]
+  ],
+  [
+   "SAVE & FOLLOW",
+   [
+    "@BARANGWORTHIT.ID"
+   ]
+  ]
+ ],
+ "chunks": [
+  "Stop lempar kabel charger ke laci!",
+  "Ujung-ujungnya kusut,",
+  "dan kamu telat gara-gara nyari yang mana.",
+  "Gulung kabelnya pelan,",
+  "jepit pakai klip binder,",
+  "atau masukin ke tabung tisu bekas.",
+  "Laci rapi, kabel awet.",
+  "Tag temen yang laci kabelnya kayak sarang!"
+ ],
+ "narasi": "Stop lempar kabel charger ke laci! Ujung-ujungnya kusut, dan kamu telat gara-gara nyari yang mana. Gulung kabelnya pelan, jepit pakai klip binder, atau masukin ke tabung tisu bekas. Laci rapi, kabel awet. Tag temen yang laci kabelnya kayak sarang!",
+ "suara": "../suara/2026-12-21-2.webm"
+}
