@@ -90,6 +90,8 @@ Penonton niche misteri banyak yang teliti; satu fakta salah bisa jadi bumerang. 
 - Paket gratis Buffer hanya 10 posting terjadwal untuk SELURUH organisasi (dipakai bersama barangworthit) → jangan antrekan seminggu di Buffer; posting dilakukan pada jam slot lewat send_later ke sesi.
 - Jam tayang (WIB): **19.00** dan **21.00** setiap hari.
 
+> **YouTube sementara:** Windsor trial hanya 1 upload YouTube/hari untuk SELURUH akun (dipakai juga barangworthit). Jika youtube_upload_video menolak karena limit, JANGAN upgrade/beli; catat file json episode di theunanswered/youtube_tertunda.md (commit & push) dan sebut di laporan ke pemilik. Bila channel YouTube theunanswered sudah ada di Buffer (cek list_channels, service youtube), upload lewat Buffer create_post (metadata.youtube: type short, title=judul_youtube, categoryId "27", madeForKids false, privacy public) dan kosongkan antrean youtube_tertunda.md.
+
 ## 6. Caption
 - TikTok: 1–2 kalimat hook + pertanyaan + 5–8 hashtag (#misteri #misteriindonesia #theunanswered #faktaunik #kisahnyata …).
 - Instagram: sedikit lebih panjang, 8–12 hashtag, ajakan save & share.
