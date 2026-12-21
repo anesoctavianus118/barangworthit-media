@@ -42,6 +42,19 @@ Bahasa: Indonesia. Logo: simbol **U?** (U putih + ? emas). Contoh acuan gaya: `v
 - `mc_audio.py`: narasi + ombak/angin/drone gelap + efek (derit, lonceng, hit rendah) dengan ducking; sesuaikan efek dengan topik (mis. angin hutan, langkah, gemerisik), loudnorm −14 LUFS.
 - Nama file: `theunanswered-YYYY-MM-DD-1.mp4` / `-2.mp4`. Encode crf 24 + maxrate 6M (film grain membuat file besar; target < 60 MB).
 
+
+### 4a. Masukan pemilik (21 Des 2026) — WAJIB di setiap video
+**Foto/arsip asli kejadian (2–3 per video, bila ada):**
+- Hanya gambar **domain publik / lisensi bebas** dari Wikimedia Commons (cek halaman file: "Public domain", "PD-old", "PD-US", CC0, CC BY/CC BY-SA → wajib cantumkan kredit), arsip pemerintah, atau koran lama sebelum 1929. Jangan ambil foto dari situs berita/blog/Pinterest/Google Images. Jangan pakai foto korban yang tewas/jenazah, foto anak, atau foto close-up wajah orang yang masih hidup.
+- Cara unduh (sandbox tidak bisa akses web): di browser bawaan buka halaman file Commons, lalu javascript_tool `fetch(url_upload_wikimedia).then(r=>r.blob())` → FileReader base64 → kembalikan "B64START…B64END" (sama seperti trik audio; pad bila kecil) → decode di sandbox.
+- Tampilkan sebagai "bukti arsip": kertas tua / bingkai polaroid miring sedikit, di-grade sepia-biru gelap + grain + vignette sesuai palet, Ken Burns pelan (zoom 1.0→1.08), label kecil di bawah: "FOTO ASLI · 1872" dan kredit kecil ("Wikimedia Commons, domain publik"). 2–4 detik per foto, pada kalimat fakta yang cocok.
+- Kalau tidak ada foto bebas yang relevan (umum untuk legenda Indonesia), jangan memaksa — pakai ilustrasi saja. Catat sumber foto + lisensinya di json episode (field "foto": [{url, lisensi, kredit}]).
+
+**Figur humanoid:**
+- Tambahkan 1–3 adegan dengan figur manusia bergaya sama (siluet semi-realistis graphic-novel, proporsi dewasa realistis 7–7.5 kepala, wajah tanpa detail/dalam bayangan, palet navy-hitam-emas kusam). Bukan kartun, bukan chibi, bukan monster/gore.
+- Beri gerak halus: bernapas (skala tubuh 1–1.5%), kepala menoleh pelan, lentera/obor bergoyang, jubah/rambut tertiup angin (offset sinus kecil), langkah lambat melintas frame, atau bayangan memanjang. Rig sederhana: kepala/badan/lengan/kaki sebagai layer terpisah yang diputar di sendi (lihat human.py di /home/claude/sample bila ada sebagai referensi rig).
+- Contoh pemakaian: kapten menatap laut, awak berkumpul, penduduk desa memegang obor, saksi yang menunjuk, sosok berdiri di ujung lorong.
+
 ## 5. Hosting & posting
 - Push video ke repo ini: `theunanswered/videos/YYYY-MM-DD/<file>.mp4` → URL publik `https://anesoctavianus118.github.io/barangworthit-media/theunanswered/videos/YYYY-MM-DD/<file>.mp4` (GitHub Pages butuh 1–3 menit).
 - TikTok: Buffer org `6b278791d12dd721ceced4c8`, channel **theunanswered.id** `6b28d21e01be4a856c9768ca` (JANGAN pakai channel tiktokaffiliate7189 — itu barangworthit). upload_asset (url) → tunggu "ready" → create_post mode "shareNow", metadata {tiktok:{isAiGenerated:true}} (narasi suara AI), text = caption TikTok.
