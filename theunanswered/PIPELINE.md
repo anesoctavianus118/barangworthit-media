@@ -1,0 +1,55 @@
+# THE UNANSWERED — panduan produksi video (misteri · mistis · hal aneh)
+
+Channel: **The Unanswered** (`theunanswered.id`) — TikTok, Instagram Reels, YouTube Shorts.
+Bahasa: Indonesia. Logo: simbol **U?** (U putih + ? emas). Contoh acuan gaya: `videos/2026-12-21/theunanswered-mary-celeste.mp4`.
+
+## 1. Gaya wajib (sama dengan video Mary Celeste)
+- 2D cinematic dark mystery, nuansa dokumenter serius & elegan, **bukan kartun anak**.
+- Warna: navy `#0B1626`, hitam, abu-abu kabut `#8C97A6`, emas kusam `#B89B5E`/`#C9A961`, cahaya bulan `#DCE3EA`.
+- Ilustrasi semi-realistis bertekstur graphic novel (arsir/hatching), pencahayaan dramatis, kabut tebal, suasana sepi.
+- Kamera pelan: slow zoom, pan, parallax; transisi fade; film grain tipis; vignette; efek cahaya bulan/lentera.
+- **Tanpa** gore, darah, monster, jumpscare berlebihan, simbol agama, atau wajah orang sungguhan.
+- 9:16 (1080×1920), 30 fps, durasi 50–65 dtk.
+- Subtitle bahasa Indonesia: putih, Montserrat 900, bayangan hitam, di area tengah-atas (y≈720), potongan 2–4 kata.
+- Label fakta kecil berwarna emas (mis. "4 DESEMBER 1872", "9 TONG KOSONG").
+- Watermark kiri atas: "U?  THE UNANSWERED" emas, opasitas 0.8 (sudah ada di `engine.py`).
+
+## 2. Struktur naskah (±55 dtk, ±140–160 kata)
+1. Hook misterius 0–4 dtk (1–2 kalimat).
+2. Pengenalan (4–14 dtk): siapa/apa/kapan/di mana.
+3. Kejadian inti (14–30 dtk).
+4. Fakta-fakta aneh (30–45 dtk).
+5. Penutup 45–55 dtk: teori disebut sebagai **teori**, lalu pertanyaan yang memancing komentar.
+- **Riset wajib** lewat web search (≥2 sumber tepercaya). Jangan mengarang nama, tanggal, angka, atau bukti. Bila sumber berbeda, pakai versi yang paling umum atau tulis "sekitar"/"menurut catatan". Kisah mistis/legenda disebut sebagai **legenda/cerita yang beredar**, bukan fakta.
+- Topik yang boleh: misteri belum terpecahkan (kapal/pesawat/orang hilang, kasus aneh), tempat & legenda mistis Indonesia dan dunia, fenomena aneh. Hindari: kasus kriminal dengan korban yang masih hidup/keluarga dekat yang mudah dikenali, tragedi baru (<10 tahun), isu SARA, politik, klaim medis, dan ajakan ritual.
+- Variasikan: selang-seling misteri dunia ↔ misteri/legenda Indonesia. Cek `topik.md` agar tidak mengulang topik.
+
+## 3. Suara narator (Google AI Studio, lewat browser bawaan Claude di laptop pemilik)
+- Buka `https://aistudio.google.com/generate-speech` (sudah login akun Google pemilik).
+- New chat → Create new dialog → Speaker settings → suara **Neno** (Deep and velvety, Deep pitch).
+- Style (isi lewat kotak "Describe the voice style", pakai form_input): *"Narator dokumenter misteri berbahasa Indonesia: suara rendah, tenang, misterius, artikulasi jelas. Tempo sedang agak cepat seperti narator video TikTok, jeda antar kalimat singkat. Seluruh narasi harus selesai dalam sekitar 55 detik."*
+- **Hati-hati:** pastikan teks naskah diketik di kotak "Speech block text", bukan di kotak Style.
+- Angka ditulis dengan kata ("tujuh November", "seribu tujuh ratus") supaya dibaca benar.
+- Run → tunggu sampai `document.querySelector('audio').duration` stabil.
+- **Tombol Download tidak menyimpan file** di browser bawaan. Ambil audio lewat javascript_tool: decode `audio.src` (data:audio/wav) → putar ke MediaStreamDestination → MediaRecorder opus 32 kbps → simpan base64 di `window.__mc` (jalankan async, lalu poll). Kembalikan `"B64START"+b64+"B64END"`; hasil besar otomatis tersimpan di file /tmp/claude-tool-results/… → ekstrak dengan regex + base64 → `narr_raw.webm` → ffmpeg ke wav.
+- Lalu `align.py` (ubah daftar kalimat) → `compress.py` (jeda antar kalimat 0.42 dtk) → `ffmpeg -af atempo=1.12–1.15` bila > 62 dtk → `timeline_s.json`.
+
+## 4. Visual (tools/)
+- `art.py`: contoh aset (langit, laut, kapal, peta, siluet, geladak, ruang muatan, papan log, tong). Untuk tiap episode buat aset baru sesuai topik dengan gaya & palet yang sama (SVG → PNG 1296×2304 di `layers/`).
+- `engine.py`: mesin komposit OpenCV (kamera, parallax, kabut, grain, subtitle, label, crossfade, watermark). Salin & ubah daftar `SCENES` + fungsi `scene()` per episode; adegan dipetakan ke kalimat lewat `S(i)`/`E(i)`.
+- Selalu render 6–10 frame cek dulu (`python3 engine.py chk 2.5 10 20 …`), lihat hasilnya, perbaiki, baru render penuh.
+- `mc_audio.py`: narasi + ombak/angin/drone gelap + efek (derit, lonceng, hit rendah) dengan ducking; sesuaikan efek dengan topik (mis. angin hutan, langkah, gemerisik), loudnorm −14 LUFS.
+- Nama file: `theunanswered-YYYY-MM-DD-1.mp4` / `-2.mp4`. Encode crf 24 + maxrate 6M (film grain membuat file besar; target < 60 MB).
+
+## 5. Hosting & posting
+- Push video ke repo ini: `theunanswered/videos/YYYY-MM-DD/<file>.mp4` → URL publik `https://anesoctavianus118.github.io/barangworthit-media/theunanswered/videos/YYYY-MM-DD/<file>.mp4` (GitHub Pages butuh 1–3 menit).
+- TikTok: Buffer org `6b278791d12dd721ceced4c8`, channel **theunanswered.id** `6b28d21e01be4a856c9768ca` (JANGAN pakai channel tiktokaffiliate7189 — itu barangworthit). upload_asset (url) → tunggu "ready" → create_post mode "shareNow", metadata {tiktok:{isAiGenerated:true}} (narasi suara AI), text = caption TikTok.
+- Instagram: Windsor `instagram` akun **17841430438453584** (theunanswered.id) → instagram_create_video_post (share_to_feed true, is_ai_generated true).
+- YouTube: Windsor `youtube` akun **239137** (theunanswered.id@gmail.com) → youtube_upload_video (privacy_status public, made_for_kids false, category_id "27" Education atau "24" Entertainment, judul ≤ 70 karakter diakhiri #shorts).
+- Paket gratis Buffer hanya 10 posting terjadwal untuk SELURUH organisasi (dipakai bersama barangworthit) → jangan antrekan seminggu di Buffer; posting dilakukan pada jam slot lewat send_later ke sesi.
+- Jam tayang (WIB): **19.00** dan **21.00** setiap hari.
+
+## 6. Caption
+- TikTok: 1–2 kalimat hook + pertanyaan + 5–8 hashtag (#misteri #misteriindonesia #theunanswered #faktaunik #kisahnyata …).
+- Instagram: sedikit lebih panjang, 8–12 hashtag, ajakan save & share.
+- YouTube Shorts: judul ≤ 70 karakter + #shorts; deskripsi 2 kalimat + 3–5 hashtag; sebut "Sumber: …" singkat.
