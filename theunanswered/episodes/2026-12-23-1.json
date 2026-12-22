@@ -1,52 +1,52 @@
 {
-  "judul": "Misteri Mercusuar Flannan: Tiga Penjaga yang Lenyap",
-  "topik": "Hilangnya tiga penjaga mercusuar Eilean Mòr, Kepulauan Flannan, Skotlandia, Desember 1900",
-  "ringkasan": "Pada 26 Desember 1900, kapal Hesperus menemukan mercusuar Eilean Mòr kosong: gerbang tertutup, jam berhenti, satu mantel tertinggal. James Ducat, Thomas Marshall, dan Donald MacArthur tak pernah ditemukan. Detail terkenal seperti kursi terbalik dan log badai ternyata rekaan belakangan; teori resmi Robert Muirhead menyebut ombak besar di pendaratan barat.",
+  "judul": "Misteri Dyatlov Pass",
+  "topik": "Insiden Dyatlov Pass (Celah Dyatlov), Pegunungan Ural Utara, Uni Soviet, Februari 1959 — sembilan pendaki merobek tenda dari dalam dan lari ke salju",
+  "ringkasan": "Februari 1959, sembilan pendaki Soviet pimpinan Igor Dyatlov merobek tenda mereka dari dalam dan lari ke salju bersuhu sekitar minus 30°C tanpa sepatu, lalu semuanya tewas — penyebabnya masih diperdebatkan sampai sekarang.",
   "sumber": [
-    "https://nrscotland.gov.uk/learning-and-events/research-guides/lighthouses/the-mystery-of-the-flannan-islands-lighthouse",
-    "https://blog.nrscotland.gov.uk/2023/12/12/flannan-isles-lighthouse-keepers-the-disappearance/",
-    "https://www.rmg.co.uk/stories/blog/what-caused-disappearance-flannan-isle-lighthouse-keepers",
-    "https://en.wikipedia.org/wiki/Flannan_Isles_Lighthouse",
-    "https://www.geograph.org.uk/photo/3201899",
-    "https://www.geograph.org.uk/photo/623920"
+    "https://www.nationalgeographic.com/science/article/has-science-solved-history-greatest-adventure-mystery-dyatlov",
+    "https://www.history.com/articles/dyatlov-pass-incident-soviet-hiker-death-mystery",
+    "https://www.rferl.org/a/russian-officials-reportedly-close-investigation-into-mysterious-1959-hiking-disaster-dyatlov/30722068.html",
+    "https://tass.com/emergencies/1177345",
+    "https://www.eurekalert.org/news-releases/923224",
+    "https://www.smithsonianmag.com/smart-news/scientists-may-have-finally-unraveled-mystery-dyatlov-pass-incident-180976886/",
+    "https://www.themoscowtimes.com/archive/the-deadly-case-of-9-fleeing-skiers"
   ],
   "cek_fakta": {
-    "klaim_diperiksa": 37,
-    "diperbaiki": 7,
-    "catatan": "Pemeriksa independen: 37 klaim (20 naskah, 10 teks layar, 7 caption), 0 salah, 0 tak terverifikasi. Diperbaiki 7: K10 \"siang\"→\"pagi\" 15 Des (batu tulis s.d. pukul 9 pagi, NRS); K11 kapal Archtor \"tak melihat cahayanya\"; K13 kemeja = dugaan Muirhead (\"Diduga…, cuaca buruk\"); K17 \"ombak raksasa\"→\"ombak besar tak terduga\" (teori resmi, bukan fakta terbukti); caption TikTok/IG + komentar IG + Threads dilunakkan/dirapikan. Kursi terbalik, makanan utuh & log badai disebut rekaan (puisi Gibson 1912, tambahan fiktif belakangan menurut Mike Dash).",
+    "klaim_diperiksa": 24,
+    "diperbaiki": 4,
+    "catatan": "Pemeriksa independen: 20 BENAR, 4 dilunakkan, 0 salah. Kalimat 8 tanpa detail \"jejak kaki\" (\"Mereka lari menuruni lereng menuju hutan\"); kalimat 11 \"penyebabnya lama diperdebatkan\" (bukan \"sulit dijelaskan\", karena kejaksaan 2020 & studi 2021 sudah memberi penjelasan); label layar \"KESIMPULAN 1959\" (bukan \"vonis\"); kalimat 15 memisahkan kesimpulan resmi/model ilmiah dari spekulasi UFO & senjata rahasia. Caption suhu memakai \"sekitar minus 30°C\". Kejaksaan 2020 (kasus dibuka ulang 2019); studi Gaume & Puzrin 2021 menyebut longsoran papan kecil masuk akal, bukan bukti pasti. Tanpa detail luka/gore.",
     "sumber": [
-      "https://blog.nrscotland.gov.uk/2023/12/12/flannan-isles-lighthouse-keepers-the-disappearance/",
-      "https://nrscotland.gov.uk/learning-and-events/research-guides/lighthouses/the-mystery-of-the-flannan-islands-lighthouse",
-      "https://en.wikipedia.org/wiki/Flannan_Isles_Lighthouse",
-      "https://www.rmg.co.uk/stories/blog/what-caused-disappearance-flannan-isle-lighthouse-keepers",
-      "https://www.historyhit.com",
-      "https://www.historic-uk.com",
-      "https://skeptoid.com/episodes/610"
+      "https://www.rferl.org/a/russian-officials-reportedly-close-investigation-into-mysterious-1959-hiking-disaster-dyatlov/30722068.html",
+      "https://tass.com/emergencies/1177345",
+      "https://www.nationalgeographic.com/premium/article/has-science-solved-history-greatest-adventure-mystery-dyatlov",
+      "https://www.eurekalert.org/news-releases/923224",
+      "https://www.smithsonianmag.com/smart-news/scientists-may-have-finally-unraveled-mystery-dyatlov-pass-incident-180976886/",
+      "https://www.history.com/articles/dyatlov-pass-incident-soviet-hiker-death-mystery"
     ]
   },
   "foto": [
     {
-      "url": "https://commons.wikimedia.org/wiki/File:St._Flannan%27s_Cell_and_Flannan_Isles_Lighthouse_-_geograph.org.uk_-_623920.jpg",
-      "lisensi": "CC BY-SA 2.0",
-      "kredit": "Foto: JJM, CC BY-SA 2.0 (geograph.org.uk, via Wikimedia Commons)",
-      "label_video": "EILEAN MÒR · FOTO 1993"
+      "url": "https://commons.wikimedia.org/wiki/File:%D0%92%D0%B8%D0%B4_%D1%81_%D0%9E%D1%82%D0%BE%D1%80%D1%82%D0%B5%D0%BD%D0%B0_-_panoramio.jpg",
+      "lisensi": "CC BY 3.0",
+      "kredit": "ents, CC BY 3.0, via Wikimedia Commons",
+      "label_video": "FOTO · PEMANDANGAN DARI GUNUNG OTORTEN (URAL UTARA)"
     },
     {
-      "url": "https://commons.wikimedia.org/wiki/File:Flannan_Isles-_the_lighthouse_from_the_sea_to_the_south_(geograph_3201899).jpg",
-      "lisensi": "CC BY-SA 2.0",
-      "kredit": "Foto: Chris Downer, CC BY-SA 2.0 (geograph.org.uk, via Wikimedia Commons)",
-      "label_video": "MERCUSUAR FLANNAN · FOTO 2012"
+      "url": "https://commons.wikimedia.org/wiki/File:Dyatlov.Volume_1.Original_cover.jpg",
+      "lisensi": "Domain publik (PD-ineligible)",
+      "kredit": "Kejaksaan Oblast Sverdlovsk, Uni Soviet (1959), domain publik, via Wikimedia Commons — bagian atas (lambang negara) dipotong",
+      "label_video": "FOTO ARSIP · SAMPUL BERKAS PERKARA, 1959"
     }
   ],
   "url_video": "https://anesoctavianus118.github.io/barangworthit-media/theunanswered/videos/2026-12-23/theunanswered-2026-12-23-1.mp4",
   "url_story": "https://anesoctavianus118.github.io/barangworthit-media/theunanswered/videos/2026-12-23/theunanswered-2026-12-23-1-story.mp4",
   "jam_tayang": "19.00 WIB",
-  "durasi_detik": 64.0,
-  "caption_tiktok": "Tiga penjaga mercusuar lenyap di pulau terpencil Skotlandia, gerbangnya masih tertutup rapat. Kenapa orang ketiga diduga keluar tanpa mantel? Follow @theunanswered.id untuk misteri tak terjawab lainnya. Menurutmu apa yang terjadi? #misteri #faktaunik #sejarah #flannanisles #theunanswered",
-  "caption_instagram": "26 Desember 1900. Kapal Hesperus tiba di Eilean Mòr, Kepulauan Flannan, Skotlandia. Mercusuarnya kosong.\n\nGerbang dan pintu tertutup. Jam berhenti. Lampu bersih, siap dinyalakan. Satu set mantel hujan tertinggal, diduga satu orang keluar hanya berkemeja.\n\nJames Ducat, Thomas Marshall, dan Donald MacArthur tak pernah ditemukan.\n\nKursi terbalik dan log tentang badai yang sering kamu dengar? Itu rekaan dari puisi dan tulisan bertahun-tahun kemudian. Yang nyata: kerusakan parah di pendaratan barat. Teori resmi menyebut ombak besar tak terduga.\n\nSimpan video ini dan kirim ke teman yang suka misteri. Versi lain ada di YouTube @theunansweredid.\n\nMenurutmu, kenapa orang ketiga ikut keluar?\n\n#misteri #misteridunia #faktaunik #sejarah #sejarahdunia #mercusuar #flannanisles #skotlandia #theunanswered #kisahnyata",
-  "komentar_pertama_ig": "Fakta tambahan: catatan terakhir ada di batu tulis, belum sempat disalin ke buku log, bertanggal 15 Desember 1900. Sejak itu tak ada yang tahu persis apa yang terjadi. Teori kamu apa? 👇",
-  "judul_youtube": "Misteri Mercusuar Flannan: 3 Penjaga Lenyap Tanpa Jejak #shorts",
-  "deskripsi_youtube": "Desember 1900, tiga penjaga mercusuar di Eilean Mòr, Kepulauan Flannan, Skotlandia, menghilang tanpa jejak. Kami pisahkan fakta dari laporan resmi dengan mitos yang beredar lebih dari seabad.\nSumber: National Records of Scotland (nrscotland.gov.uk), Royal Museums Greenwich (rmg.co.uk), Wikipedia (Flannan Isles Lighthouse).\n#misteri #sejarah #flannanisles #shorts\nIkuti juga: TikTok · Instagram · Threads @theunanswered.id",
-  "teks_threads": "Bayangin kamu jadi penjaga pengganti, naik ke mercusuar di pulau terpencil Skotlandia, dan tiga rekanmu nggak ada. Gerbang tertutup, jam berhenti, satu mantel hujan masih tertinggal. Itu kejadian nyata, ditemukan 26 Desember 1900 di Kepulauan Flannan. Yang lucu, detail paling terkenalnya (kursi terbalik, log badai) ternyata rekaan. Video lengkapnya di TikTok/IG @theunanswered.id & YouTube @theunansweredid. Kamu percaya teori ombak besar?",
-  "balasan_threads": "Fakta tambahan: di pendaratan barat, sebuah pelampung terlepas dari talinya di ketinggian sekitar 110 kaki (±33 meter) di atas laut. Ombak setinggi apa yang bisa sampai ke sana?"
+  "durasi_detik": 61.1,
+  "caption_tiktok": "Misteri Dyatlov Pass: sembilan pendaki merobek tenda mereka sendiri dari dalam… lalu lari ke salju sekitar minus 30°C tanpa sepatu. Tak satu pun pulang. 🏔️\n\nLongsoran salju, atau ada hal lain? Tulis teorimu di komentar 👇 Follow biar nggak ketinggalan misteri berikutnya.\n\n#misteri #dyatlovpass #misteribelumterpecahkan #faktaunik #kisahnyata #theunanswered #fyp",
+  "caption_instagram": "Misteri Dyatlov Pass: sembilan pendaki merobek tenda mereka sendiri… dari dalam. 🏔️\n\nFebruari 1959, Pegunungan Ural, Uni Soviet. Rombongan pimpinan Igor Dyatlov berkemah di lereng Kholat Syakhl. Tim pencari menemukan tenda mereka robek dan setengah tertimbun salju, mereka lari menuruni lereng — sebagian hanya berkaus kaki, sebagian tanpa alas kaki. Empat orang terakhir baru ditemukan sekitar dua bulan kemudian.\n\nPenyidik Soviet 1959 menulis: \"kekuatan alam yang tak tertahankan\". Tahun 2020 kejaksaan Rusia menyimpulkan longsoran salju, dan studi ilmiah 2021 bilang longsoran salju papan kecil memang mungkin. Tapi itu tetap teori — dan UFO atau senjata rahasia hanyalah spekulasi.\n\nMenurutmu apa yang terjadi malam itu? Tulis di komentar 👇\nSimpan video ini & kirim ke teman yang suka misteri.\n\nFollow @theunanswered.id untuk misteri lainnya — juga di YouTube @theunansweredid.\n\n#misteri #dyatlovpass #misteribelumterpecahkan #sejarahdunia #faktaunik #kisahnyata #pegununganural #misteridunia #theunanswered #reelsindonesia",
+  "komentar_pertama_ig": "Kalau kamu ada di tenda itu malam itu, apa yang bisa bikin kamu nekat merobek tenda dan lari tanpa sepatu ke salju sekitar minus 30°C? 👇",
+  "judul_youtube": "Dyatlov Pass: 9 Pendaki Merobek Tenda dari Dalam #shorts",
+  "deskripsi_youtube": "Februari 1959, sembilan pendaki pimpinan Igor Dyatlov merobek tenda mereka dari dalam di lereng Kholat Syakhl, Pegunungan Ural, lalu lari ke salju sekitar minus 30°C dan tak satu pun selamat. Kejaksaan Rusia (2020) menyimpulkan longsoran salju, tapi banyak yang masih ragu — menurutmu apa yang terjadi? Tulis di komentar.\n\nSumber: National Geographic, History.com, RFE/RL, TASS, Smithsonian, Gaume & Puzrin (Communications Earth & Environment, 2021)\nFoto: ents (CC BY 3.0); sampul berkas perkara 1959 (domain publik), Wikimedia Commons\n\n#misteri #dyatlovpass #misteribelumterpecahkan #theunanswered #shorts\n\nIkuti juga: TikTok · Instagram · Threads @theunanswered.id",
+  "teks_threads": "Tahun 1959, sembilan pendaki di Pegunungan Ural merobek tenda mereka sendiri dari dalam, terus lari ke salju sekitar minus 30 derajat, sebagian cuma pakai kaus kaki. Nggak ada yang selamat. Tahun 2020 kejaksaan Rusia bilang penyebabnya longsoran salju, tapi banyak yang masih ragu. Kalau kamu, apa yang bisa bikin kamu nekat lari keluar tenda? Video lengkapnya di TikTok/IG @theunanswered.id & YouTube @theunansweredid",
+  "balasan_threads": "Yang bikin makin aneh: empat orang terakhir baru ditemukan sekitar dua bulan kemudian, di jurang bersalju. Penyidik Soviet waktu itu cuma nulis: \"kekuatan alam yang tak tertahankan\". 🏔️"
 }
