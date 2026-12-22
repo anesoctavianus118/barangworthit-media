@@ -2,3 +2,4 @@
 - 2026-12-21 · Misteri kapal Mary Celeste (1872) — misteri dunia
 - 2026-12-21 · Lawang Sewu, Semarang (gedung NIS, penjara bawah tanah masa Jepang, legenda) — legenda Indonesia
 - 2026-12-22 · Flight 19, lima pesawat Avenger AL AS hilang (1945) — misteri dunia
+- 2026-12-22 · Alas Purwo, Banyuwangi (hutan & legenda kerajaan jin, Situs Kawitan) — legenda Indonesia
