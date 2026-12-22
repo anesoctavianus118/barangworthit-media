@@ -94,6 +94,8 @@ Penonton niche misteri banyak yang teliti; satu fakta salah bisa jadi bumerang. 
 > Urutan setiap kali posting YouTube: (1) jika theunanswered/youtube_tertunda.md berisi antrean, video TERLAMA di antrean diupload dulu via Buffer (create_post shareNow, asset video dari upload_asset url_video, metadata.youtube: type "short", title=judul_youtube, categoryId "27", madeForKids false, privacy "public", isAiGenerated true; text=deskripsi_youtube); video hari ini masuk antrean. (2) Jika jatah Buffer hari itu sudah terpakai, coba Windsor youtube_upload_video akun 239137 sekali. (3) Jika keduanya menolak karena limit: catat json episode di youtube_tertunda.md (commit & push), JANGAN upgrade/beli apa pun, sebut di laporan ke pemilik. Hapus dari antrean setiap video yang berhasil diupload.
 
 ## 6. Caption
+> **Lintas platform (wajib):** deskripsi_youtube diakhiri baris "Ikuti juga: TikTok · Instagram · Threads @theunanswered.id"; caption_instagram menyebut "YouTube @theunansweredid"; teks Threads menyebut TikTok/IG/YouTube. Caption TikTok cukup ajakan follow (TikTok tidak suka ajakan pindah platform di caption).
+
 - TikTok: 1–2 kalimat hook + pertanyaan + 5–8 hashtag (#misteri #misteriindonesia #theunanswered #faktaunik #kisahnyata …).
 - Instagram: sedikit lebih panjang, 8–12 hashtag, ajakan save & share.
 - YouTube Shorts: judul ≤ 70 karakter + #shorts; deskripsi 2 kalimat + 3–5 hashtag; sebut "Sumber: …" singkat.
