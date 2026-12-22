@@ -85,6 +85,13 @@ Penonton niche misteri banyak yang teliti; satu fakta salah bisa jadi bumerang. 
 > - Tetap: narasi selalu paling jelas (ducking efek & ambient saat narasi, efek keras di jeda), puncak efek < puncak narasi, tidak murahan/jumpscare. Laporkan daftar efek + waktunya di catatan produksi.
 
 
+
+### 4b-2. Peningkatan efek suara (masukan pemilik 22 Des: efek suara harus lebih terasa)
+- **Utamakan rekaman asli dari VidAssets** (plugin VidAssets: skill vidassets:sound-effects-pass, bebas royalti, buatan manusia) bila tool VidAssets tersedia di sesi: cari per momen (footsteps on wood, door slam, distant scream, whisper, heartbeat, thunder, ship creak, wind howl, riser, horror stinger, dll), pilih durasi pas, unduh. Jika sandbox tidak bisa mengunduh URL-nya, unduh lewat browser bawaan (fetch → base64, seperti trik audio) atau pakai horror_sfx.py sebagai cadangan. Simpan pustaka di theunanswered/sfx/ (commit file ≤5 MB/berkas) + index.md (nama, sumber, lisensi) supaya bisa dipakai ulang tanpa unduh lagi.
+- Kepadatan: 6–10 efek per video (bukan 4–7), plus 1 lapisan **ambient berkelanjutan** sesuai lokasi (angin/laut/hutan malam/ruang kosong bergema) di −24 s/d −20 LUFS di bawah narasi sepanjang video.
+- Level: efek kunci (pintu banting, stinger, dentum, petir) di puncak −3 dB dari puncak narasi (bukan setengah), riser 2–3 dtk sebelum fakta paling aneh, "whoosh"/"low hit" halus di setiap pergantian adegan besar. Sidechain/ducking: efek & ambient turun 4–6 dB saat narator bicara, naik di jeda.
+- Sebelum render final: dengarkan ulang lewat analisis (ffmpeg ebur128/astats per segmen) — pastikan efek terdengar jelas di HP (cek rentang 200 Hz–5 kHz cukup, jangan hanya bass), narasi tetap paling jelas.
+
 ### 4c. Skill penunjang kualitas (baca bila tersedia di sesi)
 - **animation-studio:animation-studio** dan **anthropic-skills:video-making**: ambil teknik gerak kamera, timing, easing, sinkron audio–gambar, dan cek kualitas; TETAP pakai gaya, palet, engine & aset The Unanswered (jangan ganti gaya visual).
 - **social-media-skills:short-form-video-script** + **hook-writer**: untuk naskah & hook. **social-media-skills:ai-music-and-sound**: aturan audio aman lisensi (tetap pakai efek sintesis sendiri, bukan lagu/sound trending berhak cipta).
