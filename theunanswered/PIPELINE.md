@@ -106,6 +106,18 @@ Penonton niche misteri banyak yang teliti; satu fakta salah bisa jadi bumerang. 
 - **social-media-skills:short-form-video-script** + **hook-writer**: untuk naskah & hook. **social-media-skills:ai-music-and-sound**: aturan audio aman lisensi (tetap pakai efek sintesis sendiri, bukan lagu/sound trending berhak cipta).
 - Cek akhir sebelum kirim ke pemilik: 6 frame (hook, tengah, foto arsip, figur, fakta terseram, penutup) tajam & teks utuh; narasi jelas di atas efek; tidak ada jeda hening >1,2 dtk; durasi 50–65 dtk.
 
+### 4d. Foley autentik, VFX, dan agen pemeriksa (masukan pemilik 22 Des sore — WAJIB)
+**Foley = suara rekaman asli untuk SETIAP aksi yang terlihat/disebut.**
+- Pakai bank rekaman asli `sfx_lib/` (lihat `sfx_lib/index.json`, `tools/sfx_lib.py --list`) SEBAGAI UTAMA; efek sintesis horror_sfx.py hanya pelengkap (riser, stinger, drone, whoosh) atau bila kategori kosong.
+- Permukaan harus cocok: lari di salju → `lari_salju`; jalan di gunung/kerikil → `langkah_kerikil`; hutan → `lari_hutan`/ranting; dermaga/kapal → `langkah_kayu`/`derit_kayu`; lorong/gedung → `langkah_batu`. Langkah disinkronkan ke gerak kaki figur (tiap langkah/hentakan terdengar), napas terengah saat lari.
+- Benda/kejadian di layar: api → `api_unggun`/`kobaran_api` + `api_whoosh` saat menyala; ledakan/meriam → `ledakan`/`meriam_jauh` + puing; petir → `petir`; hujan/badai/ombak/angin → rekamannya, berlapis per adegan; keramaian → `keramaian`; pesawat → `pesawat_baling2`; radio → `statis_radio`; koin, lonceng, pintu, kaca, rantai, hewan malam sesuai adegan.
+- Kredit CC BY / CC BY-SA dari sfx_lib wajib dicantumkan di deskripsi_youtube (pakai `sfx_lib.credits([...])`) dan disimpan di json episode field "kredit_audio".
+**VFX (tools/vfx.py) dipakai bila naskah/adegan membutuhkan:** rumah/kapal/hutan terbakar → `fire` + `smoke` + `embers` + `heat_haze`; ledakan → `explosion` + `camera_shake`; serangan kapal/meriam → `cannon`; badai → `lightning` + `rain`; gunung salju → `snow`/`blizzard`; obor/lentera → `torch`/`lantern`/`glow`. Waktu VFX disinkronkan dengan kata di timeline DAN dengan efek suaranya (api terlihat = api terdengar; kilat terlihat = guruh terdengar ±0,3–1 dtk kemudian). Tetap tanpa gore, tidak berlebihan.
+**Agen pemeriksa suara & visual (subagent terpisah, WAJIB sebelum render penuh dan setelah render):**
+- Menerima: daftar adegan engine (waktu, isi visual, figur & gerakannya), timeline kalimat, dan daftar event audio (sfx_remix.json).
+- Membuat tabel adegan demi adegan: aksi/benda/cuaca yang terlihat atau disebut → suara yang seharusnya ada → ada/tidak di daftar event (± 0,15 dtk) → VFX yang seharusnya ada. Juga memeriksa frame render (lihat dengan Read) untuk adegan aksi.
+- Setiap "tidak ada" harus diperbaiki produser sebelum video dikirim. Simpan tabel di folder kerja (qa_suara_visual.md) dan ringkasannya di catatan produksi.
+
 ## 5. Hosting & posting
 - Push video ke repo ini: `theunanswered/videos/YYYY-MM-DD/<file>.mp4` → URL publik `https://anesoctavianus118.github.io/barangworthit-media/theunanswered/videos/YYYY-MM-DD/<file>.mp4` (GitHub Pages butuh 1–3 menit).
 - TikTok: Buffer org `6b278791d12dd721ceced4c8`, channel **theunanswered.id** `6b28d21e01be4a856c9768ca` (JANGAN pakai channel tiktokaffiliate7189 — itu barangworthit). upload_asset (url) → tunggu "ready" → create_post mode "shareNow", metadata {tiktok:{isAiGenerated:true}} (narasi suara AI), text = caption TikTok.
