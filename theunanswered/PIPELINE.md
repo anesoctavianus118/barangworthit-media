@@ -77,6 +77,7 @@ Penonton niche misteri banyak yang teliti; satu fakta salah bisa jadi bumerang. 
 
 ### 4b. Efek suara (WAJIB di setiap video) — tools/horror_sfx.py
 - Efek orisinal hasil sintesis (bebas hak cipta): langkah, langkah_lari, pintu_derit, pintu_banting, ketukan, ledakan, petir, dentum, screech, jeritan_jauh, detak, bisikan, rantai, kaca_pecah, riser, stinger, angin, air_tetes, napas. Contoh semua efek: `python3 horror_sfx.py --demo demo.wav`.
+- Efek tambahan (22 Des): whoosh, swish, hit_kecil, boom_sub (transisi/hook), tik (aksen label emas), statis_radio, api_gemeretak, lonceng_jauh, ombak, kain_berkibar, ranting. Untuk mix padat dengan ducking efek + ambient berlapis per adegan pakai `tools/remix_core.py` (contoh: `/home/claude/work/2026-12-23-1/dyatlov_remix.py`), lalu `tools/ln14.sh mix2.wav audio_final.wav` (loudnorm 2-pass −14 LUFS).
 - Pakai SETELAH mix narasi+ambient (mc_audio.py), SEBELUM loudnorm: `python3 horror_sfx.py mix.wav mix_sfx.wav "langkah:6.2@0.7,pintu_banting:14.8@0.6,stinger:44.0@0.8"`.
 - Pilih efek yang COCOK (jumlah: lihat masukan 22 Des di bawah — 14–22 efek) dengan cerita & visual (kapal → angin/derit/rantai; gedung angker → langkah/pintu/bisikan/air_tetes; perang/kecelakaan → dentum/ledakan jauh; hilang di hutan → napas/detak/langkah_lari). Sinkronkan ke adegan & kata di timeline (mis. kata "pintu" → pintu_banting tepat di situ).
 - Pola: riser 2–3 dtk sebelum fakta paling aneh → stinger/dentum tepat di fakta itu. Hook 0–2 dtk boleh langsung 1 efek kuat.

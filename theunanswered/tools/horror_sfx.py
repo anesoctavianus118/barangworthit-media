@@ -5,11 +5,14 @@ Pakai:  python3 horror_sfx.py in.wav out.wav "langkah:3.2,pintu_banting:7.5,scre
   - "nama:detik" atau "nama:detik@volume" (volume default 1.0).
   - Buat demo semua efek:  python3 horror_sfx.py --demo demo.wav
 Daftar efek: langkah, langkah_lari, pintu_derit, pintu_banting, ketukan, ledakan, petir, dentum,
-  screech, jeritan_jauh, detak, bisikan, rantai, kaca_pecah, riser, stinger, angin, air_tetes, napas.
+  screech, jeritan_jauh, detak, bisikan, rantai, kaca_pecah, riser, stinger, angin, air_tetes, napas,
+  + (22 Des) whoosh, swish, hit_kecil, boom_sub (transisi/hook), tik (aksen label emas), statis_radio, api_gemeretak,
+  lonceng_jauh, ombak, kain_berkibar, ranting.
+  render_track(spec, n, sr) -> trek efek mono terpisah (untuk di-duck sendiri sebelum dicampur).
 Aturan: jangan menutupi narasi (taruh di jeda / di bawah -6 dB dari suara), maks 1 efek keras per 10 dtk."""
 import sys, numpy as np
 from scipy.io import wavfile
-from scipy.signal import butter, lfilter
+from scipy.signal import butter, lfilter, fftconvolve
 
 def _f(x, sr, lo=None, hi=None):
     if lo and hi: b, a = butter(2, [lo/(sr/2), hi/(sr/2)], "band")
@@ -21,11 +24,11 @@ def _t(d, sr): return np.arange(int(d*sr))/sr
 def _env(t, a=.005, k=8): return np.minimum(1, t/a)*np.exp(-t*k)
 def _rev(x, sr, dec=1.2, mix=.35):
     n = int(dec*sr); ir = np.random.default_rng(1).standard_normal(n)*np.exp(-np.arange(n)/sr*5/dec)
-    w = np.convolve(x, ir*.02)[:len(x)+n]; y = np.zeros(len(w)); y[:len(x)] = x
+    w = fftconvolve(x, ir*.02)[:len(x)+n]; y = np.zeros(len(w)); y[:len(x)] = x
     return y*(1-mix)+w*mix
 
 def make(kind, sr):
-    r = np.random.default_rng(abs(hash(kind)) % 999)
+    r = np.random.default_rng(sum(map(ord, kind)))  # deterministik (hash() acak per proses)
     N = lambda d: r.standard_normal(int(d*sr))
     if kind in ("langkah", "langkah_lari"):
         step, n = (.55, 5) if kind == "langkah" else (.28, 8)
@@ -115,10 +118,84 @@ def make(kind, sr):
     if kind == "napas":
         t = _t(3.2, sr); am = np.maximum(0, np.sin(2*np.pi*t/1.6))**1.5
         return _f(N(3.2), sr, 400, 2500)*am*.25
+
+    # ---- efek tambahan 22 Des (transisi, aksen, benda) ----
+    if kind in ("whoosh", "swish"):
+        d = .95 if kind == "whoosh" else .4
+        t = _t(d, sr); x = N(d); y = np.zeros_like(x); s1 = s2 = 0.0
+        pk = .55 if kind == "whoosh" else .5
+        fc = (300 + 3200*np.sin(np.pi*np.clip(t/d, 0, 1))**2) if kind == "whoosh" else (900 + 5500*np.sin(np.pi*t/d)**2)
+        g = 1 - np.exp(-2*np.pi*fc/sr)
+        for i in range(len(x)):          # lowpass dua kutub dengan frekuensi bergeser (sapuan udara)
+            s1 += g[i]*(x[i]-s1); s2 += g[i]*(s1-s2); y[i] = s2
+        y = _f(y, sr, 150, None) if kind == "whoosh" else _f(y, sr, 500, None)
+        env = np.sin(np.pi*np.clip(t/d, 0, 1))**1.6 * (1 + .6*np.exp(-((t/d-pk)/.12)**2))
+        y = y*env; y /= np.max(np.abs(y))+1e-9
+        return _rev(y*(.5 if kind == "whoosh" else .35), sr, .8, .25)
+    if kind == "hit_kecil":
+        t = _t(1.0, sr); x = np.sin(2*np.pi*(95-45*t)*t)*_env(t, .002, 7)
+        x += _f(N(1.0), sr, 120, 1800)*_env(t, .001, 45)*.35
+        return _rev(np.tanh(x*1.3)*.6, sr, 1.2, .35)
+    if kind == "boom_sub":
+        t = _t(3.0, sr); f = 58*np.exp(-t*1.1)+30
+        x = np.sin(2*np.pi*np.cumsum(f)/sr)*_env(t, .004, 1.3) + _f(N(3.0), sr, None, 140)*_env(t, .01, 2.2)*1.5
+        x += _f(N(3.0), sr, 300, 3000)*_env(t, .001, 30)*.15
+        return _rev(np.tanh(x*1.4)*.85, sr, 2.5, .4)
+    if kind == "tik":
+        t = _t(.6, sr); x = (np.sin(2*np.pi*2350*t)+.45*np.sin(2*np.pi*3525*t)+.2*np.sin(2*np.pi*5870*t))*_env(t, .0008, 11)
+        x += _f(N(.6), sr, 3000, 9000)*_env(t, .0005, 160)*.4
+        return _rev(x*.16, sr, 1.0, .35)
+    if kind == "statis_radio":
+        d = 1.6; t = _t(d, sr); gate = (np.sin(2*np.pi*(3+4*r.random())*t + 6*np.sin(2*np.pi*.9*t)) > -.3).astype(float)
+        gate = _f(gate, sr, None, 120); hiss = _f(N(d), sr, 700, 3800)*(.35+.65*gate)
+        crk = (r.random(len(t)) < .0025)*r.standard_normal(len(t))*4
+        bip = np.sin(2*np.pi*1020*t)*((t > .25) & (t < .37) | (t > 1.15) & (t < 1.27))*.5
+        x = (hiss + _f(crk, sr, 1000, 6000) + bip)*np.sin(np.pi*t/d)**.3
+        return np.tanh(x*.8)*.22
+    if kind == "api_gemeretak":
+        d = 3.0; t = _t(d, sr); x = np.zeros(len(t))
+        for i in range(int(70*d)):
+            i0 = int(r.random()*(len(t)-2000)); L = int((.003+.02*r.random())*sr); tt = np.arange(L)/sr
+            x[i0:i0+L] += r.standard_normal(L)*np.exp(-tt*(200+600*r.random()))*(.3+r.random())
+        roar = _f(N(d), sr, 60, 500)*(.6+.4*np.sin(2*np.pi*1.3*t)**2)*.5
+        x = np.tanh(_f(x, sr, 1200, 7000)*3)*.5 + roar
+        x = x*np.sin(np.pi*t/d)**.4; return x/(np.max(np.abs(x))+1e-9)*.4
+    if kind == "lonceng_jauh":
+        d = 4.5; t = _t(d, sr); f0 = 392
+        x = sum(a*np.sin(2*np.pi*f0*m*t)*np.exp(-t*k) for m, a, k in ((1, 1, .9), (2.0, .5, 1.3), (2.76, .45, 1.8), (5.4, .2, 3), (8.93, .1, 5)))
+        x *= np.minimum(1, t/.004); x = _f(x, sr, None, 2200)
+        return _rev(x*.2, sr, 3.0, .7)
+    if kind == "ombak":
+        d = 4.5; t = _t(d, sr); sw = np.exp(-((t-1.6)/.9)**2) + .5*np.exp(-((t-2.6)/.8)**2)
+        x = _f(N(d), sr, None, 600)*(.25+sw) + _f(N(d), sr, 1500, 6500)*sw**2*.35
+        return x*np.sin(np.pi*t/d)**.5*.45
+    if kind == "kain_berkibar":
+        d = 2.0; t = _t(d, sr); rate = 8 + 4*np.sin(2*np.pi*.7*t)
+        pulse = np.clip(np.sin(2*np.pi*np.cumsum(rate)/sr), 0, 1)**3
+        x = _f(N(d), sr, 250, 2800)*_f(pulse, sr, None, 80)*4
+        x = x*np.sin(np.pi*t/d)**.6; return x/(np.max(np.abs(x))+1e-9)*.4
+    if kind == "ranting":
+        out = np.zeros(int(.7*sr))
+        for j, (d0, a) in enumerate(((0, 1), (.05, .7), (.11, .5), (.19, .35))):
+            L = int(.04*sr); tt = np.arange(L)/sr
+            c = _f(r.standard_normal(L), sr, 900, 6500)*np.exp(-tt*120)*a + np.sin(2*np.pi*(420+300*r.random())*tt)*np.exp(-tt*90)*a*.4
+            i0 = int(d0*sr); out[i0:i0+L] += c
+        return _rev(out*.55, sr, .9, .3)
     raise ValueError("efek tidak dikenal: " + kind)
 
+def render_track(spec, n, sr):
+    """spec: daftar (nama, detik, volume) atau string "nama:dtk@vol,..." -> array mono panjang n."""
+    if isinstance(spec, str):
+        spec = [(k.strip(), float(a), float(v or 1)) for k, rest in (it.split(":") for it in filter(None, spec.split(","))) for a, _, v in [rest.partition("@")]]
+    out = np.zeros(n)
+    for k, at, vol in spec:
+        s = make(k, sr)*vol; i0 = int(at*sr); m = min(len(s), n-i0)
+        if m > 0: out[i0:i0+m] += s[:m]
+    return out
+
 ALL = ["langkah", "langkah_lari", "pintu_derit", "pintu_banting", "ketukan", "ledakan", "petir", "dentum", "screech",
-       "jeritan_jauh", "detak", "bisikan", "rantai", "kaca_pecah", "riser", "stinger", "angin", "air_tetes", "napas"]
+       "jeritan_jauh", "detak", "bisikan", "rantai", "kaca_pecah", "riser", "stinger", "angin", "air_tetes", "napas",
+       "whoosh", "swish", "hit_kecil", "boom_sub", "tik", "statis_radio", "api_gemeretak", "lonceng_jauh", "ombak", "kain_berkibar", "ranting"]
 
 if __name__ == "__main__":
     if sys.argv[1] == "--demo":
