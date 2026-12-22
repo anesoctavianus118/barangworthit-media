@@ -35,6 +35,19 @@ def make(kind, sr):
         tt = np.arange(int(.04 * sr)) / sr
         b, a = butter(2, 2500 / (sr / 2), "high")
         return .35 * lfilter(b, a, rng.standard_normal(len(tt))) * np.exp(-tt * 160)
+    if kind == "krik":  # jangkrik (hening canggung)
+        n = int(1.2 * sr); tt = np.arange(n) / sr
+        env = ((np.sin(2 * np.pi * 3.2 * tt) > 0.55).astype(float)) * (0.5 + 0.5 * np.sin(2 * np.pi * 38 * tt) ** 2)
+        return .10 * np.sin(2 * np.pi * 4300 * tt) * env
+    if kind == "tss":  # ba-dum-tss (punchline)
+        out = np.zeros(int(1.0 * sr))
+        for i, (f, at) in enumerate([(180, 0.0), (130, 0.16)]):
+            tt = np.arange(int(.18 * sr)) / sr; i0 = int(at * sr)
+            out[i0:i0 + len(tt)] += .45 * np.sin(2 * np.pi * f * tt * (1 - tt)) * np.exp(-tt * 18)
+        n = int(.6 * sr); i0 = int(.34 * sr); tt = np.arange(n) / sr
+        b, a = butter(2, 5000 / (sr / 2), "high")
+        out[i0:i0 + n] += .30 * lfilter(b, a, rng.standard_normal(n)) * np.exp(-tt * 7)
+        return out
     raise ValueError(kind)
 
 if __name__ == "__main__":

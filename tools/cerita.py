@@ -203,8 +203,8 @@ def siluet(x, y=STAGE_Y, s=1.0, shirt="#2fd4a7", cap="#2fd4a7", la=(8, 10), ra=(
 
 def person(x, y=STAGE_Y, s=1.0, shirt="#2fd4a7", la=(8, 10), ra=(-8, -10), ll=4, rl=-4,
            look=0.0, mood="normal", blink=0.0, tilt=0.0, bob=0.0, flip=False,
-           skin="#f1c19a", hair="#3a2416", hair_style="long", pants="#34507e", shoes="#2a2a35"):
-    """Tokoh manusia 2D (kulit, rambut, wajah ekspresif). Parameter pose sama dengan siluet().
+           skin="#f1c19a", hair="#3a2416", hair_style="long", pants="#34507e", shoes="#2a2a35", talk=0.0):
+    """Tokoh manusia 2D (talk 0..1 = mulut terbuka saat bicara; pakai talk_amount() untuk lip-sync kasar) (kulit, rambut, wajah ekspresif). Parameter pose sama dengan siluet().
     hair_style: long (rambut sebahu, perempuan) | short (pendek, laki-laki).
     Mengembalikan (svg, {"L": (x,y), "R": (x,y)}) posisi tangan di layar."""
     f = -1 if flip else 1
@@ -284,12 +284,22 @@ def person(x, y=STAGE_Y, s=1.0, shirt="#2fd4a7", la=(8, 10), ra=(-8, -10), ll=4,
             h.append(f'<path d="M{lx-12:.1f} 48 L{lx+14:.1f} 44" stroke="#7a2e2e" stroke-width="6" stroke-linecap="round"/>')
         else:
             h.append(f'<path d="M{lx-16:.1f} 42 Q{lx:.1f} 54 {lx+16:.1f} 42" stroke="#7a2e2e" stroke-width="6" fill="none" stroke-linecap="round"/>')
+    if talk > 0.05:  # mulut bicara
+        h.append(f'<ellipse cx="{lx:.1f}" cy="47" rx="{11+3*talk:.1f}" ry="{3+11*talk:.1f}" fill="#6b2323"/>'
+                 f'<ellipse cx="{lx:.1f}" cy="{50+6*talk:.1f}" rx="{6+2*talk:.1f}" ry="{2+3*talk:.1f}" fill="#e27a7a"/>')
     h.append(f'<path d="M{lx+2:.1f} 14 Q{lx+8:.1f} 26 {lx-2:.1f} 28" stroke="{skin_d}" stroke-width="5" fill="none" stroke-linecap="round"/>')  # hidung
     g.append(f'<g transform="translate(0,{headY}) rotate({tilt:.2f})">{"".join(h)}</g>')
     sx = f * s
     svg = f'<ellipse cx="{x:.1f}" cy="{y+12:.1f}" rx="{125*s:.1f}" ry="{20*s:.1f}" fill="#000" opacity=".35"/>' \
           f'<g transform="translate({x:.1f},{y:.1f}) scale({sx:.3f},{s:.3f})">{"".join(g)}</g>'
     return svg, hands
+
+def talk_amount(t, windows, rate=11.0):
+    """Gerak mulut kasar: 0..1 selama t berada di salah satu (mulai, selesai)."""
+    for a, b in windows:
+        if a <= t <= b:
+            return max(0.0, 0.55 + 0.45 * math.sin(t * rate) * math.sin(t * rate * 0.53 + 1.3))
+    return 0.0
 
 def walk(t, speed=2.2, amp=22):
     """Pose jalan: (ll, rl, la, ra, bob)."""
