@@ -430,6 +430,111 @@ def fly(t, start, dur, p0, p1, h=160):
     k = ease_io(prog(t, start, dur))
     return lerp(p0[0], p1[0], k), lerp(p0[1], p1[1], k) - h * 4 * k * (1 - k), k
 
+
+# ---------------------------------------------------------------- properti tambahan (upgrade 22 Des)
+def desk(x, open_k=0.0, inside="", top=""):
+    """Meja kecil dengan laci di lantai (x = tengah). open_k 0..1 laci tertarik keluar,
+    inside = svg isi laci (relatif: tengah laci di (0,-330)), top = svg di atas meja (relatif, permukaan y=-400)."""
+    y = FLOOR_Y + 40
+    k = ease_out(open_k)
+    s = [f'<g transform="translate({x:.1f},{y})">']
+    s.append('<rect x="-200" y="-400" width="400" height="34" rx="8" fill="#a8744c"/><rect x="-200" y="-372" width="400" height="8" fill="#000" opacity=".2"/>')
+    s.append('<rect x="-180" y="-366" width="26" height="366" fill="#7d5235"/><rect x="154" y="-366" width="26" height="366" fill="#7d5235"/>')
+    s.append('<rect x="-154" y="-366" width="308" height="120" fill="#5e3d27"/>')
+    if k > 0:
+        dh = 110 * k
+        s.append(f'<path d="M-150 -366 L150 -366 L{150+24*k:.1f} {-366+dh:.1f} L{-150-24*k:.1f} {-366+dh:.1f} Z" fill="#2a1a10"/>')
+        s.append(f'<g transform="translate(0,{dh*0.55:.1f})">{inside}</g>')
+    fy = -356 + 110 * k
+    sc = 1 + 0.08 * k
+    s.append(f'<g transform="translate(0,{fy:.1f}) scale({sc:.3f})"><rect x="-150" y="0" width="300" height="100" rx="8" fill="#c08a5e" stroke="#0a0a12" stroke-width="6"/>'
+             '<rect x="-40" y="40" width="80" height="16" rx="8" fill="#3a2416"/></g>')
+    s.append(top)
+    return "".join(s) + "</g>"
+
+def tangle(cx, cy, k=1.0, w=260, h=120, cols=("#f4f4f4", "#1a1a22", "#ff7a59"), t=0.0, seed=1):
+    """Kabel kusut: beberapa garis kusut bergelombang. k 0..1 seberapa kusut/panjang."""
+    out = ""
+    for j, col in enumerate(cols):
+        n = int(12 + 90 * clamp(k))
+        pts = []
+        for i in range(n):
+            u = i / 6.0 + seed * 1.3 + j * 2.1
+            px = cx + w * 0.5 * math.sin(1.7 * u + j) * math.cos(0.61 * u) + 3 * math.sin(t * 4 + i)
+            py = cy + h * 0.5 * math.sin(2.3 * u + j * 0.7) * math.cos(0.37 * u)
+            pts.append(f"{px:.1f},{py:.1f}")
+        out += f'<polyline points="{" ".join(pts)}" fill="none" stroke="#0a0a12" stroke-width="13" stroke-linejoin="round" stroke-linecap="round"/>'
+        out += f'<polyline points="{" ".join(pts)}" fill="none" stroke="{col}" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>'
+    return out
+
+def coil(cx, cy, k=1.0, col="#f4f4f4", r=70, plug=True):
+    """Kabel tergulung rapi (spiral lingkaran), digambar bertahap k 0..1."""
+    n = int(8 + 120 * clamp(k))
+    pts = []
+    for i in range(n):
+        a = i / 120 * 4 * 2 * math.pi
+        rr = r * (1 - 0.06 * math.sin(a * 0.5)) - i * 0.06
+        pts.append(f"{cx + rr * math.cos(a):.1f},{cy + rr * 0.8 * math.sin(a):.1f}")
+    out = f'<polyline points="{" ".join(pts)}" fill="none" stroke="#0a0a12" stroke-width="14" stroke-linecap="round"/>'
+    out += f'<polyline points="{" ".join(pts)}" fill="none" stroke="{col}" stroke-width="8" stroke-linecap="round"/>'
+    if plug and k > 0.95:
+        out += f'<rect x="{cx+r-8}" y="{cy-20}" width="34" height="40" rx="6" fill="{col}" stroke="#0a0a12" stroke-width="5"/>'
+    return out
+
+CLIP = ('<g><path d="M-38 -10 L38 -10 L30 34 L-30 34 Z" fill="#15151c" stroke="#0a0a12" stroke-width="4"/>'
+        '<path d="M-24 -10 L-30 -52 L-8 -52 L-12 -10" fill="none" stroke="#cfd6e6" stroke-width="7" stroke-linejoin="round"/>'
+        '<path d="M24 -10 L30 -52 L8 -52 L12 -10" fill="none" stroke="#cfd6e6" stroke-width="7" stroke-linejoin="round"/></g>')
+
+def tube(label="", w=230, h=86):
+    """Tabung karton (tisu bekas) berbaring, pusat (0,0)."""
+    return (f'<rect x="{-w/2}" y="{-h/2}" width="{w}" height="{h}" rx="10" fill="#c9965f" stroke="#0a0a12" stroke-width="6"/>'
+            f'<path d="M{-w/2+30} {-h/2} L{-w/2+70} {h/2} M{-w/2+90} {-h/2} L{-w/2+130} {h/2} M{-w/2+150} {-h/2} L{-w/2+190} {h/2}" stroke="#a87a48" stroke-width="5"/>'
+            f'<ellipse cx="{w/2}" cy="0" rx="18" ry="{h/2}" fill="#5a3b22" stroke="#0a0a12" stroke-width="6"/>'
+            + (f'<text x="-10" y="12" text-anchor="middle" font-family="Anton" font-size="36" fill="#0a0a12">{esc(label)}</text>' if label else ""))
+
+def basket(x, y, fill_k=0.0, w=240, h=150):
+    """Keranjang anyaman (pusat bawah di x,y). fill_k 0..1 tumpukan barang di dalamnya."""
+    s = [f'<g transform="translate({x:.1f},{y:.1f})">']
+    s.append(f'<path d="M{-w/2-20} {-h} Q0 {-h-120} {w/2+20} {-h}" stroke="#8a5a2c" stroke-width="14" fill="none"/>')
+    if fill_k > 0:
+        mh = 70 * clamp(fill_k)
+        s.append(f'<path d="M{-w/2+10} {-h+10} Q-40 {-h-mh} 10 {-h-mh*0.7:.1f} Q60 {-h-mh*1.1:.1f} {w/2-10} {-h+10} Z" fill="#e07ab8"/>'
+                 f'<circle cx="-30" cy="{-h-mh*0.5:.1f}" r="{20*clamp(fill_k*2):.1f}" fill="#4e7dff"/><rect x="20" y="{-h-mh*0.8:.1f}" width="50" height="{30*clamp(fill_k*1.5):.1f}" fill="#ffd34d"/>')
+    s.append(f'<path d="M{-w/2-20} {-h} L{w/2+20} {-h} L{w/2-10} 0 L{-w/2+10} 0 Z" fill="#c98a4b" stroke="#0a0a12" stroke-width="7" stroke-linejoin="round"/>')
+    for i in range(1, 4):
+        yy = -h + i * h / 4
+        s.append(f'<line x1="{-w/2-20+i*8}" y1="{yy}" x2="{w/2+20-i*8}" y2="{yy}" stroke="#8a5a2c" stroke-width="5"/>')
+    for i in range(-3, 4):
+        s.append(f'<line x1="{i*w/7}" y1="{-h}" x2="{i*w/8}" y2="0" stroke="#8a5a2c" stroke-width="4"/>')
+    return "".join(s) + "</g>"
+
+def sofa(x, y=FLOOR_Y + 60, col="#c0504d", w=440):
+    """Sofa 2 dudukan (pusat bawah di x,y)."""
+    return (f'<g transform="translate({x:.1f},{y})"><rect x="{-w/2}" y="-250" width="{w}" height="150" rx="40" fill="{col}"/>'
+            f'<rect x="{-w/2-30}" y="-170" width="70" height="150" rx="30" fill="{col}"/><rect x="{w/2-40}" y="-170" width="70" height="150" rx="30" fill="{col}"/>'
+            f'<rect x="{-w/2+30}" y="-130" width="{w-60}" height="80" rx="20" fill="{col}"/><rect x="{-w/2+30}" y="-130" width="{w-60}" height="80" rx="20" fill="#000" opacity=".12"/>'
+            f'<rect x="{-w/2}" y="-40" width="20" height="40" fill="#3a2416"/><rect x="{w/2-20}" y="-40" width="20" height="40" fill="#3a2416"/></g>')
+
+def timer(x, y, t, start, secs, urgent=False, sc=1.0):
+    """Badge hitung mundur bulat (mis. 05:00). secs = sisa detik yang ditampilkan."""
+    k = pop_scale(t, start) * sc
+    if k <= 0: return ""
+    secs = max(0, int(secs))
+    col = "#e5484d" if urgent else "#2fd4a7"
+    pulse = 1 + (0.06 * math.sin(t * 10) if urgent else 0)
+    return at(x, y, k * pulse, f'<circle r="92" fill="#0d1230" stroke="{col}" stroke-width="12"/>'
+              f'<rect x="-16" y="-120" width="32" height="26" rx="6" fill="{col}"/>'
+              f'<text x="0" y="22" text-anchor="middle" font-family="Anton" font-size="64" fill="#ffffff">{secs//60:02d}:{secs%60:02d}</text>')
+
+def bubble(x, y, t, start, text, end=None, w=430):
+    """Gelembung chat (pesan masuk) yang muncul memantul."""
+    k = pop_scale(t, start) * (1 - (prog(t, end, .25) if end else 0))
+    if k <= 0.01: return ""
+    return at(x, y, k, f'<rect x="{-w/2}" y="-60" width="{w}" height="120" rx="34" fill="#ffffff" stroke="#0a0a12" stroke-width="6"/>'
+              f'<path d="M{-w/2+50} 56 L{-w/2+30} 100 L{-w/2+100} 58" fill="#ffffff" stroke="#0a0a12" stroke-width="6" stroke-linejoin="round"/>'
+              f'<rect x="{-w/2+44}" y="50" width="64" height="12" fill="#ffffff"/>'
+              f'<text x="0" y="16" text-anchor="middle" font-family="Inter" font-weight="800" font-size="40" fill="#0a0a12">{esc(text)}</text>')
+
 # ---------------------------------------------------------------- judul & subtitle
 def title(t, small, big, start, end=None, y=250):
     """Judul atas: baris kecil putih + 1–2 baris besar Anton kuning."""

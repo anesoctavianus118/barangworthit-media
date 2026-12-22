@@ -7,11 +7,11 @@ from scipy.signal import butter, lfilter
 SR = 44100
 dur = float(sys.argv[1]); out = sys.argv[2]
 cuts = [float(x) for x in sys.argv[3].split(",")] if len(sys.argv) > 3 and sys.argv[3] else []
-rng = np.random.default_rng(7)
+rng = np.random.default_rng(int(__import__("os").environ.get("SEED", 7)))
 N = int(dur * SR)
 t = np.arange(N) / SR
 mix = np.zeros(N)
-bpm = 96; beat = 60 / bpm; bar = 4 * beat
+bpm = float(__import__("os").environ.get("BPM", 96)); beat = 60 / bpm; bar = 4 * beat
 
 def note(freq, start, length, amp, harm=(1, .45, .2, .08), decay=2.2):
     i0 = int(start * SR); n = int(length * SR)

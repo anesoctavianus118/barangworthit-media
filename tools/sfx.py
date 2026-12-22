@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Efek suara kecil orisinal (sintesis) ditumpuk di atas musik: pop, ding, whoosh, boing.
+"""Efek suara kecil orisinal (sintesis) ditumpuk di atas musik: pop, ding, whoosh, boing, knock (ketuk pintu), tick (detak jam).
 Pakai: python3 sfx.py music.wav out.wav "ding:3.2,pop:5.1,whoosh:7.0"
 Contoh pemakaian: ding saat trik/centang muncul, pop saat benda muncul, whoosh saat pindah babak,
 boing saat tokoh kaget."""
@@ -23,6 +23,18 @@ def make(kind, sr):
         tt = np.arange(int(.4 * sr)) / sr
         f = 260 + 120 * np.sin(2 * np.pi * 9 * tt) * np.exp(-tt * 6)
         return .3 * np.sin(2 * np.pi * np.cumsum(f) / sr) * np.exp(-tt * 7)
+    if kind == "knock":  # ketukan pintu: 3 dentuman kayu
+        n = int(.75 * sr); out = np.zeros(n)
+        for j, st in enumerate((0, .2, .4)):
+            tt = np.arange(int(.12 * sr)) / sr; i0 = int(st * sr)
+            b, a = butter(2, [120 / (sr / 2), 900 / (sr / 2)], "band")
+            hit = lfilter(b, a, rng.standard_normal(len(tt))) * np.exp(-tt * 45) * 1.6 + .5 * np.sin(2 * np.pi * 180 * tt) * np.exp(-tt * 40)
+            out[i0:i0 + len(tt)] += hit
+        return .5 * out
+    if kind == "tick":  # detak jam
+        tt = np.arange(int(.04 * sr)) / sr
+        b, a = butter(2, 2500 / (sr / 2), "high")
+        return .35 * lfilter(b, a, rng.standard_normal(len(tt))) * np.exp(-tt * 160)
     raise ValueError(kind)
 
 if __name__ == "__main__":
