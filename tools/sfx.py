@@ -48,6 +48,19 @@ def make(kind, sr):
         b, a = butter(2, 5000 / (sr / 2), "high")
         out[i0:i0 + n] += .30 * lfilter(b, a, rng.standard_normal(n)) * np.exp(-tt * 7)
         return out
+    if kind == "sadtrombone":  # wah wah wah waaah (gagal/sial)
+        out = []
+        for f0, d in [(392, .32), (370, .32), (349, .32), (330, 1.1)]:
+            tt = np.arange(int(d * sr)) / sr
+            vib = 1 + (0.02 * np.sin(2 * np.pi * 6 * tt) if d > 1 else 0)
+            ph = 2 * np.pi * np.cumsum(f0 * vib) / sr
+            env = np.minimum(1, tt / .03) * np.exp(-tt * (1.2 if d > 1 else 3))
+            out.append(.22 * (np.sin(ph) + .5 * np.sin(2 * ph) + .3 * np.sin(3 * ph)) * env)
+        return np.concatenate(out)
+    if kind == "roket":  # gemuruh roket meluncur
+        n = int(2.2 * sr); tt = np.arange(n) / sr
+        b, a = butter(2, [80 / (sr / 2), 1200 / (sr / 2)], "band")
+        return .45 * lfilter(b, a, rng.standard_normal(n)) * np.minimum(1, tt / .2) * np.exp(-tt * 0.9)
     raise ValueError(kind)
 
 if __name__ == "__main__":

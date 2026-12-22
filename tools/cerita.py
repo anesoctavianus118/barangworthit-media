@@ -203,9 +203,12 @@ def siluet(x, y=STAGE_Y, s=1.0, shirt="#2fd4a7", cap="#2fd4a7", la=(8, 10), ra=(
 
 def person(x, y=STAGE_Y, s=1.0, shirt="#2fd4a7", la=(8, 10), ra=(-8, -10), ll=4, rl=-4,
            look=0.0, mood="normal", blink=0.0, tilt=0.0, bob=0.0, flip=False,
-           skin="#f1c19a", hair="#3a2416", hair_style="long", pants="#34507e", shoes="#2a2a35", talk=0.0):
+           skin="#f1c19a", hair="#3a2416", hair_style="long", pants="#34507e", shoes="#2a2a35", talk=0.0,
+           shorts=False, eyes=1.0, slim=1.0, shadow=True):
     """Tokoh manusia 2D (talk 0..1 = mulut terbuka saat bicara; pakai talk_amount() untuk lip-sync kasar) (kulit, rambut, wajah ekspresif). Parameter pose sama dengan siluet().
-    hair_style: long (rambut sebahu, perempuan) | short (pendek, laki-laki).
+    hair_style: long (rambut sebahu, perempuan) | short (pendek, laki-laki) | messy (berantakan, jabrik).
+    mood: normal|worried|happy|shock|think|blank|angry|sad|despair. shorts=True celana pendek (betis kulit),
+    eyes = skala mata (1.3 = mata besar kartun), slim = lebar badan (0.85 = kurus).
     Mengembalikan (svg, {"L": (x,y), "R": (x,y)}) posisi tangan di layar."""
     f = -1 if flip else 1
     hipY, shY, headY = -255 + bob, -478 + bob, -600 + bob
@@ -220,18 +223,24 @@ def person(x, y=STAGE_Y, s=1.0, shirt="#2fd4a7", la=(8, 10), ra=(-8, -10), ll=4,
     for hx, a in ((-28, ll), (28, rl)):
         kx, ky = hx + 125 * math.sin(rad(a)), hipY + 125 * math.cos(rad(a))
         ex, ey = hx + 245 * math.sin(rad(a)), hipY + 245 * math.cos(rad(a))
-        g.append(f'<line x1="{hx}" y1="{hipY}" x2="{ex:.1f}" y2="{ey:.1f}" stroke="{pants}" stroke-width="44" stroke-linecap="round"/>')
-        g.append(f'<line x1="{kx:.1f}" y1="{ky:.1f}" x2="{ex:.1f}" y2="{ey:.1f}" stroke="#000" stroke-opacity=".10" stroke-width="44"/>')
+        if shorts:
+            g.append(f'<line x1="{kx:.1f}" y1="{ky:.1f}" x2="{ex:.1f}" y2="{ey:.1f}" stroke="{skin}" stroke-width="26" stroke-linecap="round"/>')
+            g.append(f'<line x1="{hx}" y1="{hipY}" x2="{hx+105*math.sin(rad(a)):.1f}" y2="{hipY+105*math.cos(rad(a)):.1f}" stroke="{pants}" stroke-width="52" stroke-linecap="butt"/>')
+        else:
+            g.append(f'<line x1="{hx}" y1="{hipY}" x2="{ex:.1f}" y2="{ey:.1f}" stroke="{pants}" stroke-width="44" stroke-linecap="round"/>')
+            g.append(f'<line x1="{kx:.1f}" y1="{ky:.1f}" x2="{ex:.1f}" y2="{ey:.1f}" stroke="#000" stroke-opacity=".10" stroke-width="44"/>')
         g.append(f'<path d="M{ex-22:.1f} {ey+2:.1f} Q{ex-22:.1f} {ey-16:.1f} {ex:.1f} {ey-16:.1f} L{ex+18:.1f} {ey-14:.1f} Q{ex+46:.1f} {ey-6:.1f} {ex+46:.1f} {ey+10:.1f} L{ex-22:.1f} {ey+12:.1f} Z" fill="{shoes}"/>')
         g.append(f'<rect x="{ex-24:.1f}" y="{ey+8:.1f}" width="72" height="7" rx="3" fill="#fff" opacity=".85"/>')
     # badan: kaos dengan bahu membulat + pinggang
+    g.append(f'<g transform="scale({slim:.3f},1)">')
     g.append(f'<path d="M-70 {shY+26} Q-70 {shY} -40 {shY-6} L40 {shY-6} Q70 {shY} 70 {shY+26} L62 {hipY+8} Q0 {hipY+22} -62 {hipY+8} Z" fill="{shirt}"/>')
     g.append(f'<path d="M-62 {hipY-24} Q0 {hipY-8} 62 {hipY-24} L62 {hipY+8} Q0 {hipY+22} -62 {hipY+8} Z" fill="#000" opacity=".10"/>')
     g.append(f'<path d="M-24 {shY-6} Q0 {shY+22} 24 {shY-6} Z" fill="{skin}"/>')  # kerah V
     g.append(f'<rect x="-17" y="{shY-40}" width="34" height="42" rx="10" fill="{skin_d}"/>')  # leher
+    g.append('</g>')
     # lengan: lengan baju pendek, lengan bawah kulit, tangan
     for side, (a1, a2), key in ((-1, la, "L"), (1, ra, "R")):
-        sx, sy = side * 58, shY + 26
+        sx, sy = side * 58 * slim, shY + 26
         ex, ey = sx + 112 * math.sin(rad(a1)), sy + 112 * math.cos(rad(a1))
         hx, hy = ex + 108 * math.sin(rad(a1 + a2)), ey + 108 * math.cos(rad(a1 + a2))
         mx, my = sx + 62 * math.sin(rad(a1)), sy + 62 * math.cos(rad(a1))
@@ -248,13 +257,17 @@ def person(x, y=STAGE_Y, s=1.0, shirt="#2fd4a7", la=(8, 10), ra=(-8, -10), ll=4,
     # rambut depan
     if hair_style == "long":
         h.append(f'<path d="M-80 4 Q-86 -92 0 -96 Q86 -92 80 4 Q70 -40 40 -52 Q{10+lx} -30 -10 -58 Q-50 -40 -80 4 Z" fill="{hair}"/>')
+    elif hair_style == "messy":
+        h.append(f'<path d="M-80 0 Q-92 -70 -60 -96 L-74 -122 L-34 -108 L-30 -140 L2 -112 L20 -146 L38 -108 L74 -128 L64 -92 Q92 -64 80 -4 Q70 -46 44 -56 L30 -40 L16 -60 Q-6 -44 -24 -62 L-38 -44 Q-62 -50 -80 0 Z" fill="{hair}"/>'
+                 f'<path d="M-22 -60 L-6 -30 L4 -58 Z" fill="{hair}"/>')
     else:
         h.append(f'<path d="M-78 -6 Q-84 -98 4 -98 Q84 -94 78 -10 Q66 -50 30 -56 Q0 -44 -26 -60 Q-60 -46 -78 -6 Z" fill="{hair}"/>'
                  f'<path d="M-20 -96 Q10 -118 34 -96 Z" fill="{hair}"/>')
     ey, eh = 6, max(0.08, 1 - blink)
     # pipi merona
     h.append(f'<ellipse cx="{-42+lx:.1f}" cy="34" rx="15" ry="9" fill="#ff8a8a" opacity=".35"/><ellipse cx="{42+lx:.1f}" cy="34" rx="15" ry="9" fill="#ff8a8a" opacity=".35"/>')
-    brow = {"normal": (0, 0), "worried": (-12, 2), "shock": (-14, -10), "think": (-2, -2), "happy": (-6, -4)}[mood]
+    brow = {"normal": (0, 0), "worried": (-12, 2), "shock": (-14, -10), "think": (-2, -2), "happy": (-6, -4),
+            "blank": (0, 0), "angry": (10, -8), "sad": (-14, 4), "despair": (-16, 4)}[mood]
     for side in (-1, 1):
         bx = side * 30 + lx
         inner, outer = brow
@@ -267,12 +280,14 @@ def person(x, y=STAGE_Y, s=1.0, shirt="#2fd4a7", la=(8, 10), ra=(-8, -10), ll=4,
             h.append(f'<path d="M{bx-13:.1f} {ey+4} Q{bx:.1f} {ey-12} {bx+13:.1f} {ey+4}" stroke="#2b1a10" stroke-width="6" fill="none" stroke-linecap="round"/>')
         h.append(f'<path d="M{lx-26:.1f} 40 Q{lx:.1f} 70 {lx+26:.1f} 40 Z" fill="#7a2e2e"/><path d="M{lx-18:.1f} 44 Q{lx:.1f} 52 {lx+18:.1f} 44 L{lx+16:.1f} 48 Q{lx:.1f} 55 {lx-16:.1f} 48 Z" fill="#fff"/>')
     else:
-        big = 1.3 if mood == "shock" else 1.0
+        big = (1.3 if mood in ("shock", "despair") else 1.0) * eyes
         for side in (-1, 1):
             bx = side * 30 + lx
+            if mood == "blank":  # tatapan kosong: titik kecil
+                h.append(f'<circle cx="{bx:.1f}" cy="{ey}" r="{4*eyes:.1f}" fill="#2b1a10"/>'); continue
             h.append(f'<ellipse cx="{bx:.1f}" cy="{ey}" rx="{13*big:.1f}" ry="{16*big*eh:.1f}" fill="#fff"/>')
             if eh > 0.3:
-                pr = 7 if mood == "shock" else 10
+                pr = (6 if mood in ("shock", "despair") else 10) * (eyes ** 0.5)
                 h.append(f'<circle cx="{bx+lx*0.35:.1f}" cy="{ey+2}" r="{pr}" fill="#3a2416"/><circle cx="{bx+lx*0.35+3:.1f}" cy="{ey-2}" r="3" fill="#fff"/>')
             else:
                 h.append(f'<line x1="{bx-12:.1f}" y1="{ey}" x2="{bx+12:.1f}" y2="{ey}" stroke="#2b1a10" stroke-width="5" stroke-linecap="round"/>')
@@ -282,6 +297,16 @@ def person(x, y=STAGE_Y, s=1.0, shirt="#2fd4a7", la=(8, 10), ra=(-8, -10), ll=4,
             h.append(f'<ellipse cx="{lx:.1f}" cy="50" rx="11" ry="15" fill="#7a2e2e"/>')
         elif mood == "think":
             h.append(f'<path d="M{lx-12:.1f} 48 L{lx+14:.1f} 44" stroke="#7a2e2e" stroke-width="6" stroke-linecap="round"/>')
+        elif mood == "blank":
+            h.append(f'<line x1="{lx-10:.1f}" y1="48" x2="{lx+10:.1f}" y2="48" stroke="#7a2e2e" stroke-width="5" stroke-linecap="round"/>')
+        elif mood == "angry":
+            h.append(f'<rect x="{lx-20:.1f}" y="40" width="40" height="16" rx="5" fill="#fff" stroke="#7a2e2e" stroke-width="5"/>'
+                     f'<line x1="{lx-20:.1f}" y1="48" x2="{lx+20:.1f}" y2="48" stroke="#7a2e2e" stroke-width="3"/>')
+        elif mood in ("sad", "despair"):
+            h.append(f'<path d="M{lx-18:.1f} 54 Q{lx:.1f} 36 {lx+18:.1f} 54" stroke="#7a2e2e" stroke-width="6" fill="none" stroke-linecap="round"/>')
+            for side in (-1, 1):  # air mata
+                bx = side * 30 + lx
+                h.append(f'<path d="M{bx+side*4:.1f} {ey+16} q{side*6:.1f} 26 0 {44 if mood == "despair" else 24}" stroke="#7fc8ff" stroke-width="{9 if mood == "despair" else 6}" fill="none" stroke-linecap="round" opacity=".9"/>')
         else:
             h.append(f'<path d="M{lx-16:.1f} 42 Q{lx:.1f} 54 {lx+16:.1f} 42" stroke="#7a2e2e" stroke-width="6" fill="none" stroke-linecap="round"/>')
     if talk > 0.05:  # mulut bicara
@@ -290,7 +315,7 @@ def person(x, y=STAGE_Y, s=1.0, shirt="#2fd4a7", la=(8, 10), ra=(-8, -10), ll=4,
     h.append(f'<path d="M{lx+2:.1f} 14 Q{lx+8:.1f} 26 {lx-2:.1f} 28" stroke="{skin_d}" stroke-width="5" fill="none" stroke-linecap="round"/>')  # hidung
     g.append(f'<g transform="translate(0,{headY}) rotate({tilt:.2f})">{"".join(h)}</g>')
     sx = f * s
-    svg = f'<ellipse cx="{x:.1f}" cy="{y+12:.1f}" rx="{125*s:.1f}" ry="{20*s:.1f}" fill="#000" opacity=".35"/>' \
+    svg = (f'<ellipse cx="{x:.1f}" cy="{y+12:.1f}" rx="{125*s:.1f}" ry="{20*s:.1f}" fill="#000" opacity=".35"/>' if shadow else "") + \
           f'<g transform="translate({x:.1f},{y:.1f}) scale({sx:.3f},{s:.3f})">{"".join(g)}</g>'
     return svg, hands
 
