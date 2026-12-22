@@ -9,6 +9,7 @@ Daftar efek: langkah, langkah_lari, pintu_derit, pintu_banting, ketukan, ledakan
   + (22 Des) whoosh, swish, hit_kecil, boom_sub (transisi/hook), tik (aksen label emas), statis_radio, api_gemeretak,
   lonceng_jauh, ombak, kain_berkibar, ranting.
   + (24 Des) pahat (ketukan pahat kayu), gores_kayu, derit_kapal, meriam_jauh.
+  + (24 Des #2) koin (denting koin + pantulan), burung (kicau sintesis), riuh_pasar (bisikan berlapis + gumam jauh), langkah_kerikil.
   render_track(spec, n, sr) -> trek efek mono terpisah (untuk di-duck sendiri sebelum dicampur).
 Aturan: jangan menutupi narasi (taruh di jeda / di bawah -6 dB dari suara), maks 1 efek keras per 10 dtk."""
 import sys, numpy as np
@@ -206,6 +207,37 @@ def make(kind, sr):
     if kind == "meriam_jauh":   # (24 Des) dentum meriam jauh, teredam
         t = _t(2.5, sr); x = np.sin(2*np.pi*(48-18*t/2.5)*t)*_env(t, .006, 2.4) + _f(N(2.5), sr, None, 260)*_env(t, .01, 2.0)*1.6
         return _rev(np.tanh(x*1.2)*.6, sr, 2.2, .55)
+    if kind == "koin":   # (24 Des #2) koin logam dilempar: denting inharmonis + 2 pantulan kecil di batu
+        out = np.zeros(int(1.6*sr))
+        for d0, a in ((0, 1.0), (.17, .55), (.29, .3), (.36, .15)):
+            t = _t(1.2, sr); x = sum(w*np.sin(2*np.pi*f*t)*np.exp(-t*k) for f, w, k in ((2960, 1, 5), (4870, .6, 7), (7130, .35, 10), (1840, .25, 6)))
+            x += _f(N(1.2), sr, 3000, 9000)*_env(t, .0005, 120)*.5
+            i0 = int(d0*sr); m = min(len(x), len(out)-i0); out[i0:i0+m] += x[:m]*a
+        return _rev(out*.16, sr, .9, .3)
+    if kind == "burung":   # (24 Des #2) kicau burung kecil (sintesis): 3-5 cuitan FM menurun-naik
+        out = np.zeros(int(1.4*sr)); d0 = 0.0
+        for i in range(int(r.integers(3, 6))):
+            L = r.uniform(.06, .14); t = _t(L, sr); f0 = r.uniform(3000, 4600)
+            f = f0*(1 + .35*np.sin(np.pi*t/L)*(1 if i % 2 else -1)) + 220*np.sin(2*np.pi*55*t)
+            x = np.sin(2*np.pi*np.cumsum(f)/sr)*np.sin(np.pi*t/L)**.6
+            i0 = int(d0*sr); m = min(len(x), len(out)-i0); out[i0:i0+m] += x[:m]; d0 += L + r.uniform(.04, .16)
+        return _rev(out*.22, sr, 1.0, .3)
+    if kind == "riuh_pasar":   # (24 Des #2) riuh pasar samar dari kabut: bisikan berlapis + gumam keramaian jauh
+        d = 3.2; t = _t(d, sr); out = np.zeros(len(t))
+        for j in range(5):
+            rate = r.uniform(2.6, 4.2); ph = r.uniform(0, 6)
+            am = (np.abs(np.sin(2*np.pi*rate*t+ph))**2)*(.4+.6*np.abs(np.sin(2*np.pi*r.uniform(.3, .7)*t+ph)))
+            lo, hi = (r.uniform(250, 400), r.uniform(900, 1500)) if j < 3 else (1800, 5500)
+            out += _f(N(d), sr, lo, hi)*am*(1.0 if j < 3 else .35)
+        out = _f(out, sr, None, 3500)*np.sin(np.pi*t/d)**.8
+        return _rev(out*.22, sr, 2.2, .65)
+    if kind == "langkah_kerikil":   # (24 Des #2) langkah di jalur berbatu/kerikil
+        step, n = .5, 6; out = np.zeros(int((step*n+.4)*sr))
+        for i in range(n):
+            t = _t(.22, sr); thud = np.sin(2*np.pi*(80-30*t)*t)*_env(t, .002, 28)*.6
+            grit = _f(N(.22), sr, 1200, 7000)*_env(t, .004, 16)*(np.sin(2*np.pi*r.uniform(60, 110)*t) > .1)
+            s = (thud+grit*.8)*(.8+.2*r.random()); i0 = int((i*step+r.random()*.03)*sr); out[i0:i0+len(s)] += s
+        return _rev(out*.5, sr, .8, .25)
     raise ValueError("efek tidak dikenal: " + kind)
 
 def render_track(spec, n, sr):
@@ -220,7 +252,7 @@ def render_track(spec, n, sr):
 
 ALL = ["langkah", "langkah_lari", "pintu_derit", "pintu_banting", "ketukan", "ledakan", "petir", "dentum", "screech",
        "jeritan_jauh", "detak", "bisikan", "rantai", "kaca_pecah", "riser", "stinger", "angin", "air_tetes", "napas",
-       "whoosh", "swish", "hit_kecil", "boom_sub", "tik", "statis_radio", "api_gemeretak", "lonceng_jauh", "ombak", "kain_berkibar", "ranting", "pahat", "gores_kayu", "derit_kapal", "meriam_jauh"]
+       "whoosh", "swish", "hit_kecil", "boom_sub", "tik", "statis_radio", "api_gemeretak", "lonceng_jauh", "ombak", "kain_berkibar", "ranting", "pahat", "gores_kayu", "derit_kapal", "meriam_jauh", "koin", "burung", "riuh_pasar", "langkah_kerikil"]
 
 if __name__ == "__main__":
     if sys.argv[1] == "--demo":

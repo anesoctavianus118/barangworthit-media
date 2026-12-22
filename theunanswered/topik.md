@@ -6,3 +6,4 @@
 - 2026-12-23 · Insiden Dyatlov Pass, Pegunungan Ural (1959) — misteri dunia
 - 2026-12-23 · Pulau Onrust, Kepulauan Seribu (galangan VOC, karantina haji, legenda Maria) — legenda Indonesia
 - 2026-12-24 · Lost Colony Roanoke, CROATOAN (1587–1590) — misteri dunia
+- 2026-12-24 · Legenda Pasar Setan, Gunung Lawu — legenda Indonesia
