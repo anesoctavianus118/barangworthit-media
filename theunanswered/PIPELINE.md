@@ -85,7 +85,7 @@ Penonton niche misteri banyak yang teliti; satu fakta salah bisa jadi bumerang. 
 - Dengarkan ulang dengan melihat bentuk gelombang/level (ffmpeg astats): puncak efek tidak boleh lebih keras dari puncak narasi.
 
 > **Masukan pemilik 22 Des: efek suara masih SANGAT kurang — mulai sekarang wajib lebih padat:**
-> - Target **14–22 efek per video** (bukan 4–7), tersebar merata: rata-rata 1 efek tiap 3–4 dtk, tidak ada bagian >6 dtk tanpa efek/aksen.
+> - Target **14–22 efek utama per video** (benda/aksi/hook/riser/stinger; bukan 4–7) DITAMBAH transisi halus di tiap pergantian adegan dan "tik" di label (total biasanya 40–55 event), tersebar merata: rata-rata 1 efek tiap 3–4 dtk, tidak ada bagian >6 dtk tanpa efek/aksen.
 > - **Setiap pergantian adegan** diberi transisi suara: whoosh/swish pelan atau "hit" rendah kecil (tambahkan efek `whoosh`, `swish`, `hit_kecil`, `boom_sub` ke horror_sfx.py bila belum ada).
 > - **Setiap benda/aksi yang disebut atau terlihat** diberi suara yang cocok: kata "radio" → statis/bip, "kompas" → tik-tik jarum, "pintu" → derit, "salju/badai" → angin kencang, "api" → gemeretak api, "kapal" → derit kayu+lonceng, "hutan" → ranting patah, "nisan/makam" → angin+lonceng jauh. Teks/label emas yang muncul → "tik"/ding halus atau hit kecil.
 > - Hook 0–2 dtk: 1 boom/dentum kuat + riser pendek. Open loop "Tapi yang paling aneh…": riser 2–3 dtk → stinger. Penutup: drone naik + hit terakhir yang menyambung ke loop.
