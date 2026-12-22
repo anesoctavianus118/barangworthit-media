@@ -8,6 +8,7 @@ Daftar efek: langkah, langkah_lari, pintu_derit, pintu_banting, ketukan, ledakan
   screech, jeritan_jauh, detak, bisikan, rantai, kaca_pecah, riser, stinger, angin, air_tetes, napas,
   + (22 Des) whoosh, swish, hit_kecil, boom_sub (transisi/hook), tik (aksen label emas), statis_radio, api_gemeretak,
   lonceng_jauh, ombak, kain_berkibar, ranting.
+  + (24 Des) pahat (ketukan pahat kayu), gores_kayu, derit_kapal, meriam_jauh.
   render_track(spec, n, sr) -> trek efek mono terpisah (untuk di-duck sendiri sebelum dicampur).
 Aturan: jangan menutupi narasi (taruh di jeda / di bawah -6 dB dari suara), maks 1 efek keras per 10 dtk."""
 import sys, numpy as np
@@ -181,6 +182,30 @@ def make(kind, sr):
             c = _f(r.standard_normal(L), sr, 900, 6500)*np.exp(-tt*120)*a + np.sin(2*np.pi*(420+300*r.random())*tt)*np.exp(-tt*90)*a*.4
             i0 = int(d0*sr); out[i0:i0+L] += c
         return _rev(out*.55, sr, .9, .3)
+    if kind == "pahat":   # (24 Des) pahat kayu: 3 ketukan palu-pahat tajam + gores serpih
+        out = np.zeros(int(1.3*sr))
+        for j, d0 in enumerate((0, .2, .42)):
+            L = int(.12*sr); tt = np.arange(L)/sr
+            k = (np.sin(2*np.pi*(620+40*j)*tt)*np.exp(-tt*60) + .6*np.sin(2*np.pi*1450*tt)*np.exp(-tt*90)
+                 + _f(r.standard_normal(L), sr, 1500, 7000)*np.exp(-tt*120)*.8)
+            i0 = int(d0*sr); out[i0:i0+L] += k*(1-.15*j)
+        L = int(.35*sr); tt = np.arange(L)/sr; i0 = int(.62*sr)
+        out[i0:i0+L] += _f(r.standard_normal(L), sr, 1800, 6500)*(.5+.5*(np.sin(2*np.pi*31*tt) > 0))*np.sin(np.pi*tt/tt[-1])*.35
+        return _rev(out*.5, sr, .9, .3)
+    if kind == "gores_kayu":   # (24 Des) goresan pisau/pahat pada kulit kayu
+        d = .9; t = _t(d, sr); rate = 38 + 20*np.sin(2*np.pi*1.1*t)
+        grit = (np.sin(2*np.pi*np.cumsum(rate)/sr) > .2).astype(float)
+        x = _f(N(d), sr, 1200, 6000)*(.35+.65*_f(grit, sr, None, 300)) + .25*np.sin(2*np.pi*(380+120*t)*t)*_f(grit, sr, None, 200)
+        return _rev(x*np.sin(np.pi*t/d)**.7*.4, sr, .8, .25)
+    if kind == "derit_kapal":   # (24 Des) derit lambung/tiang kapal kayu
+        d = 1.6; t = _t(d, sr); f0 = 210 + 60*np.sin(np.pi*t/d) + 15*np.sin(2*np.pi*3*t)
+        ph = 2*np.pi*np.cumsum(f0)/sr
+        x = (np.sign(np.sin(ph))*.5 + np.sin(2.01*ph)*.5)*(.5+.5*(np.sin(2*np.pi*26*t) > 0))
+        x = _f(x, sr, 180, 2400)*np.sin(np.pi*t/d)**1.4
+        return _rev(x*.35, sr, 1.2, .35)
+    if kind == "meriam_jauh":   # (24 Des) dentum meriam jauh, teredam
+        t = _t(2.5, sr); x = np.sin(2*np.pi*(48-18*t/2.5)*t)*_env(t, .006, 2.4) + _f(N(2.5), sr, None, 260)*_env(t, .01, 2.0)*1.6
+        return _rev(np.tanh(x*1.2)*.6, sr, 2.2, .55)
     raise ValueError("efek tidak dikenal: " + kind)
 
 def render_track(spec, n, sr):
@@ -195,7 +220,7 @@ def render_track(spec, n, sr):
 
 ALL = ["langkah", "langkah_lari", "pintu_derit", "pintu_banting", "ketukan", "ledakan", "petir", "dentum", "screech",
        "jeritan_jauh", "detak", "bisikan", "rantai", "kaca_pecah", "riser", "stinger", "angin", "air_tetes", "napas",
-       "whoosh", "swish", "hit_kecil", "boom_sub", "tik", "statis_radio", "api_gemeretak", "lonceng_jauh", "ombak", "kain_berkibar", "ranting"]
+       "whoosh", "swish", "hit_kecil", "boom_sub", "tik", "statis_radio", "api_gemeretak", "lonceng_jauh", "ombak", "kain_berkibar", "ranting", "pahat", "gores_kayu", "derit_kapal", "meriam_jauh"]
 
 if __name__ == "__main__":
     if sys.argv[1] == "--demo":
