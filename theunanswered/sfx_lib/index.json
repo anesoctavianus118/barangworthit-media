@@ -1,0 +1,1133 @@
+{
+ "air_surut_batu": {
+  "durasi": 16.01,
+  "kategori": "ombak_laut",
+  "kredit": "\"Water over rocks as tide recedes.ogg\" oleh earthcalling (Public domain), Wikimedia Commons",
+  "lisensi": "Public domain",
+  "path": "ombak_laut/air_surut_batu.ogg",
+  "sumber": [
+   "https://commons.wikimedia.org/wiki/File:Water_over_rocks_as_tide_recedes.ogg"
+  ],
+  "tag": [
+   "air",
+   "laut",
+   "surut",
+   "batu"
+  ]
+ },
+ "angin_hutan_kencang": {
+  "durasi": 16.01,
+  "kategori": "angin_badai",
+  "kredit": "\"Wind in Swedish pine forest at 25 mps.ogg\" oleh W.carter (CC BY-SA 4.0), Wikimedia Commons",
+  "lisensi": "CC BY-SA 4.0",
+  "path": "angin_badai/angin_hutan_kencang.ogg",
+  "sumber": [
+   "https://commons.wikimedia.org/wiki/File:Wind_in_Swedish_pine_forest_at_25_mps.ogg"
+  ],
+  "tag": [
+   "angin",
+   "hutan",
+   "pinus",
+   "kencang"
+  ]
+ },
+ "angin_melolong": {
+  "durasi": 16.01,
+  "kategori": "angin_badai",
+  "kredit": "\"Howling wind.ogg\" oleh Tvabutzku1234 (CC0), Wikimedia Commons",
+  "lisensi": "CC0",
+  "path": "angin_badai/angin_melolong.ogg",
+  "sumber": [
+   "https://commons.wikimedia.org/wiki/File:Howling_wind.ogg"
+  ],
+  "tag": [
+   "angin",
+   "melolong",
+   "badai"
+  ]
+ },
+ "angin_vent": {
+  "durasi": 16.01,
+  "kategori": "angin_badai",
+  "kredit": "\"Joseph SARDIN - Vent.ogg\" oleh Joseph SARDIN (CC0), Wikimedia Commons",
+  "lisensi": "CC0",
+  "path": "angin_badai/angin_vent.ogg",
+  "sumber": [
+   "https://commons.wikimedia.org/wiki/File:Joseph_SARDIN_-_Vent.ogg"
+  ],
+  "tag": [
+   "angin",
+   "hembus"
+  ]
+ },
+ "anjing_melolong": {
+  "durasi": 15.73,
+  "kategori": "anjing_melolong",
+  "kredit": "\"Fig4 S1 howl Coronation (MédiHAL 2427890).wav\" oleh Katarzyna Pisanski / Lyon Neuroscience Research Center / Claude Bernard University Lyon 1 / Jean Monnet University / National Center for Scientific Research (Public domain), Wikimedia Commons",
+  "lisensi": "Public domain",
+  "path": "anjing_melolong/anjing_melolong.ogg",
+  "sumber": [
+   "https://commons.wikimedia.org/wiki/File:Fig4_S1_howl_Coronation_(M%C3%A9diHAL_2427890).wav"
+  ],
+  "tag": [
+   "anjing",
+   "melolong"
+  ]
+ },
+ "anjing_nyanyi": {
+  "durasi": 16.01,
+  "kategori": "anjing_melolong",
+  "kredit": "\"New Guinea Singing Dogs vocalizations.wav\" oleh IllaZilla (CC BY-SA 4.0), Wikimedia Commons",
+  "lisensi": "CC BY-SA 4.0",
+  "path": "anjing_melolong/anjing_nyanyi.ogg",
+  "sumber": [
+   "https://commons.wikimedia.org/wiki/File:New_Guinea_Singing_Dogs_vocalizations.wav"
+  ],
+  "tag": [
+   "anjing",
+   "lolong"
+  ]
+ },
+ "api_gemeretak": {
+  "durasi": 16.01,
+  "kategori": "api_unggun",
+  "kredit": "\"Fire Crackle.wav\" oleh Dma62 (CC0), Wikimedia Commons",
+  "lisensi": "CC0",
+  "path": "api_unggun/api_gemeretak.ogg",
+  "sumber": [
+   "https://commons.wikimedia.org/wiki/File:Fire_Crackle.wav"
+  ],
+  "tag": [
+   "api",
+   "gemeretak",
+   "kayu",
+   "bakar"
+  ]
+ },
+ "api_unggun": {
+  "durasi": 15.96,
+  "kategori": "api_unggun",
+  "kredit": "\"Campfire sound ambience.ogg\" oleh Glaneur de sons (CC BY 3.0), Wikimedia Commons",
+  "lisensi": "CC BY 3.0",
+  "path": "api_unggun/api_unggun.ogg",
+  "sumber": [
+   "https://commons.wikimedia.org/wiki/File:Campfire_sound_ambience.ogg"
+  ],
+  "tag": [
+   "api",
+   "unggun",
+   "gemeretak"
+  ]
+ },
+ "api_whoosh": {
+  "catatan": "mix: hembusan angin asli dengan envelope serang cepat + gemeretak api (api menyambar)",
+  "durasi": 2.5,
+  "kategori": "api_besar",
+  "kredit": "\"Howling wind.ogg\" oleh Tvabutzku1234 (CC0), Wikimedia Commons; \"Fire Crackle.wav\" oleh Dma62 (CC0), Wikimedia Commons",
+  "lisensi": "CC0",
+  "path": "api_besar/api_whoosh.ogg",
+  "sumber": [
+   "https://commons.wikimedia.org/wiki/File:Howling_wind.ogg",
+   "https://commons.wikimedia.org/wiki/File:Fire_Crackle.wav"
+  ],
+  "tag": [
+   "api",
+   "whoosh",
+   "nyala",
+   "sambar",
+   "olahan"
+  ]
+ },
+ "badai_salju_malam": {
+  "durasi": 16.01,
+  "kategori": "badai_salju",
+  "kredit": "\"20221229 - Abisko Turiststation at night - Wind and snow.wav\" oleh Fabricio Cardenas (CC BY-SA 4.0), Wikimedia Commons",
+  "lisensi": "CC BY-SA 4.0",
+  "path": "badai_salju/badai_salju_malam.ogg",
+  "sumber": [
+   "https://commons.wikimedia.org/wiki/File:20221229_-_Abisko_Turiststation_at_night_-_Wind_and_snow.wav"
+  ],
+  "tag": [
+   "badai",
+   "salju",
+   "angin",
+   "malam"
+  ]
+ },
+ "batu_jatuh": {
+  "durasi": 6.95,
+  "kategori": "puing_runtuh",
+  "kredit": "\"Dropping rocks on ground (Gravity Sound).wav\" oleh Gravity Sound (CC BY 4.0), Wikimedia Commons",
+  "lisensi": "CC BY 4.0",
+  "path": "puing_runtuh/batu_jatuh.ogg",
+  "sumber": [
+   "https://commons.wikimedia.org/wiki/File:Dropping_rocks_on_ground_(Gravity_Sound).wav"
+  ],
+  "tag": [
+   "batu",
+   "jatuh"
+  ]
+ },
+ "burung_hantu_1": {
+  "durasi": 6.4,
+  "kategori": "burung_malam",
+  "kredit": "\"Joseph SARDIN - Chouette hulotte 2.ogg\" oleh Joseph SARDIN (CC0), Wikimedia Commons",
+  "lisensi": "CC0",
+  "path": "burung_malam/burung_hantu_1.ogg",
+  "sumber": [
+   "https://commons.wikimedia.org/wiki/File:Joseph_SARDIN_-_Chouette_hulotte_2.ogg"
+  ],
+  "tag": [
+   "burung",
+   "hantu",
+   "malam"
+  ]
+ },
+ "burung_hantu_2": {
+  "durasi": 16.01,
+  "kategori": "burung_malam",
+  "kredit": "\"Strix aluco - Tawny Owl XC494801.mp3\" oleh Alvaro Ortiz Troncoso (CC BY-SA 4.0), Wikimedia Commons",
+  "lisensi": "CC BY-SA 4.0",
+  "path": "burung_malam/burung_hantu_2.ogg",
+  "sumber": [
+   "https://commons.wikimedia.org/wiki/File:Strix_aluco_-_Tawny_Owl_XC494801.mp3"
+  ],
+  "tag": [
+   "burung",
+   "hantu",
+   "malam"
+  ]
+ },
+ "dentum_jauh": {
+  "durasi": 16.01,
+  "kategori": "tembakan_jauh",
+  "kredit": "\"Fireworks in distance 1.ogg\" oleh ezwa (Public domain), Wikimedia Commons",
+  "lisensi": "Public domain",
+  "path": "tembakan_jauh/dentum_jauh.ogg",
+  "sumber": [
+   "https://commons.wikimedia.org/wiki/File:Fireworks_in_distance_1.ogg"
+  ],
+  "tag": [
+   "dentum",
+   "jauh",
+   "meriam",
+   "kembang",
+   "api"
+  ]
+ },
+ "gagak_kawanan": {
+  "durasi": 16.01,
+  "kategori": "gagak",
+  "kredit": "\"A flock of crows.flac\" oleh Yosef Ben Melamed (CC BY-SA 4.0), Wikimedia Commons",
+  "lisensi": "CC BY-SA 4.0",
+  "path": "gagak/gagak_kawanan.ogg",
+  "sumber": [
+   "https://commons.wikimedia.org/wiki/File:A_flock_of_crows.flac"
+  ],
+  "tag": [
+   "gagak",
+   "kawanan"
+  ]
+ },
+ "gagak_raven": {
+  "durasi": 16.01,
+  "kategori": "gagak",
+  "kredit": "\"Common Raven.ogg\" oleh G. McGrane (Public domain), Wikimedia Commons",
+  "lisensi": "Public domain",
+  "path": "gagak/gagak_raven.ogg",
+  "sumber": [
+   "https://commons.wikimedia.org/wiki/File:Common_Raven.ogg"
+  ],
+  "tag": [
+   "gagak",
+   "raven"
+  ]
+ },
+ "hujan_deras": {
+  "durasi": 16.01,
+  "kategori": "hujan",
+  "kredit": "\"Heavy Rain in Summer.ogg\" oleh Fiver, der Hellseher (CC BY-SA 3.0), Wikimedia Commons",
+  "lisensi": "CC BY-SA 3.0",
+  "path": "hujan/hujan_deras.ogg",
+  "sumber": [
+   "https://commons.wikimedia.org/wiki/File:Heavy_Rain_in_Summer.ogg"
+  ],
+  "tag": [
+   "hujan",
+   "deras"
+  ]
+ },
+ "hujan_jendela": {
+  "durasi": 16.01,
+  "kategori": "hujan",
+  "kredit": "\"Rain against the window.ogg\" oleh cori (Public domain), Wikimedia Commons",
+  "lisensi": "Public domain",
+  "path": "hujan/hujan_jendela.ogg",
+  "sumber": [
+   "https://commons.wikimedia.org/wiki/File:Rain_against_the_window.ogg"
+  ],
+  "tag": [
+   "hujan",
+   "jendela"
+  ]
+ },
+ "hujan_ringan": {
+  "durasi": 16.01,
+  "kategori": "hujan",
+  "kredit": "\"Sound of light rainfall.ogg\" oleh Mijesty (CC BY-SA 4.0), Wikimedia Commons",
+  "lisensi": "CC BY-SA 4.0",
+  "path": "hujan/hujan_ringan.ogg",
+  "sumber": [
+   "https://commons.wikimedia.org/wiki/File:Sound_of_light_rainfall.ogg"
+  ],
+  "tag": [
+   "hujan",
+   "ringan"
+  ]
+ },
+ "hutan_malam_langkah": {
+  "durasi": 16.01,
+  "kategori": "lari_hutan",
+  "kredit": "\"Audio HörBild von Schritten nachts um 3 im Wald und Grillenzirpen.ogg\" oleh DrTrumpet (CC BY-SA 4.0), Wikimedia Commons",
+  "lisensi": "CC BY-SA 4.0",
+  "path": "lari_hutan/hutan_malam_langkah.ogg",
+  "sumber": [
+   "https://commons.wikimedia.org/wiki/File:Audio_H%C3%B6rBild_von_Schritten_nachts_um_3_im_Wald_und_Grillenzirpen.ogg"
+  ],
+  "tag": [
+   "hutan",
+   "malam",
+   "langkah",
+   "jangkrik"
+  ]
+ },
+ "hutan_ranting_jalan": {
+  "durasi": 9.14,
+  "kategori": "lari_hutan",
+  "kredit": "\"Walking through leaves and sticks (Gravity Sound).wav\" oleh Gravity Sound (CC BY 4.0), Wikimedia Commons",
+  "lisensi": "CC BY 4.0",
+  "path": "lari_hutan/hutan_ranting_jalan.ogg",
+  "sumber": [
+   "https://commons.wikimedia.org/wiki/File:Walking_through_leaves_and_sticks_(Gravity_Sound).wav"
+  ],
+  "tag": [
+   "hutan",
+   "daun",
+   "ranting",
+   "langkah"
+  ]
+ },
+ "jangkrik_1": {
+  "durasi": 16.01,
+  "kategori": "jangkrik",
+  "kredit": "\"Grillo (Cricket).ogg\" oleh Luisalvaz (CC BY-SA 4.0), Wikimedia Commons",
+  "lisensi": "CC BY-SA 4.0",
+  "path": "jangkrik/jangkrik_1.ogg",
+  "sumber": [
+   "https://commons.wikimedia.org/wiki/File:Grillo_(Cricket).ogg"
+  ],
+  "tag": [
+   "jangkrik",
+   "serangga",
+   "malam"
+  ]
+ },
+ "jembatan_kayu": {
+  "durasi": 16.01,
+  "kategori": "langkah_kayu",
+  "kredit": "\"Walking on small wooden bridge (Gravity Sound).wav\" oleh Gravity Sound (CC BY 4.0), Wikimedia Commons",
+  "lisensi": "CC BY 4.0",
+  "path": "langkah_kayu/jembatan_kayu.ogg",
+  "sumber": [
+   "https://commons.wikimedia.org/wiki/File:Walking_on_small_wooden_bridge_(Gravity_Sound).wav"
+  ],
+  "tag": [
+   "kayu",
+   "jembatan",
+   "langkah"
+  ]
+ },
+ "kaca_pecah_1": {
+  "durasi": 0.53,
+  "kategori": "kaca_pecah",
+  "kredit": "\"Glass breaking (Gravity Sound).wav\" oleh Gravity Sound (CC BY 4.0), Wikimedia Commons",
+  "lisensi": "CC BY 4.0",
+  "path": "kaca_pecah/kaca_pecah_1.ogg",
+  "sumber": [
+   "https://commons.wikimedia.org/wiki/File:Glass_breaking_(Gravity_Sound).wav"
+  ],
+  "tag": [
+   "kaca",
+   "pecah"
+  ]
+ },
+ "kaca_pecah_2": {
+  "durasi": 0.22,
+  "kategori": "kaca_pecah",
+  "kredit": "\"Glass breaking 3 (Gravity Sound).wav\" oleh Gravity Sound (CC BY 4.0), Wikimedia Commons",
+  "lisensi": "CC BY 4.0",
+  "path": "kaca_pecah/kaca_pecah_2.ogg",
+  "sumber": [
+   "https://commons.wikimedia.org/wiki/File:Glass_breaking_3_(Gravity_Sound).wav"
+  ],
+  "tag": [
+   "kaca",
+   "pecah"
+  ]
+ },
+ "kereta_kuda": {
+  "durasi": 10.65,
+  "kategori": "kuda_kereta",
+  "kredit": "\"2023-Mai-20 15h52min Wien Stephansplatz Fiaker anhalten einparken.wav\" oleh DrTrumpet (CC BY-SA 4.0), Wikimedia Commons",
+  "lisensi": "CC BY-SA 4.0",
+  "path": "kuda_kereta/kereta_kuda.ogg",
+  "sumber": [
+   "https://commons.wikimedia.org/wiki/File:2023-Mai-20_15h52min_Wien_Stephansplatz_Fiaker_anhalten_einparken.wav"
+  ],
+  "tag": [
+   "kereta",
+   "kuda",
+   "kota"
+  ]
+ },
+ "kerikil_jalan": {
+  "durasi": 9.37,
+  "kategori": "langkah_kerikil",
+  "kredit": "\"Walking on gravel (Gravity Sound).mp3\" oleh Gravity Sound (CC BY 4.0), Wikimedia Commons",
+  "lisensi": "CC BY 4.0",
+  "path": "langkah_kerikil/kerikil_jalan.ogg",
+  "sumber": [
+   "https://commons.wikimedia.org/wiki/File:Walking_on_gravel_(Gravity_Sound).mp3"
+  ],
+  "tag": [
+   "kerikil",
+   "langkah",
+   "jalan"
+  ]
+ },
+ "kerikil_lari": {
+  "durasi": 2.01,
+  "kategori": "langkah_kerikil",
+  "kredit": "\"Run on Gravel (Gravity Sound).mp3\" oleh Gravity Sound (CC BY 4.0), Wikimedia Commons",
+  "lisensi": "CC BY 4.0",
+  "path": "langkah_kerikil/kerikil_lari.ogg",
+  "sumber": [
+   "https://commons.wikimedia.org/wiki/File:Run_on_Gravel_(Gravity_Sound).mp3"
+  ],
+  "tag": [
+   "kerikil",
+   "lari",
+   "cepat"
+  ]
+ },
+ "kerikil_seret": {
+  "durasi": 13.49,
+  "kategori": "langkah_kerikil",
+  "kredit": "\"Feet shuffling in gravel (Gravity Sound).mp3\" oleh Gravity Sound (CC BY 4.0), Wikimedia Commons",
+  "lisensi": "CC BY 4.0",
+  "path": "langkah_kerikil/kerikil_seret.ogg",
+  "sumber": [
+   "https://commons.wikimedia.org/wiki/File:Feet_shuffling_in_gravel_(Gravity_Sound).mp3"
+  ],
+  "tag": [
+   "kerikil",
+   "seret",
+   "kaki"
+  ]
+ },
+ "kerumunan_gumam": {
+  "durasi": 16.01,
+  "kategori": "keramaian",
+  "kredit": "\"360703 eguobyte large-crowd-medium-distance-stereo.wav\" oleh eguobyte (CC0), Wikimedia Commons",
+  "lisensi": "CC0",
+  "path": "keramaian/kerumunan_gumam.ogg",
+  "sumber": [
+   "https://commons.wikimedia.org/wiki/File:360703_eguobyte_large-crowd-medium-distance-stereo.wav"
+  ],
+  "tag": [
+   "kerumunan",
+   "gumam",
+   "ramai"
+  ]
+ },
+ "kobaran_api": {
+  "catatan": "mix: gemeretak api diperlambat 0,8x + api unggun + angin low-pass 380 Hz (deru kebakaran)",
+  "durasi": 16.0,
+  "kategori": "api_besar",
+  "kredit": "\"Fire Crackle.wav\" oleh Dma62 (CC0), Wikimedia Commons; \"Campfire sound ambience.ogg\" oleh Glaneur de sons (CC BY 3.0), Wikimedia Commons; \"Wind in Swedish pine forest at 25 mps.ogg\" oleh W.carter (CC BY-SA 4.0), Wikimedia Commons",
+  "lisensi": "CC BY 3.0 + CC BY-SA 4.0 + CC0",
+  "path": "api_besar/kobaran_api.ogg",
+  "sumber": [
+   "https://commons.wikimedia.org/wiki/File:Fire_Crackle.wav",
+   "https://commons.wikimedia.org/wiki/File:Campfire_sound_ambience.ogg",
+   "https://commons.wikimedia.org/wiki/File:Wind_in_Swedish_pine_forest_at_25_mps.ogg"
+  ],
+  "tag": [
+   "api",
+   "besar",
+   "kebakaran",
+   "rumah",
+   "kobaran",
+   "olahan"
+  ]
+ },
+ "koin_1": {
+  "durasi": 1.64,
+  "kategori": "koin",
+  "kredit": "\"Coins 5 (Gravity Sound).mp3\" oleh Gravity Sound (CC BY 4.0), Wikimedia Commons",
+  "lisensi": "CC BY 4.0",
+  "path": "koin/koin_1.ogg",
+  "sumber": [
+   "https://commons.wikimedia.org/wiki/File:Coins_5_(Gravity_Sound).mp3"
+  ],
+  "tag": [
+   "koin",
+   "gemerincing"
+  ]
+ },
+ "koin_2": {
+  "durasi": 0.61,
+  "kategori": "koin",
+  "kredit": "\"Coins 1 (Gravity Sound).mp3\" oleh Gravity Sound (CC BY 4.0), Wikimedia Commons",
+  "lisensi": "CC BY 4.0",
+  "path": "koin/koin_2.ogg",
+  "sumber": [
+   "https://commons.wikimedia.org/wiki/File:Coins_1_(Gravity_Sound).mp3"
+  ],
+  "tag": [
+   "koin"
+  ]
+ },
+ "kuda_kejar": {
+  "durasi": 16.01,
+  "kategori": "kuda_kereta",
+  "kredit": "\"Horse chase (Gravity Sound).wav\" oleh Gravity Sound (CC BY 4.0), Wikimedia Commons",
+  "lisensi": "CC BY 4.0",
+  "path": "kuda_kereta/kuda_kejar.ogg",
+  "sumber": [
+   "https://commons.wikimedia.org/wiki/File:Horse_chase_(Gravity_Sound).wav"
+  ],
+  "tag": [
+   "kuda",
+   "derap",
+   "lari"
+  ]
+ },
+ "langkah_dalam": {
+  "durasi": 0.55,
+  "kategori": "langkah_batu",
+  "kredit": "\"Step Indoors (Gravity Sound).mp3\" oleh Gravity Sound (CC BY 4.0), Wikimedia Commons",
+  "lisensi": "CC BY 4.0",
+  "path": "langkah_batu/langkah_dalam.ogg",
+  "sumber": [
+   "https://commons.wikimedia.org/wiki/File:Step_Indoors_(Gravity_Sound).mp3"
+  ],
+  "tag": [
+   "lantai",
+   "langkah",
+   "tunggal"
+  ]
+ },
+ "lari_kabur": {
+  "durasi": 10.67,
+  "kategori": "lari_hutan",
+  "kredit": "\"Run away (Gravity Sound).wav\" oleh Gravity Sound (CC BY 4.0), Wikimedia Commons",
+  "lisensi": "CC BY 4.0",
+  "path": "lari_hutan/lari_kabur.ogg",
+  "sumber": [
+   "https://commons.wikimedia.org/wiki/File:Run_away_(Gravity_Sound).wav"
+  ],
+  "tag": [
+   "lari",
+   "kabur",
+   "tanah"
+  ]
+ },
+ "ledakan_1": {
+  "durasi": 9.33,
+  "kategori": "ledakan",
+  "kredit": "\"Explosions-LS100155.ogg\" oleh Fg2 (Public domain), Wikimedia Commons",
+  "lisensi": "Public domain",
+  "path": "ledakan/ledakan_1.ogg",
+  "sumber": [
+   "https://commons.wikimedia.org/wiki/File:Explosions-LS100155.ogg"
+  ],
+  "tag": [
+   "ledakan"
+  ]
+ },
+ "ledakan_2": {
+  "durasi": 6.46,
+  "kategori": "ledakan",
+  "kredit": "\"Explosions-LS100152.ogg\" oleh Fg2 (Public domain), Wikimedia Commons",
+  "lisensi": "Public domain",
+  "path": "ledakan/ledakan_2.ogg",
+  "sumber": [
+   "https://commons.wikimedia.org/wiki/File:Explosions-LS100152.ogg"
+  ],
+  "tag": [
+   "ledakan"
+  ]
+ },
+ "letusan_jauh": {
+  "durasi": 15.72,
+  "kategori": "ledakan",
+  "kredit": "\"Eruption of Mount St. Helens, heard from 140 miles away.wav\" oleh freesound user \"DaveInCamas\", resident of Camas, Washington. (CC BY 3.0), Wikimedia Commons",
+  "lisensi": "CC BY 3.0",
+  "path": "ledakan/letusan_jauh.ogg",
+  "sumber": [
+   "https://commons.wikimedia.org/wiki/File:Eruption_of_Mount_St._Helens,_heard_from_140_miles_away.wav"
+  ],
+  "tag": [
+   "letusan",
+   "dentum",
+   "jauh",
+   "gunung"
+  ]
+ },
+ "lonceng_gereja": {
+  "durasi": 16.01,
+  "kategori": "lonceng",
+  "kredit": "\"Church bells playing in Astoria, Queens, New York City.ogg\" oleh Glaneur de sons (CC BY 3.0), Wikimedia Commons",
+  "lisensi": "CC BY 3.0",
+  "path": "lonceng/lonceng_gereja.ogg",
+  "sumber": [
+   "https://commons.wikimedia.org/wiki/File:Church_bells_playing_in_Astoria,_Queens,_New_York_City.ogg"
+  ],
+  "tag": [
+   "lonceng",
+   "gereja"
+  ]
+ },
+ "lonceng_pukul": {
+  "durasi": 15.85,
+  "kategori": "lonceng",
+  "kredit": "\"Striking a bell 15cm large.ogg\" oleh stephan (Public domain), Wikimedia Commons",
+  "lisensi": "Public domain",
+  "path": "lonceng/lonceng_pukul.ogg",
+  "sumber": [
+   "https://commons.wikimedia.org/wiki/File:Striking_a_bell_15cm_large.ogg"
+  ],
+  "tag": [
+   "lonceng",
+   "pukul"
+  ]
+ },
+ "malam_desa": {
+  "durasi": 16.01,
+  "kategori": "jangkrik",
+  "kredit": "\"Country night noise.ogg\" oleh hc (Public domain), Wikimedia Commons",
+  "lisensi": "Public domain",
+  "path": "jangkrik/malam_desa.ogg",
+  "sumber": [
+   "https://commons.wikimedia.org/wiki/File:Country_night_noise.ogg"
+  ],
+  "tag": [
+   "malam",
+   "desa",
+   "serangga"
+  ]
+ },
+ "meriam_jauh": {
+  "catatan": "ledakan asli di-low-pass 420 Hz + 3 gema (kesan meriam jauh)",
+  "durasi": 7.21,
+  "kategori": "tembakan_jauh",
+  "kredit": "\"Explosions-LS100152.ogg\" oleh Fg2 (Public domain), Wikimedia Commons",
+  "lisensi": "Public domain",
+  "path": "tembakan_jauh/meriam_jauh.ogg",
+  "sumber": [
+   "https://commons.wikimedia.org/wiki/File:Explosions-LS100152.ogg"
+  ],
+  "tag": [
+   "meriam",
+   "jauh",
+   "dentum",
+   "gema",
+   "olahan"
+  ]
+ },
+ "napas_berat_1": {
+  "durasi": 16.01,
+  "kategori": "napas_terengah",
+  "kredit": "\"Heavy breathing 3.ogg\" oleh ezwa (Public domain), Wikimedia Commons",
+  "lisensi": "Public domain",
+  "path": "napas_terengah/napas_berat_1.ogg",
+  "sumber": [
+   "https://commons.wikimedia.org/wiki/File:Heavy_breathing_3.ogg"
+  ],
+  "tag": [
+   "napas",
+   "berat",
+   "terengah"
+  ]
+ },
+ "napas_berat_2": {
+  "durasi": 16.01,
+  "kategori": "napas_terengah",
+  "kredit": "\"Heavy breathing 2.ogg\" oleh ezwa (Public domain), Wikimedia Commons",
+  "lisensi": "Public domain",
+  "path": "napas_terengah/napas_berat_2.ogg",
+  "sumber": [
+   "https://commons.wikimedia.org/wiki/File:Heavy_breathing_2.ogg"
+  ],
+  "tag": [
+   "napas",
+   "berat",
+   "terengah"
+  ]
+ },
+ "ombak_laut": {
+  "durasi": 16.01,
+  "kategori": "ombak_laut",
+  "kredit": "\"Sea waves.wav\" oleh Ganesh Mohan T (CC BY-SA 4.0), Wikimedia Commons",
+  "lisensi": "CC BY-SA 4.0",
+  "path": "ombak_laut/ombak_laut.ogg",
+  "sumber": [
+   "https://commons.wikimedia.org/wiki/File:Sea_waves.wav"
+  ],
+  "tag": [
+   "ombak",
+   "laut"
+  ]
+ },
+ "ombak_pantai": {
+  "durasi": 16.01,
+  "kategori": "ombak_laut",
+  "kredit": "\"DenisChardonnet - Vagues et Sternes.ogg\" oleh DenisChardonnet (CC0), Wikimedia Commons",
+  "lisensi": "CC0",
+  "path": "ombak_laut/ombak_pantai.ogg",
+  "sumber": [
+   "https://commons.wikimedia.org/wiki/File:DenisChardonnet_-_Vagues_et_Sternes.ogg"
+  ],
+  "tag": [
+   "ombak",
+   "pantai",
+   "laut",
+   "camar"
+  ]
+ },
+ "pasar_hujan": {
+  "durasi": 16.01,
+  "kategori": "keramaian",
+  "kredit": "\"Flea market in the rain.ogg\" oleh stephan (Public domain), Wikimedia Commons",
+  "lisensi": "Public domain",
+  "path": "keramaian/pasar_hujan.ogg",
+  "sumber": [
+   "https://commons.wikimedia.org/wiki/File:Flea_market_in_the_rain.ogg"
+  ],
+  "tag": [
+   "pasar",
+   "ramai",
+   "hujan"
+  ]
+ },
+ "perahu_dermaga": {
+  "durasi": 16.01,
+  "kategori": "derit_kayu",
+  "kredit": "\"Boat by a wharf 1.ogg\" oleh ezwa (Public domain), Wikimedia Commons",
+  "lisensi": "Public domain",
+  "path": "derit_kayu/perahu_dermaga.ogg",
+  "sumber": [
+   "https://commons.wikimedia.org/wiki/File:Boat_by_a_wharf_1.ogg"
+  ],
+  "tag": [
+   "perahu",
+   "dermaga",
+   "derit",
+   "kayu",
+   "kapal"
+  ]
+ },
+ "perang_jauh": {
+  "durasi": 15.31,
+  "kategori": "ledakan",
+  "kredit": "\"Dragout - War sounds (cc0) (freesound).ogg\" oleh Dragout (CC0), Wikimedia Commons",
+  "lisensi": "CC0",
+  "path": "ledakan/perang_jauh.ogg",
+  "sumber": [
+   "https://commons.wikimedia.org/wiki/File:Dragout_-_War_sounds_(cc0)_(freesound).ogg"
+  ],
+  "tag": [
+   "ledakan",
+   "perang",
+   "jauh",
+   "tembakan"
+  ]
+ },
+ "pesawat_baling": {
+  "durasi": 16.01,
+  "kategori": "pesawat_baling2",
+  "kredit": "\"Propeller-plane-flying-steady-01.wav\" oleh Versatile Virtuoso (CC BY-SA 4.0), Wikimedia Commons",
+  "lisensi": "CC BY-SA 4.0",
+  "path": "pesawat_baling2/pesawat_baling.ogg",
+  "sumber": [
+   "https://commons.wikimedia.org/wiki/File:Propeller-plane-flying-steady-01.wav"
+  ],
+  "tag": [
+   "pesawat",
+   "baling",
+   "mesin"
+  ]
+ },
+ "pesawat_lewat": {
+  "durasi": 16.01,
+  "kategori": "pesawat_baling2",
+  "kredit": "\"Propeller plane and birds singing.ogg\" oleh ezwa (Public domain), Wikimedia Commons",
+  "lisensi": "Public domain",
+  "path": "pesawat_baling2/pesawat_lewat.ogg",
+  "sumber": [
+   "https://commons.wikimedia.org/wiki/File:Propeller_plane_and_birds_singing.ogg"
+  ],
+  "tag": [
+   "pesawat",
+   "lewat",
+   "jauh"
+  ]
+ },
+ "petir_dekat": {
+  "durasi": 16.01,
+  "kategori": "petir",
+  "kredit": "\"Very close thunder cracks.flac\" oleh Delorean76 (CC BY-SA 3.0), Wikimedia Commons",
+  "lisensi": "CC BY-SA 3.0",
+  "path": "petir/petir_dekat.ogg",
+  "sumber": [
+   "https://commons.wikimedia.org/wiki/File:Very_close_thunder_cracks.flac"
+  ],
+  "tag": [
+   "petir",
+   "guruh",
+   "dekat"
+  ]
+ },
+ "petir_gemuruh": {
+  "durasi": 16.01,
+  "kategori": "petir",
+  "kredit": "\"Booming Thunder 2023-10-09 2-07-34 am.ogg\" oleh KTerPalmers (CC BY-SA 4.0), Wikimedia Commons",
+  "lisensi": "CC BY-SA 4.0",
+  "path": "petir/petir_gemuruh.ogg",
+  "sumber": [
+   "https://commons.wikimedia.org/wiki/File:Booming_Thunder_2023-10-09_2-07-34_am.ogg"
+  ],
+  "tag": [
+   "petir",
+   "guruh",
+   "gemuruh"
+  ]
+ },
+ "petir_tepuk": {
+  "durasi": 16.0,
+  "kategori": "petir",
+  "kredit": "\"Thunder Claps.ogg\" oleh Jonathan Hunt (CC BY-SA 4.0), Wikimedia Commons",
+  "lisensi": "CC BY-SA 4.0",
+  "path": "petir/petir_tepuk.ogg",
+  "sumber": [
+   "https://commons.wikimedia.org/wiki/File:Thunder_Claps.ogg"
+  ],
+  "tag": [
+   "petir",
+   "guruh"
+  ]
+ },
+ "pintu_derit_buka": {
+  "durasi": 3.01,
+  "kategori": "pintu_derit",
+  "kredit": "\"Open squeaky door (Gravity Sound).wav\" oleh Gravity Sound (CC BY 4.0), Wikimedia Commons",
+  "lisensi": "CC BY 4.0",
+  "path": "pintu_derit/pintu_derit_buka.ogg",
+  "sumber": [
+   "https://commons.wikimedia.org/wiki/File:Open_squeaky_door_(Gravity_Sound).wav"
+  ],
+  "tag": [
+   "pintu",
+   "derit",
+   "buka"
+  ]
+ },
+ "pintu_derit_bukatutup": {
+  "durasi": 6.89,
+  "kategori": "pintu_derit",
+  "kredit": "\"Open and close squeaky door (Gravity Sound).wav\" oleh Gravity Sound (CC BY 4.0), Wikimedia Commons",
+  "lisensi": "CC BY 4.0",
+  "path": "pintu_derit/pintu_derit_bukatutup.ogg",
+  "sumber": [
+   "https://commons.wikimedia.org/wiki/File:Open_and_close_squeaky_door_(Gravity_Sound).wav"
+  ],
+  "tag": [
+   "pintu",
+   "derit",
+   "buka",
+   "tutup"
+  ]
+ },
+ "puing_jatuh": {
+  "durasi": 3.46,
+  "kategori": "puing_runtuh",
+  "kredit": "\"Crash hit 3 (Gravity Sound).wav\" oleh Gravity Sound (CC BY 4.0), Wikimedia Commons",
+  "lisensi": "CC BY 4.0",
+  "path": "puing_runtuh/puing_jatuh.ogg",
+  "sumber": [
+   "https://commons.wikimedia.org/wiki/File:Crash_hit_3_(Gravity_Sound).wav"
+  ],
+  "tag": [
+   "puing",
+   "jatuh",
+   "runtuh"
+  ]
+ },
+ "rantai_gemerincing": {
+  "durasi": 16.01,
+  "kategori": "rantai",
+  "kredit": "\"Clanking Chains.wav\" oleh Dma62 (CC0), Wikimedia Commons",
+  "lisensi": "CC0",
+  "path": "rantai/rantai_gemerincing.ogg",
+  "sumber": [
+   "https://commons.wikimedia.org/wiki/File:Clanking_Chains.wav"
+  ],
+  "tag": [
+   "rantai",
+   "gemerincing"
+  ]
+ },
+ "ranting_patah": {
+  "durasi": 0.47,
+  "kategori": "ranting_patah",
+  "kredit": "\"Snapping twig (single).ogg\" oleh stephan (CC0), Wikimedia Commons",
+  "lisensi": "CC0",
+  "path": "ranting_patah/ranting_patah.ogg",
+  "sumber": [
+   "https://commons.wikimedia.org/wiki/File:Snapping_twig_(single).ogg"
+  ],
+  "tag": [
+   "ranting",
+   "patah"
+  ]
+ },
+ "runtuh_tunda": {
+  "durasi": 2.67,
+  "kategori": "puing_runtuh",
+  "kredit": "\"Crash delayed (Gravity Sound).wav\" oleh Gravity Sound (CC BY 4.0), Wikimedia Commons",
+  "lisensi": "CC BY 4.0",
+  "path": "puing_runtuh/runtuh_tunda.ogg",
+  "sumber": [
+   "https://commons.wikimedia.org/wiki/File:Crash_delayed_(Gravity_Sound).wav"
+  ],
+  "tag": [
+   "runtuh",
+   "crash"
+  ]
+ },
+ "salju_jalan_1": {
+  "durasi": 13.73,
+  "kategori": "langkah_salju",
+  "kredit": "\"Walking through snow.mp3\" oleh Lukas Beck (CC BY 4.0), Wikimedia Commons",
+  "lisensi": "CC BY 4.0",
+  "path": "langkah_salju/salju_jalan_1.ogg",
+  "sumber": [
+   "https://commons.wikimedia.org/wiki/File:Walking_through_snow.mp3"
+  ],
+  "tag": [
+   "salju",
+   "langkah",
+   "jalan",
+   "crunch"
+  ]
+ },
+ "salju_jalan_2": {
+  "durasi": 13.19,
+  "kategori": "langkah_salju",
+  "kredit": "\"Man walking on the snow.ogg\" oleh Clément Bucco-Lechat (CC BY-SA 3.0), Wikimedia Commons",
+  "lisensi": "CC BY-SA 3.0",
+  "path": "langkah_salju/salju_jalan_2.ogg",
+  "sumber": [
+   "https://commons.wikimedia.org/wiki/File:Man_walking_on_the_snow.ogg"
+  ],
+  "tag": [
+   "salju",
+   "langkah",
+   "jalan",
+   "pria"
+  ]
+ },
+ "salju_lari_1": {
+  "catatan": "langkah salju asli dipercepat 1,75x (atempo) agar ritme lari",
+  "durasi": 7.85,
+  "kategori": "lari_salju",
+  "kredit": "\"Walking through snow.mp3\" oleh Lukas Beck (CC BY 4.0), Wikimedia Commons",
+  "lisensi": "CC BY 4.0",
+  "path": "lari_salju/salju_lari_1.ogg",
+  "sumber": [
+   "https://commons.wikimedia.org/wiki/File:Walking_through_snow.mp3"
+  ],
+  "tag": [
+   "salju",
+   "lari",
+   "cepat",
+   "olahan"
+  ]
+ },
+ "salju_lari_2": {
+  "catatan": "langkah salju asli dipercepat 1,8x (atempo) agar ritme lari",
+  "durasi": 7.34,
+  "kategori": "lari_salju",
+  "kredit": "\"Man walking on the snow.ogg\" oleh Clément Bucco-Lechat (CC BY-SA 3.0), Wikimedia Commons",
+  "lisensi": "CC BY-SA 3.0",
+  "path": "lari_salju/salju_lari_2.ogg",
+  "sumber": [
+   "https://commons.wikimedia.org/wiki/File:Man_walking_on_the_snow.ogg"
+  ],
+  "tag": [
+   "salju",
+   "lari",
+   "cepat",
+   "olahan"
+  ]
+ },
+ "sandal_bata": {
+  "durasi": 6.51,
+  "kategori": "langkah_batu",
+  "kredit": "\"Sandle on brick 3 (Gravity Sound).wav\" oleh Gravity Sound (CC BY 4.0), Wikimedia Commons",
+  "lisensi": "CC BY 4.0",
+  "path": "langkah_batu/sandal_bata.ogg",
+  "sumber": [
+   "https://commons.wikimedia.org/wiki/File:Sandle_on_brick_3_(Gravity_Sound).wav"
+  ],
+  "tag": [
+   "batu",
+   "bata",
+   "langkah",
+   "sandal"
+  ]
+ },
+ "statis_gelombang_pendek": {
+  "durasi": 16.01,
+  "kategori": "statis_radio",
+  "kredit": "\"Websdr recording start 2024-02-21T00 39 07Z 4625.0kHz.wav\" oleh Imahetero (CC0), Wikimedia Commons",
+  "lisensi": "CC0",
+  "path": "statis_radio/statis_gelombang_pendek.ogg",
+  "sumber": [
+   "https://commons.wikimedia.org/wiki/File:Websdr_recording_start_2024-02-21T00_39_07Z_4625.0kHz.wav"
+  ],
+  "tag": [
+   "radio",
+   "gelombang",
+   "pendek",
+   "statis"
+  ]
+ },
+ "statis_radio": {
+  "durasi": 16.01,
+  "kategori": "statis_radio",
+  "kredit": "\"Radiostatictstorm.wav\" oleh Couch-scratching-cats (CC0), Wikimedia Commons",
+  "lisensi": "CC0",
+  "path": "statis_radio/statis_radio.ogg",
+  "sumber": [
+   "https://commons.wikimedia.org/wiki/File:Radiostatictstorm.wav"
+  ],
+  "tag": [
+   "radio",
+   "statis",
+   "desis"
+  ]
+ },
+ "tangga_derit": {
+  "durasi": 3.51,
+  "kategori": "langkah_kayu",
+  "kredit": "\"Squeaky stairs up (Gravity Sound).wav\" oleh Gravity Sound (CC BY 4.0), Wikimedia Commons",
+  "lisensi": "CC BY 4.0",
+  "path": "langkah_kayu/tangga_derit.ogg",
+  "sumber": [
+   "https://commons.wikimedia.org/wiki/File:Squeaky_stairs_up_(Gravity_Sound).wav"
+  ],
+  "tag": [
+   "kayu",
+   "tangga",
+   "derit"
+  ]
+ },
+ "tangga_derit_turun": {
+  "durasi": 4.24,
+  "kategori": "derit_kayu",
+  "kredit": "\"Squeaky stairs down (Gravity Sound).wav\" oleh Gravity Sound (CC BY 4.0), Wikimedia Commons",
+  "lisensi": "CC BY 4.0",
+  "path": "derit_kayu/tangga_derit_turun.ogg",
+  "sumber": [
+   "https://commons.wikimedia.org/wiki/File:Squeaky_stairs_down_(Gravity_Sound).wav"
+  ],
+  "tag": [
+   "kayu",
+   "derit"
+  ]
+ },
+ "tangga_kayu": {
+  "durasi": 16.01,
+  "kategori": "langkah_kayu",
+  "kredit": "\"Wooden stairs (Gravity Sound).wav\" oleh Gravity Sound (CC BY 4.0), Wikimedia Commons",
+  "lisensi": "CC BY 4.0",
+  "path": "langkah_kayu/tangga_kayu.ogg",
+  "sumber": [
+   "https://commons.wikimedia.org/wiki/File:Wooden_stairs_(Gravity_Sound).wav"
+  ],
+  "tag": [
+   "kayu",
+   "tangga",
+   "langkah"
+  ]
+ },
+ "tembakan_beruntun": {
+  "durasi": 5.49,
+  "kategori": "tembakan_jauh",
+  "kredit": "\"Gunshots 8.ogg\" oleh aradlaw (Public domain), Wikimedia Commons",
+  "lisensi": "Public domain",
+  "path": "tembakan_jauh/tembakan_beruntun.ogg",
+  "sumber": [
+   "https://commons.wikimedia.org/wiki/File:Gunshots_8.ogg"
+  ],
+  "tag": [
+   "tembakan",
+   "beruntun"
+  ]
+ },
+ "tembakan_pistol": {
+  "durasi": 1.75,
+  "kategori": "tembakan_jauh",
+  "kredit": "\"9 mm gunshot-mike-koenig-123.wav\" oleh Dantedun (CC BY-SA 4.0), Wikimedia Commons",
+  "lisensi": "CC BY-SA 4.0",
+  "path": "tembakan_jauh/tembakan_pistol.ogg",
+  "sumber": [
+   "https://commons.wikimedia.org/wiki/File:9_mm_gunshot-mike-koenig-123.wav"
+  ],
+  "tag": [
+   "tembakan",
+   "pistol"
+  ]
+ },
+ "tetes_air": {
+  "durasi": 14.96,
+  "kategori": "tetes_air_gua",
+  "kredit": "\"Water drops dripping.ogg\" oleh ZooFari (CC BY-SA 3.0), Wikimedia Commons",
+  "lisensi": "CC BY-SA 3.0",
+  "path": "tetes_air_gua/tetes_air.ogg",
+  "sumber": [
+   "https://commons.wikimedia.org/wiki/File:Water_drops_dripping.ogg"
+  ],
+  "tag": [
+   "tetes",
+   "air"
+  ]
+ },
+ "tetes_gua": {
+  "durasi": 16.01,
+  "kategori": "tetes_air_gua",
+  "kredit": "\"Water drips in Treak Cliff Cavern, Derbyshire.flac\" oleh Andy Mabbett (CC BY-SA 3.0), Wikimedia Commons",
+  "lisensi": "CC BY-SA 3.0",
+  "path": "tetes_air_gua/tetes_gua.ogg",
+  "sumber": [
+   "https://commons.wikimedia.org/wiki/File:Water_drips_in_Treak_Cliff_Cavern,_Derbyshire.flac"
+  ],
+  "tag": [
+   "tetes",
+   "air",
+   "gua"
+  ]
+ }
+}
