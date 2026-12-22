@@ -36,17 +36,19 @@ TITLES = [
     ("TAG TEMEN KAMU", ["YANG GAJINYA", "NUMPANG LEWAT"], S6, None),
 ]
 MON = [  # monster tagihan: label, warna, posisi, waktu muncul, waktu disuapi koin
-    ("LISTRIK", "#ffd34d", (175, 860), 4.60, 8.70),
-    ("KOS", "#ff8a5c", (905, 860), 5.00, 9.15),
-    ("INTERNET", "#5cc8ff", (160, 1230), 5.40, 9.60),
-    ("CICILAN", "#c78bff", (920, 1230), 5.80, 10.05),
+    ("LISTRIK", "#ffd34d", (215, 860), 4.60, 8.70),
+    ("KOS", "#ff8a5c", (870, 860), 5.00, 9.15),
+    ("INTERNET", "#5cc8ff", (205, 1230), 5.40, 9.60),
+    ("CICILAN", "#c78bff", (875, 1230), 5.80, 10.05),
 ]
 NOTIF2_T = 26.6
 
 SFX = ([("ding", 0.35), ("boing", 1.0), ("pop", 1.2), ("whoosh", S2)] +
-       [("pop", m[3]) for m in MON] + [("boing", UTANG_T), ("sadtrombone", 14.45), ("whoosh", S4 - 0.1),
-        ("ding", NOTIF2_T), ("boing", 27.0), ("whoosh", S5 - 0.05), ("roket", S5), ("tss", S6 + 0.1)])
-REAL = ([("koin_1", m[4], -4) for m in MON] + [("puing_jatuh", UTANG_T, -10), ("angin_melolong", 18.6, -20, 23.2)])
+       [("pop", m[3]) for m in MON] + [("boing", UTANG_T), ("sadtrombone", 14.45, 1.0), ("whoosh", S4 - 0.1),
+        ("ding", NOTIF2_T), ("boing", 27.0), ("whoosh", S5 - 0.05), ("roket", S5), ("tss", S6 + 0.1),
+        ("pop", 8.5), ("whoosh", S3), ("pop", S3 + 0.05), ("ding", 14.35), ("krik", 19.5), ("krik", 21.0),
+        ("tss", 23.35), ("sting", 28.0), ("pop", S6)])
+REAL = ([("koin_1", m[4], -4) for m in MON] + [("puing_jatuh", UTANG_T, -10), ("angin_melolong", 18.6, -10, 23.2)])
 
 BIMO = dict(shirt="#3fbf5a", hair_style="messy", hair="#121212", skin="#e7b58c", pants="#2b3550",
             shorts=True, eyes=1.3, slim=0.86, shoes="#e9e9e9")
@@ -60,11 +62,12 @@ def s1(t):
     if t < 1.0:   # rebahan main HP
         svg, hands = person(860, 1250, s=0.95, la=(10, 6), ra=(150, 40), mood="normal", look=-0.3, blink=blink(t), shadow=False, **BIMO)
         out.append(f'<g transform="rotate(-90 860 1250)">{svg}</g>')
-        out.append(phone_small(330, 1040, -10))
+        hx, hy = hands["R"]   # koordinat sebelum diputar -90 di sekitar (860,1250)
+        out.append(phone_small(860 + (hy - 1250), 1250 - (hx - 860) - 30, -10))
         out.append(notif(540, 760, t, 0.35, "GAJI MASUK", "+Rp4.500.000", "#2fbf71"))
     else:         # lompat girang
         k = t - 1.0
-        jump = -260 * abs(math.sin(min(k, 3.2) * 2.6)) * math.exp(-k * 0.25)
+        jump = -200 * abs(math.sin(min(k, 3.2) * 2.6)) * math.exp(-k * 0.25)
         svg, hands = person(540, STAGE_Y + jump, la=(-150, -10), ra=(150, 10), ll=-14, rl=14,
                             mood="happy", talk=talk(t), blink=blink(t), **BIMO)
         out.append(svg)
@@ -78,8 +81,8 @@ def s2(t):
     for i, (lab, col, (x, y), t0, tf) in enumerate(MON):
         fed = prog(t, tf + 0.35, 0.3)
         out.append(monster(x, y, t, t0, lab, col, size=1.0 + 0.25 * fed, munch=0 <= t - tf - 0.35 < 0.6))
-    if t >= UTANG_T:
-        out.append(monster(540, 600, t, UTANG_T, "UTANG TEMAN", "#ff4d6d", size=1.55, drop=True))
+    if t >= UTANG_T - 0.15:   # jatuh cepat: mendarat tepat di UTANG_T (sinkron boing + puing + guncangan)
+        out.append(monster(540, 550, t, UTANG_T - 0.15, "UTANG TEMAN", "#ff4d6d", size=1.55, drop=True, drop_dur=0.15))
     if t < 8.5:      # pose pahlawan
         svg, hands = person(540, la=(-35, 115), ra=(35, -115), mood="angry", talk=talk(t), blink=blink(t), **BIMO)
     elif t < UTANG_T:  # bayar: HP diangkat, koin terbang
@@ -159,6 +162,6 @@ if __name__ == "__main__":
     if sys.argv[1] == "--still":
         still(scene, float(sys.argv[2]), CHUNKS, TITLES, sys.argv[3], camera=camera)
     elif sys.argv[1] == "--audio":
-        print(json.dumps({"dur": DUR, "lines": [(f, a, b, v) for _, _, f, a, b, v in LINES], "sfx": SFX, "real": REAL}))
+        print(json.dumps({"dur": DUR, "lines": [(f, a, b, v) for _, _, f, a, b, v in LINES], "sfx": SFX, "real": REAL, "duck": [[14.2, 23.6, 0.15], [27.0, 30.3, 0.25]]}))
     else:
         render(scene, DUR, CHUNKS, TITLES, sys.argv[1], camera=camera)

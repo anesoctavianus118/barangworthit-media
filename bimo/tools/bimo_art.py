@@ -46,11 +46,11 @@ def confetti(t, start):
                 out.append(f'<rect x="{x:.1f}" y="{y:.1f}" width="16" height="26" fill="{col}" transform="rotate({(t*300+i*53)%360:.1f} {x:.1f} {y:.1f})"/>')
     return "".join(out)
 
-def monster(x, y, t, start, label, col, size=1.0, munch=False, drop=False):
+def monster(x, y, t, start, label, col, size=1.0, munch=False, drop=False, drop_dur=0.35):
     """Monster tagihan: kertas tagihan bermata galak, bergigi, bertangan."""
     if t < start: return ""
     if drop:
-        k = prog(t, start, 0.35); yy = lerp(-400, y, k * k); sc = size
+        k = prog(t, start, drop_dur); yy = lerp(-400, y, k * k); sc = size
     else:
         yy = y; sc = ease_back(prog(t, start, 0.4)) * size
     wob = 4 * math.sin(t * 7 + x)

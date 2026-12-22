@@ -31,8 +31,9 @@ for name, a, b, tv in J["lines"]:
     s = int(tv * SR); e = min(N, s + len(seg)); voice[s:e] += seg[:e - s]
 
 fx = np.zeros(N)
-for kind, t in J["sfx"]:
-    x = SFX.make(kind, SR); s = int(t * SR); e = min(N, s + len(x)); fx[s:e] += 0.8 * x[:e - s]
+for item in J["sfx"]:   # [jenis, waktu] atau [jenis, waktu, pengali_volume]
+    kind, t = item[0], item[1]; g = item[2] if len(item) > 2 else 1.0
+    x = SFX.make(kind, SR); s = int(t * SR); e = min(N, s + len(x)); fx[s:e] += 0.8 * g * x[:e - s]
 for r in J.get("real", []):
     nama, t, g = r[0], r[1], r[2]
     LIB.place(fx, nama, t, gain=g, loop_to=(r[3] if len(r) > 3 else None), fade=0.05 if len(r) > 3 else 0.01)
