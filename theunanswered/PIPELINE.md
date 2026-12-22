@@ -5,6 +5,13 @@ Bahasa: Indonesia. Logo: simbol **U?** (U putih + ? emas). Contoh acuan gaya: `v
 
 > **Gaya bicara ke pemilik:** santai & akrab, sapa pemilik dengan "bro" (mis. "Bro, video hari ini sudah jadi"). Tetap singkat dan jelas.
 
+
+## 0. IDENTITAS TETAP (masukan pemilik 22 Des — WAJIB, tidak boleh diganti)
+- **Satu suara saja untuk SEMUA video = "suara The Unanswered"**: Google AI Studio, model TTS yang sama, speaker **Neno**, dengan style persis: "Narator dokumenter misteri berbahasa Indonesia: suara rendah, tenang, misterius, artikulasi jelas. Tempo sedang agak cepat seperti narator video TikTok, jeda antar kalimat singkat. Seluruh narasi harus selesai dalam sekitar 55 detik." Jangan pernah memakai suara lain, dialog multi-suara, atau mengganti style. Kalau Neno tidak tersedia, JANGAN ganti suara — tunda produksi dan kabari pemilik. Atempo akhir sama (±1.10–1.15) agar karakter suara konsisten antar video.
+- **Standar animasi premium:** setiap video minimal 8 adegan berbeda (bukan 4–5), gerak kamera di setiap adegan (dolly/zoom/pan halus, parallax ≥3 lapis: latar jauh, tengah, depan + kabut/partikel), pencahayaan dramatis (cahaya bulan/lentera/obor dengan glow & bayangan), dan transisi bervariasi (fade, light-leak gelap, whip-pan, match cut).
+- **Figur humanoid premium (minimal 2 adegan, idealnya 3–4):** proporsi realistis dewasa, siluet tegas dengan rim light, pakaian sesuai zaman & lokasi (awak kapal abad 19, warga desa Jawa, pendaki, tentara kolonial, dll.), rig berlapis (kepala, leher, badan, lengan atas/bawah, tangan, paha/betis) dengan gerak sekunder: napas, kepala menoleh, tangan mengangkat lentera, langkah berjalan siklus 8 frame, jubah/rambut tertiup angin, bayangan memanjang di lantai. Wajah tetap dalam bayangan (tidak menyeramkan murahan, tidak gore). Baca skill animation-studio bila tersedia untuk timing/easing; tetap gaya & palet The Unanswered.
+- Cek kualitas wajib: render 8 frame (satu per adegan) dan LIHAT; jika ada adegan statis/kosong/figur kaku, perbaiki sebelum render penuh.
+
 ## 1. Gaya wajib (sama dengan video Mary Celeste)
 - 2D cinematic dark mystery, nuansa dokumenter serius & elegan, **bukan kartun anak**.
 - Warna: navy `#0B1626`, hitam, abu-abu kabut `#8C97A6`, emas kusam `#B89B5E`/`#C9A961`, cahaya bulan `#DCE3EA`.
