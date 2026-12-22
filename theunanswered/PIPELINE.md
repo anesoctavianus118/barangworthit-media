@@ -71,10 +71,18 @@ Penonton niche misteri banyak yang teliti; satu fakta salah bisa jadi bumerang. 
 ### 4b. Efek suara (WAJIB di setiap video) — tools/horror_sfx.py
 - Efek orisinal hasil sintesis (bebas hak cipta): langkah, langkah_lari, pintu_derit, pintu_banting, ketukan, ledakan, petir, dentum, screech, jeritan_jauh, detak, bisikan, rantai, kaca_pecah, riser, stinger, angin, air_tetes, napas. Contoh semua efek: `python3 horror_sfx.py --demo demo.wav`.
 - Pakai SETELAH mix narasi+ambient (mc_audio.py), SEBELUM loudnorm: `python3 horror_sfx.py mix.wav mix_sfx.wav "langkah:6.2@0.7,pintu_banting:14.8@0.6,stinger:44.0@0.8"`.
-- Pilih 4–7 efek yang COCOK dengan cerita & visual (kapal → angin/derit/rantai; gedung angker → langkah/pintu/bisikan/air_tetes; perang/kecelakaan → dentum/ledakan jauh; hilang di hutan → napas/detak/langkah_lari). Sinkronkan ke adegan & kata di timeline (mis. kata "pintu" → pintu_banting tepat di situ).
+- Pilih efek yang COCOK (jumlah: lihat masukan 22 Des di bawah — 14–22 efek) dengan cerita & visual (kapal → angin/derit/rantai; gedung angker → langkah/pintu/bisikan/air_tetes; perang/kecelakaan → dentum/ledakan jauh; hilang di hutan → napas/detak/langkah_lari). Sinkronkan ke adegan & kata di timeline (mis. kata "pintu" → pintu_banting tepat di situ).
 - Pola: riser 2–3 dtk sebelum fakta paling aneh → stinger/dentum tepat di fakta itu. Hook 0–2 dtk boleh langsung 1 efek kuat.
 - Jangan menutupi narasi: efek keras (ledakan, pintu_banting, screech, dentum, petir) diletakkan di jeda antar kalimat, volume @0.5–0.8; maksimal 1 efek keras per ±10 dtk; jangan ada jumpscare berlebihan (tetap sinematik, bukan horor murahan).
 - Dengarkan ulang dengan melihat bentuk gelombang/level (ffmpeg astats): puncak efek tidak boleh lebih keras dari puncak narasi.
+
+> **Masukan pemilik 22 Des: efek suara masih SANGAT kurang — mulai sekarang wajib lebih padat:**
+> - Target **14–22 efek per video** (bukan 4–7), tersebar merata: rata-rata 1 efek tiap 3–4 dtk, tidak ada bagian >6 dtk tanpa efek/aksen.
+> - **Setiap pergantian adegan** diberi transisi suara: whoosh/swish pelan atau "hit" rendah kecil (tambahkan efek `whoosh`, `swish`, `hit_kecil`, `boom_sub` ke horror_sfx.py bila belum ada).
+> - **Setiap benda/aksi yang disebut atau terlihat** diberi suara yang cocok: kata "radio" → statis/bip, "kompas" → tik-tik jarum, "pintu" → derit, "salju/badai" → angin kencang, "api" → gemeretak api, "kapal" → derit kayu+lonceng, "hutan" → ranting patah, "nisan/makam" → angin+lonceng jauh. Teks/label emas yang muncul → "tik"/ding halus atau hit kecil.
+> - Hook 0–2 dtk: 1 boom/dentum kuat + riser pendek. Open loop "Tapi yang paling aneh…": riser 2–3 dtk → stinger. Penutup: drone naik + hit terakhir yang menyambung ke loop.
+> - **Ambient berlapis per adegan** (bukan satu bed sepanjang video): ganti/silang ambient sesuai lokasi adegan (hutan, laut, badai, ruang radio, dll.).
+> - Tetap: narasi selalu paling jelas (ducking efek & ambient saat narasi, efek keras di jeda), puncak efek < puncak narasi, tidak murahan/jumpscare. Laporkan daftar efek + waktunya di catatan produksi.
 
 
 ### 4c. Skill penunjang kualitas (baca bila tersedia di sesi)
