@@ -4,3 +4,4 @@
 - 2026-12-22 · Flight 19, lima pesawat Avenger AL AS hilang (1945) — misteri dunia
 - 2026-12-22 · Alas Purwo, Banyuwangi (hutan & legenda kerajaan jin, Situs Kawitan) — legenda Indonesia
 - 2026-12-23 · Insiden Dyatlov Pass, Pegunungan Ural (1959) — misteri dunia
+- 2026-12-23 · Pulau Onrust, Kepulauan Seribu (galangan VOC, karantina haji, legenda Maria) — legenda Indonesia
