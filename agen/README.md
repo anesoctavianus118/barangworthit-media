@@ -27,3 +27,6 @@ Sesi utama = produser: membagi tugas, menggabungkan hasil, memastikan semua temu
 Mesin animasi: `bimo/tools/panggung.py` (2.5D) + aset `bimo/tools/bimo_set.py`; contoh lengkap 18 shot: `bimo/tools/ep01v2_gajian.py`
 (ambil teknik kameranya saja — seri Bimo dihentikan; tokoh tips = `cerita.person()` biasa, bukan Bimo).
 Ukur gerak: `python3 agen/ukur_gerak.py video.mp4` (target rata-rata ≥ 12, frame diam ≤ 15%, ganti shot tiap ≤ 2 dtk).
+
+## Nama akun (diseragamkan 23 Des 2026)
+Instagram @barangworthitid · YouTube @barangworthitid (nama channel "barangworthitid") · TikTok: @barangworthitid sudah dipakai orang lain → pemilik mengganti username TikTok sendiri lewat aplikasi (versi terdekat, mis. @barangworthitid_). Watermark & ajakan follow di video: **@barangworthitid**.

@@ -57,7 +57,7 @@ def frame(inner, t_global, progress=None, shake=0.0):
             f'<rect width="{W}" height="{H}" fill="{BG}"/>'
             f'<g transform="translate({(gx-0.85)*W:.1f},0)"><rect x="-200" width="{W+400}" height="{H}" fill="url(#glow)"/></g>'
             f'<rect width="{W}" height="{H}" fill="url(#glow2)"/>{bar}'
-            f'<text x="80" y="128" font-family="Inter" font-size="34" font-weight="700" fill="{MUTED}">@barangworthit.id</text>'
+            f'<text x="80" y="128" font-family="Inter" font-size="34" font-weight="700" fill="{MUTED}">@barangworthitid</text>'
             f'<g transform="translate({dx:.1f},0)">{inner}</g></svg>')
 
 def words_line(x, y, text, size, weight, fill, t, start, per=0.07, anchor="start"):

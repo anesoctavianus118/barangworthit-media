@@ -653,7 +653,7 @@ def compose(scene, t, chunks, titles, dips=(), camera=None):
     return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">{DEFS}{body}'
             f'<rect width="{W}" height="{H}" fill="url(#vig)"/>'
             f'<rect x="0" y="{H-520}" width="{W}" height="520" fill="url(#capfade)"/>{top}'
-            f'<text x="60" y="110" font-family="Inter" font-weight="700" font-size="34" fill="#ffffff" opacity=".75">@barangworthit.id</text>'
+            f'<text x="60" y="110" font-family="Inter" font-weight="700" font-size="34" fill="#ffffff" opacity=".75">@barangworthitid</text>'
             f'{subtitle(t, chunks)}'
             + (f'<rect width="{W}" height="{H}" fill="#000" opacity="{dip:.3f}"/>' if dip > 0 else "") + '</svg>')
 
