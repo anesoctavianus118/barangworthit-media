@@ -18,6 +18,10 @@ Sesi utama = produser: membagi tugas, menggabungkan hasil, memastikan semua temu
 | 6 | Marketing & Growth | marketing.md | caption per platform, judul YouTube, komentar pertama, hashtag |
 | 6b | SEO Pencarian | seo_pencarian.md | kata kunci di hook/caption/judul, hashtag, kluster Part 2 |
 | 7 | Komunitas & Seri | komunitas_seri.md | komentar pertama, seri bernomor, Part 2 dari komentar |
+| 5b | Panel Penonton (independen) | panel_penonton.md | 4 persona menilai scroll/save/share/follow; < 7 → 3 perbaikan wajib |
+| 4c | Sound Designer | sound_designer.md | SFX tepat frame, musik per mood, mix −14 LUFS |
+| ★ | Inovasi & R&D (tiap sesi) | inovasi_rnd.md | 1 peningkatan baru per hari → agen/upgrade_log.md |
+| — | Monetisasi (Senin) | monetisasi.md | progres menuju keranjang kuning |
 | — | Balas Komentar | balas_komentar.md | draf balasan manusiawi (dikirim setelah "oke") |
 
 Mesin animasi: `bimo/tools/panggung.py` (2.5D) + aset `bimo/tools/bimo_set.py`; contoh lengkap 18 shot: `bimo/tools/ep01v2_gajian.py`
