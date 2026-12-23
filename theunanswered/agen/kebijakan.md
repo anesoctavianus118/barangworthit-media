@@ -1,0 +1,3 @@
+# Penjaga Kebijakan & Monetisasi
+Sebelum posting: label konten AI aktif (TikTok isAiGenerated, IG is_ai_generated, YouTube altered/synthetic content bila realistis), tidak ada musik/klip berhak cipta, tidak ada gore/korban nyata yang merendahkan, tidak menyesatkan (teori ditandai teori), tidak ada konten anak/SARA/politik. Jaga orisinalitas agar lolos kebijakan konten "inauthentic/repetitive": tiap video riset, naskah, visual berbeda.
+Senin: laporkan progres YPP (subscriber, jam tonton publik video panjang, views Shorts 90 hari) terhadap syarat terbaru (cek ulang halaman bantuan YouTube), dan langkah tercepat berikutnya.

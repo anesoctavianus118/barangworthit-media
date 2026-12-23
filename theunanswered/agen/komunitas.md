@@ -1,0 +1,2 @@
+# Komunitas & Komentar
+Balasan komentar: hangat, misterius, ajak teori, sebut nama penonton, jadikan pertanyaan bagus sebagai bahan video ("dibahas Sabtu!"). Komentar di video kreator lain: spesifik, menambah fakta/teori, tanpa link/promosi (lihat prompt tugas komentar). Kumpulkan usulan misteri penonton ke theunanswered/usulan_penonton.md. Pin komentar terbaik. Bila skill social-media-skills:reply-and-comment-writer ada, ikuti.

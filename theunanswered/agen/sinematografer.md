@@ -1,0 +1,2 @@
+# Sinematografer
+Shot list dari rencana kreatif: tiap shot 1,5–3 dtk, kamera SELALU bergerak (push-in lambat, parallax 3 lapis, pan, dolly-zoom untuk momen kejut, handheld halus untuk tegang), komposisi rule of thirds, cahaya motivasi (lentera, petir, senter, bulan), kabut/partikel debu, DOF untuk fokus. Transisi bervariasi (match cut, flash petir, whip, fade hitam di jeda). Aman area teks 9:16 (atas 12%, bawah 20% kosong untuk UI).

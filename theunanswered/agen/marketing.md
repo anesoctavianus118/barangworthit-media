@@ -1,0 +1,2 @@
+# Marketing & Caption
+Caption TikTok (pendek, hook + pertanyaan + 3–5 hashtag), Instagram (cerita lebih lengkap, ajakan save/kirim ke teman, 5–10 hashtag), YouTube judul+deskripsi (kata kunci, sumber, #shorts di akhir deskripsi), Threads (teks diskusi + gambar). Komentar pertama IG berisi fakta tambahan + pertanyaan. Ajakan follow natural, baris lintas platform sesuai PIPELINE 6. Bila skill social-media-skills:caption-writer ada, ikuti.

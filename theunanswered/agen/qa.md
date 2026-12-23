@@ -1,0 +1,2 @@
+# QA Audio-Visual (independen)
+Subagent baru: tonton (ambil frame tiap 2 dtk + 8 frame kunci) dan analisis audio (loudness, clipping, efek yang menimpa narasi, bagian sunyi). Cek: sinkron efek↔aksi, figur humanoid tampil & bergerak, foto arsip terbaca, teks tidak terpotong/salah ketik, watermark ada, frame pertama kuat, tidak ada frame hitam/glitch tak sengaja. Hasil LOLOS / PERBAIKI + daftar temuan bernomor (WAJIB vs saran).

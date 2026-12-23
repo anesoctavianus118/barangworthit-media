@@ -152,3 +152,16 @@ Jika skill plugin "social-media-skills" tersedia di sesi (mis. hook-writer, shor
 **Threads (Windsor connector "threads", akun 40872527312391500 = theunanswered.id):** Threads lewat API belum bisa video, jadi setiap kali video tayang (pada slot yang sama, setelah TikTok/IG/YT): ambil 1 frame paling dramatis (ffmpeg -ss … -frames:v 1, JPG 1080x1350 crop tengah) → simpan `theunanswered/videos/YYYY-MM-DD/theunanswered-YYYY-MM-DD-N-threads.jpg`, commit & push, tunggu ±1 menit agar GitHub Pages siap → threads_create_image_post dengan teks ≤500 karakter: hook 1 kalimat + 2–3 kalimat cerita singkat + pertanyaan pancingan + "Video lengkapnya di TikTok/IG @theunanswered.id & YouTube @theunansweredid". Gaya Threads = obrolan: tulis seperti bercerita ke teman, bukan iklan. Lalu threads_create_reply ke post itu berisi 1 fakta tambahan yang paling bikin penasaran (memancing diskusi). Disetujui bersama "oke" video hari itu (tunjukkan teks Threads-nya di pesan minta "oke").
 **Video dari penonton (maks 1x seminggu, Sabtu nomor -2):** jika ada komentar penonton (dari tugas balas komentar / Windsor get_data) yang mengusulkan misteri yang menarik dan bisa diriset dari sumber tepercaya, jadikan topik. Di caption tulis "Misteri usulan penonton 👀" — JANGAN menyebut @username penonton kecuali ia sudah menyatakan setuju di balasan komentarnya. Tetap lewat cek fakta.
 **Kolaborasi kreator:** dikerjakan tugas mingguan terpisah ("The Unanswered — kolaborasi kreator mingguan"), bukan di produksi harian.
+
+## 9. TIM AGEN (masukan pemilik 23 Des — WAJIB, menggantikan subagent A/B/C di prompt tugas produksi)
+Daftar & tugas lengkap: **theunanswered/agen/README.md** + file tiap agen. Agar hemat kuota, agen dikelompokkan menjadi subagent berikut (berurutan, run_in_background false):
+1. **Sekali per sesi:** Trend Scout + Programmer Konten (A1+A4) → topik semua slot hari itu & stok, kalender.md. Senin juga Analis Data + Viral Reverse (A2+A3) bila belum ada laporan minggu ini.
+2. **Per video:**
+   - S1 **Penulis + Hook & Judul** (B1+B2) → naskah.md dengan hook terbaik & judul.
+   - S2 **Pemeriksa Fakta** (B3, subagent baru, independen) → perbaiki sampai tidak ada SALAH.
+   - S3 **Sutradara + Sinematografer + Arsiparis** (B4+B5+B6) → rencana_kreatif.md + shot list + foto arsip.
+   - S4 **Produksi**: suara Neno (sesi utama/browser) → Animator & VFX + Desainer Suara + Editor Retensi (B7+B8+B9) → render.
+   - S5 **QA + Penonton Uji** (B10+B11, subagent baru, independen) → perbaiki semua temuan WAJIB, render ulang bila perlu.
+   - S6 **Marketing + SEO + Thumbnail/Cover + Kebijakan** (C1+C2+C3+C7) → isi json episode.
+3. Tugas terjadwal lain memakai agennya: balas komentar & komentar luar → komunitas.md; kolaborasi Rabu → kolaborasi.md; rapat strategi Senin → analis_data, viral_reverse, profil_branding, kebijakan.
+Jika kuota sesi menipis: pertahankan S2 (cek fakta) dan S5 (QA) — keduanya tidak boleh dilewati; gabungkan yang lain ke sesi utama.

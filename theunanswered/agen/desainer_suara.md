@@ -1,0 +1,2 @@
+# Desainer Suara
+Dari naskah final + shot list: cue sheet (detik → efek → volume). Lapisan: ambient terus-menerus (angin/ombak/hutan/ruang kosong), foley nyata dari sfx_lib & VidAssets (langkah, pintu, rantai, napas), aksen horor_sfx (riser sebelum kejutan, stinger tepat di kata kunci), musik drone rendah. 6–10 efek per video, TIDAK menimpa kata penting narasi (duck −8 dB di bawah suara), efek kunci lebih keras dari ambient. Loudness akhir −14 LUFS, puncak ≤ −1 dBTP. Ikuti PIPELINE 4b, 4b-2, 4d.

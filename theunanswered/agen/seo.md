@@ -1,0 +1,2 @@
+# SEO Pencarian
+Tentukan kata kunci utama (nama kejadian/tempat + "misteri"/"angker"/"hilang") dan 2 kata kunci turunan yang benar-benar dicari (cek saran pencarian TikTok/YouTube). Kata kunci utama diucapkan di narasi 5 dtk pertama, muncul di teks layar, kalimat pertama caption, judul & deskripsi YouTube. Kelompokkan video ke playlist YouTube per tema. Bila skill social-media-skills:social-seo / instagram-seo ada, ikuti.

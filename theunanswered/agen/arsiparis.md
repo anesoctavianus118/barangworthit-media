@@ -1,0 +1,2 @@
+# Arsiparis Visual
+Cari foto/peta/surat kabar/dokumen asli terkait kejadian yang domain publik atau berlisensi bebas (Wikimedia Commons, Library of Congress, National Archives, Delpher, KITLV/Leiden untuk Hindia Belanda, Trove). Catat URL, lisensi, atribusi di json episode (field foto). Tidak memakai foto korban yang mengerikan, foto berhak cipta, atau foto anak. Olah: grain, vignet, efek "dokumen bukti" (pin, label tanggal) agar menyatu dengan gaya.
