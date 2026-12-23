@@ -26,7 +26,7 @@ Laptop pemilik kemungkinan mati 25–27 Des. Selama 23–24 Des, batas stok dina
 - Label fakta kecil berwarna emas (mis. "4 DESEMBER 1872", "9 TONG KOSONG").
 - Watermark kiri atas: "U?  THE UNANSWERED" emas, opasitas 0.8 (sudah ada di `engine.py`).
 
-## 2. Struktur naskah (±55 dtk, ±140–160 kata)
+## 2. Struktur naskah (±55 dtk, ±140–160 kata — DIGANTI 23 Des: 40–45 dtk, ±105–120 kata, lihat Keputusan berbasis data di bagian 7)
 1. Hook misterius 0–4 dtk (1–2 kalimat).
 2. Pengenalan (4–14 dtk): siapa/apa/kapan/di mana.
 3. Kejadian inti (14–30 dtk).
@@ -150,6 +150,15 @@ Jika skill plugin "social-media-skills" tersedia di sesi (mis. hook-writer, shor
 6. **Komentar pertama Instagram**: setelah posting IG, buat komentar pertama dari akun sendiri (instagram_create_comment) berisi pertanyaan pancingan, mis. "Kalau kamu salah satu awaknya, kamu bakal ngapain? 👇". (TikTok/YouTube belum ada alatnya — lewati.)
 7. **Cover/thumbnail**: frame paling dramatis + teks judul besar 3–5 kata; YouTube Shorts judul dengan kata kunci di depan.
 8. **Evaluasi**: laporan Senin membandingkan retensi/views per topik, jam, dan jenis (dunia vs Indonesia, seri vs tunggal); minggu berikutnya perbanyak yang menang.
+
+
+### Keputusan berbasis data — 23 Des 2026 (WAJIB mulai produksi 23 Des)
+Data minggu pertama: YouTube Shorts jalan (Lawang Sewu 431, Mary Celeste 285 views). TikTok hampir tidak didorong ke FYP: rata-rata ditonton ±22–24 dtk dari 60 dtk, hanya 14–18% yang menonton sampai habis, dan views Mary Celeste ±95% dari kunjungan profil, bukan FYP. Instagram ±120–145 views per Reel.
+1. **Durasi baru 40–45 dtk** (naskah ±105–120 kata) untuk semua platform. Pangkas konteks, langsung ke fakta paling ganjil; satu teori saja bila perlu. Tujuan: persentase tonton sampai habis >35%. Kisah yang butuh lebih panjang → Part 1/Part 2.
+2. **Detik 0 harus sudah "menggigit"**: teks layar hook besar muncul di frame pertama (bukan setelah judul/intro), gambar sudah bergerak, suara langsung mulai tanpa jeda.
+3. **YouTube prioritas utama** (platform yang tumbuh): kedua video tiap hari harus naik ke YouTube (1 otomatis + 1 disiapkan di Studio untuk pemilik, sesuai aturan YouTube). Judul YouTube berkata kunci kuat.
+4. Hashtag TikTok: buang #fyp/#fypindonesia (tidak membantu), pakai 3–5 hashtag niche + kata kunci di kalimat pertama caption (TikTok SEO).
+5. Eksperimen minggu ini (agen Eksperimen): durasi 40–45 dtk vs data lama 60 dtk — bandingkan rata-rata tonton & % selesai di TikTok/IG/YT pada Senin 28 Des.
 
 ## 8. Threads, video dari penonton, kolaborasi (masukan pemilik 22 Des)
 **Threads (Windsor connector "threads", akun 40872527312391500 = theunanswered.id):** Threads lewat API belum bisa video, jadi setiap kali video tayang (pada slot yang sama, setelah TikTok/IG/YT): ambil 1 frame paling dramatis (ffmpeg -ss … -frames:v 1, JPG 1080x1350 crop tengah) → simpan `theunanswered/videos/YYYY-MM-DD/theunanswered-YYYY-MM-DD-N-threads.jpg`, commit & push, tunggu ±1 menit agar GitHub Pages siap → threads_create_image_post dengan teks ≤500 karakter: hook 1 kalimat + 2–3 kalimat cerita singkat + pertanyaan pancingan + "Video lengkapnya di TikTok/IG @theunanswered.id & YouTube @theunansweredid". Gaya Threads = obrolan: tulis seperti bercerita ke teman, bukan iklan. Lalu threads_create_reply ke post itu berisi 1 fakta tambahan yang paling bikin penasaran (memancing diskusi). Disetujui bersama "oke" video hari itu (tunjukkan teks Threads-nya di pesan minta "oke").
