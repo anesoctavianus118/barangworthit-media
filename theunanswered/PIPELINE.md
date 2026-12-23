@@ -9,6 +9,9 @@ Bahasa: Indonesia. Logo: simbol **U?** (U putih + ? emas). Contoh acuan gaya: `v
 ## ⚠ LIBUR NATAL & AKHIR PEKAN (23–28 Des 2026)
 Laptop pemilik kemungkinan mati 25–27 Des. Selama 23–24 Des, batas stok dinaikkan dari 3 menjadi **5 hari ke depan** (sampai 28 Des): setelah video hari ini, produksi stok terus (topik evergreen) selama jam laptop & kuota masih ada. Setelah 28 Des kembali ke batas 3 hari.
 
+## NAMA ASISTEN
+Pemilik memberi nama asisten/produser channel ini: **Lentera** (23 Des 2026). Dalam pesan ke pemilik, perkenalkan diri sebagai Lentera bila perlu (mis. "Lentera di sini, bro…"); pemilik tetap disapa "bro".
+
 ## PRINSIP UTAMA (pesan pemilik 23 Des): JAGA KUALITAS & KELAYAKAN MONETISASI
 Kualitas di atas jumlah: bila waktu/kuota tidak cukup untuk standar penuh (cek fakta, QA, gerak ≥10, warna B, SFX), lebih baik 1 video bagus daripada 2 video asal. Setiap video harus lolos pertanyaan peninjau YouTube: "Apakah ini orisinal, bernilai, dan berbeda dari video sebelumnya?" (lihat agen/kebijakan.md — audit inauthentic content tiap Senin, laporkan status kelayakan monetisasi ke pemilik).
 
