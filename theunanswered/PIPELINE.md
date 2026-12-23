@@ -157,13 +157,14 @@ Jika skill plugin "social-media-skills" tersedia di sesi (mis. hook-writer, shor
 Daftar & tugas lengkap: **theunanswered/agen/README.md** + file tiap agen. Agar hemat kuota, agen dikelompokkan menjadi subagent berikut (berurutan, run_in_background false):
 1. **Sekali per sesi:** Trend Scout + Programmer Konten (A1+A4) → topik semua slot hari itu & stok, kalender.md. Senin juga Analis Data + Viral Reverse (A2+A3) bila belum ada laporan minggu ini.
 2. **Per video:**
-   - S1 **Penulis + Hook & Judul** (B1+B2) → naskah.md dengan hook terbaik & judul.
+   - S1 **Penulis + Hook & Judul + Engagement Designer** (B1+B2+C11; 8 pemicu komentar/like/share/save wajib masuk naskah & caption) → naskah.md dengan hook terbaik & judul.
    - S2 **Pemeriksa Fakta** (B3, subagent baru, independen) → perbaiki sampai tidak ada SALAH.
    - S3 **Sutradara + Sinematografer + Arsiparis + Art Director** (B4+B5+B6+B14; cek art_bible.md) → rencana_kreatif.md + shot list + foto arsip.
    - S4 **Produksi**: Voice Director menandai naskah (B12) → suara Neno (sesi utama/browser) → Animator & VFX + Desainer Suara + Editor Retensi + Subtitle & Tipografi (B7+B8+B9+B13; motif musik channel dari sfx_lib/brand bila ada — Komposer B15 membuatnya sekali) → render.
    - S5 **QA + Penonton Uji** (B10+B11, subagent baru, independen) → perbaiki semua temuan WAJIB, render ulang bila perlu.
    - S6 **Marketing + SEO + Thumbnail/Cover + Kebijakan** (C1+C2+C3+C7) → isi json episode.
-3. Tugas terjadwal lain memakai agennya: balas komentar & komentar luar → komunitas.md; kolaborasi Rabu → kolaborasi.md; rapat strategi Senin → analis_data, viral_reverse, profil_branding, kebijakan.
+3. Tugas terjadwal lain memakai agennya: balas komentar & komentar luar → komunitas.md + krisis_koreksi.md; kolaborasi Rabu → kolaborasi.md; rapat strategi Senin → analis_data, viral_reverse, profil_branding, kebijakan.
 Jika kuota sesi menipis: pertahankan S2 (cek fakta) dan S5 (QA) — keduanya tidak boleh dilewati; gabungkan yang lain ke sesi utama.
 4. **Rapat strategi Senin (dijalankan oleh sesi produksi hari Senin, sebelum produksi):** subagent Analis Data + Viral Reverse + Trend Scout → Programmer Konten (kalender 14 hari) → Profil & Branding + Kebijakan & Monetisasi (progres YPP). Simpan theunanswered/laporan/YYYY-MM-DD-strategi.md, maksimal 3 keputusan berbasis data dicatat ke bagian 7 dengan tanggal. Ringkasannya jadi laporan Senin ke pemilik; perubahan profil publik tetap menunggu "oke".
 5. **Repurposing harian (C8):** dari bahan video yang sudah ada, 1 konten tambahan per hari (carousel IG/TikTok Photo Mode, polling Komunitas YT, Story kuis) jam 12.00, lewat "oke" bersama video hari itu. **Eksperimen (C9):** satu variabel per minggu, dicatat di eksperimen.md. **Video panjang (C10):** mulai setelah YouTube ≥300 subscriber atau ada Short melonjak.
+6. **Jam emas komentar:** balas komentar sedini mungkin setelah tayang (tugas balas komentar jalan 19.47 & 21.47). Balasan cepat di jam pertama membuat percakapan hidup dan sinyal algoritma naik. Komentar pertama kita langsung diposting saat video tayang.

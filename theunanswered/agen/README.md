@@ -37,4 +37,6 @@ Sesi utama = **Produser Eksekutif**: membagi tugas, menggabungkan hasil, memasti
 | C8 | Repurposing | repurposing.md | tiap hari (12.00) | carousel, photo mode, Threads, polling Komunitas YT, Story kuis |
 | C9 | Eksperimen & A/B | eksperimen.md | mingguan | 1 variabel diuji, pemenang masuk PIPELINE 7 |
 | C10 | Penulis Video Panjang | penulis_video_panjang.md | setelah YT ≥300 subs / ada Short melonjak | video 8–12 mnt untuk jam tonton YPP |
+| C11 | Engagement Designer | engagement_designer.md | tiap video | 8 pemicu komentar/like/share/save yang jujur |
+| C12 | Krisis, Moderasi & Koreksi | krisis_koreksi.md | saat dibutuhkan + tugas balas komentar | koreksi terbuka, moderasi, eskalasi ke pemilik |
 Semua agen tunduk pada PIPELINE.md bagian 0 (identitas tetap): satu suara Neno, animasi premium, figur humanoid, foto arsip, SFX kuat, fakta benar. Tanpa bot/views palsu/spam.
