@@ -1,0 +1,55 @@
+# Bank topik The Unanswered (cadangan ide — Showrunner memilih dari sini; SEMUA tetap wajib riset + cek fakta)
+Aturan: ±60% Indonesia. Hindari tragedi baru dengan keluarga korban yang masih berduka (mis. kecelakaan pesawat < 20 tahun), politik/SARA, gore.
+
+## Indonesia — tempat & legenda
+- Gunung Salak, Bogor (jalur angker & legenda)
+- Pulau Hantu / Pulau Edam? (cek), Kepulauan Seribu
+- Rumah Pondok Indah (urban legend Jakarta)
+- Goa Jepang Bandung (Tahura Djuanda)
+- Benteng Pendem Ngawi
+- Gedung Sate & terowongan rahasia (cek fakta ketat)
+- Hotel Niagara Malang
+- Jembatan Ampera / Sungai Musi legenda
+- Hutan Wonosadi / Alas Roban (Jalur Pantura)
+- Danau Toba (asal-usul legenda)
+- Pantai Parangtritis & Nyi Roro Kidul (hormati kepercayaan)
+- Kampung Pitu Gunungkidul (hanya 7 KK)
+- Desa Penari (urban legend viral — bedakan fakta vs cerita)
+- Candi Sukuh (bentuk unik, teori)
+- Gunung Padang (perdebatan usia situs — sajikan adil, sumber ilmiah)
+- Kuntilanak, Genderuwo, Tuyul — "asal-usul legenda" format Fakta vs Mitos
+- Sundel Bolong & sejarah film horor Indonesia
+- Kereta hantu Manggarai (urban legend)
+- Terowongan Wilhelmina (Banjar, terowongan KA terpanjang)
+- Kapal Van der Wijck (1936)
+- Makam Mbah Priok
+- Lembah Anai / Sitinjau Lauik (legenda jalan)
+- Fenomena Mahluk Halus "pocong" — format Fakta vs Mitos
+
+## Dunia — orang & kapal hilang
+- Amelia Earhart (2 Jul 1937)
+- D.B. Cooper (24 Nov 1971)
+- Kapal SS Baychimo (kapal hantu Arktik)
+- Carroll A. Deering (1921)
+- Kapal Octavius (legenda — tandai legenda)
+- Pesawat Star Dust (1947, misteri "STENDEC")
+- Ekspedisi Franklin (1845)
+- Kaspar Hauser
+- Jam & kota: Hilangnya koloni Viking Greenland
+
+## Dunia — fenomena & benda aneh
+- Peristiwa Tunguska (30 Jun 1908)
+- Manuskrip Voynich
+- Mekanisme Antikythera
+- Lagu "Gloomy Sunday" (hati-hati topik bunuh diri → hindari/lunakkan; kemungkinan DILEWATI)
+- Hessdalen lights, Norwegia
+- Taos Hum
+- Sinyal "Bloop" (1997 — sudah terjawab: gempa es → format Fakta vs Mitos)
+- Skeleton Lake Roopkund
+- Batu Georgia Guidestones
+- Bermuda vs "Segitiga Iblis" Jepang (Dragon's Triangle)
+- Kode Kryptos (CIA) & Zodiac 340 (yang sudah terpecahkan 2020)
+- Mary Celeste vs Ourang Medan → seri "Kapal Hantu"
+
+## Ide seri (franchise)
+- "Kapal Hantu #N", "Hilang Tanpa Jejak #N", "Indonesia Angker #N", "Fakta vs Mitos #N", "Kode yang Belum Terpecahkan #N"
