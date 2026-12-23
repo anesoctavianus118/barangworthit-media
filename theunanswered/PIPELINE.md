@@ -15,6 +15,14 @@ Laptop pemilik kemungkinan mati 25–27 Des. Selama 23–24 Des, batas stok dina
 - **Figur humanoid premium (minimal 2 adegan, idealnya 3–4):** proporsi realistis dewasa, siluet tegas dengan rim light, pakaian sesuai zaman & lokasi (awak kapal abad 19, warga desa Jawa, pendaki, tentara kolonial, dll.), rig berlapis (kepala, leher, badan, lengan atas/bawah, tangan, paha/betis) dengan gerak sekunder: napas, kepala menoleh, tangan mengangkat lentera, langkah berjalan siklus 8 frame, jubah/rambut tertiup angin, bayangan memanjang di lantai. Wajah tetap dalam bayangan (tidak menyeramkan murahan, tidak gore). Baca skill animation-studio bila tersedia untuk timing/easing; tetap gaya & palet The Unanswered.
 - Cek kualitas wajib: render 8 frame (satu per adegan) dan LIHAT; jika ada adegan statis/kosong/figur kaku, perbaiki sebelum render penuh.
 
+## 0a. WARNA "B" — 3 WARNA (disetujui pemilik 23 Des 2026, WAJIB mulai 23 Des)
+Video lama terlalu gelap (kecerahan rata-rata ±30–60/255) dan satu warna biru → "bikin mata malas". Sekarang:
+- **Teal** di bayangan, **amber/emas** di cahaya, **merah darah** hanya aksen di 1–2 momen paling seram (`grade(frame, red_accent=0.6)`).
+- Wajib terapkan `tools/color_grade.py` → `grade()` ke tiap frame adegan SEBELUM subtitle & watermark ditempel (atau `python3 tools/color_grade.py in.mp4 out.mp4` untuk video jadi). Target kecerahan rata-rata frame 80–115/255.
+- Tiap adegan punya **sumber cahaya hangat** (lentera, jendela menyala, api, senter, bulan) agar glow amber punya titik fokus.
+- **Frame pertama paling terang & berwarna.** Subtitle putih tebal + outline gelap agar terbaca di HP.
+- Art Director (agen/art_director.md) memeriksa kepatuhan ini; QA mengukur kecerahan rata-rata 8 frame.
+
 ## 1. Gaya wajib (sama dengan video Mary Celeste)
 - 2D cinematic dark mystery, nuansa dokumenter serius & elegan, **bukan kartun anak**.
 - Warna: navy `#0B1626`, hitam, abu-abu kabut `#8C97A6`, emas kusam `#B89B5E`/`#C9A961`, cahaya bulan `#DCE3EA`.
