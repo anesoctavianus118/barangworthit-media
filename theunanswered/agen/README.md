@@ -17,6 +17,7 @@ Sesi utama = **Produser Eksekutif**: membagi tugas, menggabungkan hasil, memasti
 | B5 | Sinematografer | sinematografer.md | tiap video | shot list: gerak kamera, cahaya, kedalaman, transisi |
 | B6 | Arsiparis Visual | arsiparis.md | tiap video | foto/peta/dokumen arsip domain publik + atribusi |
 | B7 | Animator & VFX | animator_vfx.md | tiap video | adegan engine, figur humanoid, VFX, still cek |
+| B7b | Compositor VFX & Motion Graphics (setara After Effects) | compositor_vfx.md | tiap video | kinetic typography, shake, glitch, film burn, fog, transisi |
 | B8 | Desainer Suara | desainer_suara.md | tiap video | cue sheet SFX/ambient/foley, mix −14 LUFS |
 | B9 | Editor Retensi | editor_retensi.md | sebelum render final | potong jeda, open loop, ending loop |
 | B10 | QA Audio-Visual (independen) | qa.md | setelah render | LOLOS/PERBAIKI + daftar temuan |

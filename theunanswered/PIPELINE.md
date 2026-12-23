@@ -202,7 +202,7 @@ Daftar & tugas lengkap: **theunanswered/agen/README.md** + file tiap agen. Agar 
    - S1 **Penulis + Hook & Judul + Engagement Designer** (B1+B2+C11; 8 pemicu komentar/like/share/save wajib masuk naskah & caption) → naskah.md dengan hook terbaik & judul.
    - S2 **Pemeriksa Fakta** (B3, subagent baru, independen) → perbaiki sampai tidak ada SALAH.
    - S3 **Sutradara + Sinematografer + Arsiparis + Art Director** (B4+B5+B6+B14; cek art_bible.md) → rencana_kreatif.md + shot list + foto arsip.
-   - S4 **Produksi**: Voice Director menandai naskah (B12) → suara Neno (sesi utama/browser) → Animator & VFX + Desainer Suara + Editor Retensi + Subtitle & Tipografi (B7+B8+B9+B13; motif musik channel dari sfx_lib/brand bila ada — Komposer B15 membuatnya sekali) → render.
+   - S4 **Produksi**: Voice Director menandai naskah (B12) → suara Neno (sesi utama/browser) → Animator & VFX + Compositor VFX (setara After Effects) + Desainer Suara + Editor Retensi + Subtitle & Tipografi (B7+B7b+B8+B9+B13; narasi Neno dengan 1–3 kalimat BERBISIK di puncak ketegangan sesuai voice_director.md; motif musik channel dari sfx_lib/brand bila ada — Komposer B15 membuatnya sekali) → render.
    - S5 **QA + Penonton Uji** (B10+B11, subagent baru, independen) → perbaiki semua temuan WAJIB, render ulang bila perlu.
    - S6 **Marketing + SEO + Thumbnail/Cover + Kebijakan** (C1+C2+C3+C7) → isi json episode.
 3. Tugas terjadwal lain memakai agennya: balas komentar & komentar luar → komunitas.md + krisis_koreksi.md; kolaborasi Rabu → kolaborasi.md; rapat strategi Senin → analis_data, viral_reverse, profil_branding, kebijakan.
