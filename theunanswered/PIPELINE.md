@@ -23,6 +23,14 @@ Video lama terlalu gelap (kecerahan rata-rata ±30–60/255) dan satu warna biru
 - **Frame pertama paling terang & berwarna.** Subtitle putih tebal + outline gelap agar terbaca di HP.
 - Art Director (agen/art_director.md) memeriksa kepatuhan ini; QA mengukur kecerahan rata-rata 8 frame.
 
+## 0b. GERAK & TEMPO (audit 23 Des — WAJIB)
+Ukuran `python3 agen/ukur_gerak.py video.mp4`: Mary Celeste gerak 2.0 / diam 85%; Dyatlov 4.5 / diam 52%; Lawu 4.1 / diam 65%; transisi semua pelan tanpa potongan tegas. Ini sejalan dengan penonton TikTok pergi di detik ±22.
+Target baru tiap video: **gerak rata-rata ≥10, frame diam ≤25%, ganti shot tiap 2–3 dtk** (potongan tegas/match cut; crossfade hanya untuk jeda emosional).
+- Pakai mesin 2.5D `bimo/tools/panggung.py` (lapisan berkedalaman, DOF, bloom, sinar cahaya, motion blur — sudah teruji 23 Des) untuk kamera bergerak terus, digabung aset gaya The Unanswered; contoh teknik kamera: bimo/tools/ep01v2_gajian.py (ambil tekniknya saja).
+- Figur humanoid: proporsi realistis, siluet dengan pakaian/rambut bergerak, napas, langkah dengan berat badan, menoleh; wajah tertutup bayangan (lebih seram, hemat detail). Tidak boleh terlihat seperti boneka kayu kaku.
+- Partikel/VFX selalu aktif (salju, kabut bergerak, debu, hujan, kilat) supaya tak ada frame mati.
+- QA wajib menjalankan ukur_gerak dan menolak video di bawah target.
+
 ## 1. Gaya wajib (sama dengan video Mary Celeste)
 - 2D cinematic dark mystery, nuansa dokumenter serius & elegan, **bukan kartun anak**.
 - Warna: navy `#0B1626`, hitam, abu-abu kabut `#8C97A6`, emas kusam `#B89B5E`/`#C9A961`, cahaya bulan `#DCE3EA`.
