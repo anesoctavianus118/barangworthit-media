@@ -1,5 +1,11 @@
 # THE UNANSWERED — panduan produksi video (misteri · mistis · hal aneh)
 
+## ⚡ SESI PRODUKSI 24 DES: video 24-1 & 24-2 sudah dipraproduksi di theunanswered/praproduksi/2026-12-24-N/ — JANGAN buat ulang. Tinggal: rekam suara Neno dari naskah.md (kalimat [BISIK] dibisikkan), sesuaikan timing adegan bila durasi suara beda (modul .py ada), mix dengan sfx.wav (Audio Engineer, −14 LUFS), QA akhir, buat trailer Story, tulis episodes/2026-12-24-N.json dengan "mesin": "2.5D", lalu minta 'oke' pemilik.
+- 24-1 (19.00): Star Dust & "STENDEC" (1947) — modul stardust_25d.py + sfx_stardust.py. 24-2 (20.30): Pontianak & legenda kuntilanak (1771) — modul pontianak_25d.py + sfx_pontianak.py.
+- Hanya 1 kalimat [BISIK] per video (24-1: "Lalu… hening."; 24-2: "Pontianak. Kuntilanak."); sisanya suara narator normal. sfx.wav = stem −20 LUFS tanpa narasi; bila timing berubah, ubah daftar NARASI/SHOTS/CUES lalu jalankan ulang skrip .py (render 2 worker ±13 mnt, grade `color_grade.video(..., crf="22")`).
+- Pustaka baru: tools/u25d.py (aset 2.5D bersama), tools/mixkit.py (trek SFX stereo organik: langkah per pijakan, klik mekanis, detak, dentum sub, whoosh dari rekaman angin, HENING, ducking), humanoid.walker(stand=True) untuk figur berdiri.
+
+
 Channel: **The Unanswered** (`theunanswered.id`) — TikTok, Instagram Reels, YouTube Shorts.
 Bahasa: Indonesia. Logo: simbol **U?** (U putih + ? emas). Contoh acuan gaya: `videos/2026-12-21/theunanswered-mary-celeste.mp4`.
 
