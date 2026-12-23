@@ -23,6 +23,9 @@ Video lama terlalu gelap (kecerahan rata-rata ±30–60/255) dan satu warna biru
 - **Frame pertama paling terang & berwarna.** Subtitle putih tebal + outline gelap agar terbaca di HP.
 - Art Director (agen/art_director.md) memeriksa kepatuhan ini; QA mengukur kecerahan rata-rata 8 frame.
 
+## 0c. MULAI 24 DES: HANYA VIDEO 2.5D YANG DIPOSTING OTOMATIS (keputusan pemilik 23 Des)
+Semua stok yang dibuat sebelum upgrade (24-1 Roanoke, 24-2 Lawu, dan stok lain tanpa `"mesin": "2.5D"` di json) diupload MANUAL oleh pemilik dan dipindah ke episodes/manual/. Sesi produksi: slot yang json-nya tidak punya `"mesin": "2.5D"` dianggap KOSONG → produksi ulang dengan 2.5D (bimo/tools/panggung.py), jangan posting stok lama. Tiap json episode baru wajib menulis `"mesin": "2.5D"`, skor ukur_gerak, dan kecerahan rata-rata. Kualitas VFX, efek suara, dan animasi harus lebih tinggi dari semua video sebelumnya — seluruh tim agen (agen/README.md) wajib dikerahkan. Video 2.5D pertama dikirim ke pemilik berdampingan dengan contoh versi lama.
+
 ## 0b. GERAK & TEMPO (audit 23 Des — WAJIB)
 Ukuran `python3 agen/ukur_gerak.py video.mp4`: Mary Celeste gerak 2.0 / diam 85%; Dyatlov 4.5 / diam 52%; Lawu 4.1 / diam 65%; transisi semua pelan tanpa potongan tegas. Ini sejalan dengan penonton TikTok pergi di detik ±22.
 Target baru tiap video: **gerak rata-rata ≥10, frame diam ≤25%, ganti shot tiap 2–3 dtk** (potongan tegas/match cut; crossfade hanya untuk jeda emosional).
