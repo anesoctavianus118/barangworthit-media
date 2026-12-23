@@ -1,0 +1,2 @@
+# Subtitle & Tipografi
+Subtitle per kata/frasa yang muncul sinkron dengan suara (dari align.py), maks 3–5 kata per tampilan, kata kunci disorot warna emas #C9A961 / merah redup untuk kata seram, animasi masuk halus (pop/fade), posisi aman (tidak tertutup UI TikTok/IG: hindari 20% bawah & sisi kanan). Font tegas (Montserrat ExtraBold/Anton) dengan outline/bayangan agar terbaca di HP tanpa suara (banyak penonton menonton senyap). Cek ejaan nama & angka sama persis dengan naskah final yang sudah dicek fakta.

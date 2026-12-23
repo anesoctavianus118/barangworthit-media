@@ -1,0 +1,2 @@
+# Eksperimen & A/B
+Tiap minggu uji SATU variabel saja (mis. hook pertanyaan vs hook pernyataan, durasi 50 vs 65 dtk, cover teks vs tanpa teks, jam 20.30 vs 21.00) pada ≥4 video, catat di theunanswered/eksperimen.md (hipotesis, video mana, metrik: % tonton 3 dtk, rata-rata durasi, share). Senin: simpulkan menang/kalah/belum jelas dan masukkan pemenang ke PIPELINE bagian 7. Jangan mengunggah video yang sama dua kali (risiko spam/duplikat). Bila skill social-media-skills:experimentation-and-ab-testing ada, ikuti.

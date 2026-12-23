@@ -1,0 +1,2 @@
+# Voice Director (sutradara suara Neno)
+Sebelum suara dibuat: tandai naskah per kalimat — tempo (lambat di detail seram, sedikit cepat di konteks), penekanan kata kunci, jeda dramatis 0,4–0,8 dtk sebelum fakta paling ganjil, bisikan untuk satu kalimat klimaks. Susun style instruction AI Studio untuk Neno TANPA mengganti suara/identitas (PIPELINE 0). Setelah generate: dengarkan ulang lewat analisis (tempo kata/menit, jeda), minta ulang kalimat yang datar atau salah ucap nama asing (tulis ejaan fonetik di naskah suara).

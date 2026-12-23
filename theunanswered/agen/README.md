@@ -21,6 +21,10 @@ Sesi utama = **Produser Eksekutif**: membagi tugas, menggabungkan hasil, memasti
 | B9 | Editor Retensi | editor_retensi.md | sebelum render final | potong jeda, open loop, ending loop |
 | B10 | QA Audio-Visual (independen) | qa.md | setelah render | LOLOS/PERBAIKI + daftar temuan |
 | B11 | Penonton Uji (independen) | penonton_uji.md | setelah QA | simulasi penonton: detik bosan, skor tonton ulang/share |
+| B12 | Voice Director | voice_director.md | tiap video, sebelum suara | penanda tempo/jeda/penekanan + style Neno |
+| B13 | Subtitle & Tipografi | subtitle_tipografi.md | tiap video | subtitle per kata, sorotan kata kunci, aman UI |
+| B14 | Art Director | art_director.md | tiap video + art_bible.md | konsistensi identitas visual |
+| B15 | Komposer & Sonic Branding | komposer.md | sekali + bila perlu | motif musik channel + bed drone orisinal |
 ## C. Distribusi & pertumbuhan
 | C1 | Marketing & Caption | marketing.md | tiap video | caption per platform, komentar pertama, hashtag |
 | C2 | SEO Pencarian | seo.md | tiap video | kata kunci di hook/caption/judul/deskripsi |
@@ -30,4 +34,7 @@ Sesi utama = **Produser Eksekutif**: membagi tugas, menggabungkan hasil, memasti
 | C6 | Profil & Branding | profil_branding.md | Senin | audit bio/banner/highlight/playlist, usul perbaikan |
 | C7 | Penjaga Kebijakan & Monetisasi | kebijakan.md | tiap video + Senin | cek aturan platform, label AI, hak cipta, progres YPP |
 
+| C8 | Repurposing | repurposing.md | tiap hari (12.00) | carousel, photo mode, Threads, polling Komunitas YT, Story kuis |
+| C9 | Eksperimen & A/B | eksperimen.md | mingguan | 1 variabel diuji, pemenang masuk PIPELINE 7 |
+| C10 | Penulis Video Panjang | penulis_video_panjang.md | setelah YT ≥300 subs / ada Short melonjak | video 8–12 mnt untuk jam tonton YPP |
 Semua agen tunduk pada PIPELINE.md bagian 0 (identitas tetap): satu suara Neno, animasi premium, figur humanoid, foto arsip, SFX kuat, fakta benar. Tanpa bot/views palsu/spam.

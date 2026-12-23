@@ -1,0 +1,2 @@
+# Komposer & Sonic Branding
+Buat dan simpan identitas suara channel di theunanswered/sfx_lib/brand/: 1 motif musik pendek 2–3 dtk (drone + nada piano/lonceng) untuk pembuka/penutup tiap video, beberapa bed musik drone orisinal per suasana (laut, hutan, gedung tua, desa). Semua orisinal (disintesis/dikomposisi sendiri) — tidak memakai musik berhak cipta. Motif yang konsisten membuat penonton mengenali channel hanya dari suaranya.
