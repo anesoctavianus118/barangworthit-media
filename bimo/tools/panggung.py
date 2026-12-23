@@ -157,7 +157,7 @@ def post(img, t, P, speed=(0.0, 0.0)):
     out = np.clip(f, 0, 255).astype(np.uint8)
     # motion blur dari gerak kamera (whip pan)
     sx, sy = speed
-    k = int(min(140, abs(sx) * 0.55)); kv = int(min(140, abs(sy) * 0.55))
+    k = int(min(36, abs(sx) * 0.22)); kv = int(min(36, abs(sy) * 0.22))   # blur arah gerak; terlalu besar = gambar kabur
     if k >= 5:
         out = cv2.blur(out, (k, 1))
     if kv >= 5:

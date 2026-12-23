@@ -1,0 +1,19 @@
+# Tim agen video barangworthit.id (tips rumah/dapur/anak kos, suara Nika, animasi 2.5D)
+
+Setiap video melewati agen-agen ini sebagai **subagent terpisah** (Agent tool, run_in_background false), berurutan.
+Sesi utama = produser: membagi tugas, menggabungkan hasil, memastikan semua temuan wajib diperbaiki.
+
+| Urutan | Agen | File | Hasil |
+|---|---|---|---|
+| 0 | Analis Data (hari Senin / bila belum ada laporan ≤3 hari) | analis_data.md | laporan/YYYY-MM-DD.md: pola menang + 3 topik |
+| 1 | Penulis Naskah | penulis_naskah.md | naskah + skor hook (bila stok naskah habis / perlu revisi) |
+| 2 | Sutradara | sutradara.md | rencana kreatif: gags visual, emosi per babak, punchline visual |
+| 3 | Sinematografer | sinematografer.md | shot list: tiap shot 1,5–2 dtk, gerak kamera, lensa, DOF, cahaya |
+| 4 | Animator 2.5D (gerak, fisika, cahaya, set) | animator_2_5d.md | skrip `tools/vid_YYYY-MM-DD-N.py` di mesin panggung.py + still |
+| 5 | QA Suara & Visual (independen) | qa_suara_visual.md | qa.md: tabel aksi↔suara, frame, angka gerak → LOLOS/PERBAIKI |
+| 6 | Marketing & Growth | marketing.md | caption per platform, judul YouTube, komentar pertama, hashtag |
+| — | Balas Komentar | balas_komentar.md | draf balasan manusiawi (dikirim setelah "oke") |
+
+Mesin animasi: `bimo/tools/panggung.py` (2.5D) + aset `bimo/tools/bimo_set.py`; contoh lengkap 18 shot: `bimo/tools/ep01v2_gajian.py`
+(ambil teknik kameranya saja — seri Bimo dihentikan; tokoh tips = `cerita.person()` biasa, bukan Bimo).
+Ukur gerak: `python3 agen/ukur_gerak.py video.mp4` (target rata-rata ≥ 12, frame diam ≤ 15%, ganti shot tiap ≤ 2 dtk).
