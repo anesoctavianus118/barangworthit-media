@@ -13,3 +13,5 @@
 | 2026-12-22 | Tamu dadakan 5 menit (satu keranjang, rapikan pintu & ruang tamu, buka jendela) — naskah 22-2 | Tamu bilang lima menit lagi sampai? |
 
 Catatan 22 Des: data Buffer/IG menunjukkan video 21 Des (baju apek 21-1, kulkas bau 22-1) TIDAK tayang; stok itu masih bisa dipakai.
+| 2026-12-23 | Kamar kos terasa sempit (kolong kasur, gantungan balik pintu, cermin besar) — naskah 23-1, animasi 2.5D | Kenapa kamar kos selalu kerasa sempit? |
+| 2026-12-23 | Sayur cepat layu (jangan dicuci dulu, bungkus tisu dapur, wadah tertutup) — naskah 23-2, animasi 2.5D | Baru beli sayur, dua hari udah layu? |

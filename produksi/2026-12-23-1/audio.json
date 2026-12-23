@@ -1,0 +1,131 @@
+{
+ "dur": 16.2,
+ "voice": "suara/2026-12-23-1.wav",
+ "voice_offset": 0.35,
+ "music_gain": 0.16,
+ "sfx": [
+  {
+   "nama": "knock",
+   "t": 0.55,
+   "gain": 0.6,
+   "potong": 0.15
+  },
+  {
+   "nama": "bruk",
+   "t": 0.9,
+   "gain": 0.8,
+   "potong": null
+  },
+  {
+   "nama": "boing",
+   "t": 1.18,
+   "gain": 0.5,
+   "potong": null
+  },
+  {
+   "nama": "whoosh",
+   "t": 2.21,
+   "gain": 0.4,
+   "potong": null
+  },
+  {
+   "nama": "whoosh",
+   "t": 3.1,
+   "gain": 0.35,
+   "potong": null
+  },
+  {
+   "nama": "tss",
+   "t": 3.3,
+   "gain": 0.5,
+   "potong": null
+  },
+  {
+   "nama": "whoosh",
+   "t": 4.05,
+   "gain": 0.35,
+   "potong": null
+  },
+  {
+   "nama": "whoosh",
+   "t": 5.42,
+   "gain": 0.5,
+   "potong": null
+  },
+  {
+   "nama": "whoosh",
+   "t": 6.3,
+   "gain": 0.35,
+   "potong": null
+  },
+  {
+   "nama": "ding",
+   "t": 7.22,
+   "gain": 0.6,
+   "potong": null
+  },
+  {
+   "nama": "pop",
+   "t": 7.8,
+   "gain": 0.6,
+   "potong": null
+  },
+  {
+   "nama": "whoosh",
+   "t": 8.62,
+   "gain": 0.35,
+   "potong": null
+  },
+  {
+   "nama": "whoosh",
+   "t": 9.67,
+   "gain": 0.35,
+   "potong": null
+  },
+  {
+   "nama": "whoosh",
+   "t": 11.4,
+   "gain": 0.5,
+   "potong": null
+  },
+  {
+   "nama": "whoosh",
+   "t": 12.1,
+   "gain": 0.3,
+   "potong": null
+  },
+  {
+   "nama": "ding",
+   "t": 13.2,
+   "gain": 0.6,
+   "potong": null
+  },
+  {
+   "nama": "whoosh",
+   "t": 13.67,
+   "gain": 0.3,
+   "potong": null
+  },
+  {
+   "nama": "pop",
+   "t": 14.16,
+   "gain": 0.5,
+   "potong": null
+  },
+  {
+   "nama": "whoosh",
+   "t": 15.0,
+   "gain": 0.3,
+   "potong": null
+  },
+  {
+   "nama": "sting",
+   "t": 15.7,
+   "gain": 0.45,
+   "potong": null
+  }
+ ],
+ "music": "musik.wav (make_music.py BPM 86 SEED 1223)",
+ "master": "alimiter 0.72 -> loudnorm I=-14 TP=-2 (2 lintasan) -> volume +1.32 dB -> alimiter 0.79; hasil I -14.1 LUFS, true peak -1.9 dBFS",
+ "sampel_berlisensi": "tidak ada (semua SFX sintetis tools/sfx.py)"
+}

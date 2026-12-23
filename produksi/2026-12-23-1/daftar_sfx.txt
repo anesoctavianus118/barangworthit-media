@@ -1,0 +1,24 @@
+# SFX barangworthit-2026-12-23-1 (waktu video, detik) — 20 efek, semua sintetis tools/sfx.py (tanpa sampel berlisensi)
+0.55  knock (1 dentum, potong 0,15; gain 0,6) — pintu mentok koper "duk"
+0.90  bruk (0,8) — kardus runtuh (jenis baru di tools/sfx.py)
+1.18  boing (0,5) — kardus mendarat di kepala
+2.21  whoosh (0,4) — wipe ke lantai penuh
+3.10  whoosh (0,35) — wipe ke insert kaki
+3.30  tss (0,5) — punchline tersandung
+4.05  whoosh (0,35) — wipe ke indikator "SISA LANTAI"
+5.42  whoosh (0,5) — whip pan ke trik KOLONG
+6.30  whoosh (0,35) — wipe ke POV kolong
+7.22  ding (0,6) — centang hijau kardus masuk kolong
+7.80  pop (0,6) — gantungan pintu muncul (PINTU)
+8.62  whoosh (0,35) — wipe ke OTS baju
+9.67  whoosh (0,35) — wipe ke CERMIN
+11.40 whoosh (0,5) — zoom tembus cermin
+12.10 whoosh (0,3) — wipe ke split SEBELUM/SESUDAH
+13.20 ding (0,6) — bukti lega + centang ("LANTAI LEGA")
+13.67 whoosh (0,3) — wipe ke jempol
+14.16 pop (0,5) — judul SAVE & FOLLOW
+15.00 whoosh (0,3) — wipe ke kartu akhir
+15.70 sting (0,45) — penutup
+Suara Nika: suara/2026-12-23-1.wav mulai 0,35 (highpass 80 Hz, kompresor ringan), RMS −18 dB sebelum master; SFX ×0,8×gain.
+Musik lo-fi orisinal make_music.py BPM 86 SEED 1223 ×0,16 (sidechain ringan).
+Master: alimiter 0,72 → loudnorm I −14 TP −2 (2 lintasan) → volume koreksi → alimiter 0,79 (lihat audio.json untuk angka akhir).
