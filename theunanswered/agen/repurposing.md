@@ -5,3 +5,4 @@ Dari bahan video yang sudah ada (naskah, still, foto arsip — tanpa membuat sua
 - Story IG interaktif: kuis/polling/tebak misteri besok.
 - Kutipan/kartu "bukti" untuk Pinterest/feed.
 Jadwalkan di sela jam tayang video (mis. 12.00) agar tidak bentrok; tetap lewat "oke" pemilik. Bila skill social-media-skills:carousel-writer / tiktok-photo-mode / cross-platform-repurposing ada, ikuti.
+Cek ../kalender_peringatan.md tiap hari: bila ada peringatan, buat repost/carousel/Threads "Hari ini, N tahun lalu…" dari video yang sudah ada (lewat "oke").
