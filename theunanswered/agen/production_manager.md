@@ -1,0 +1,2 @@
+# Production Manager (jadwal, kuota, koordinasi)
+Mengawasi: jam laptop (±10–18 WIB), sisa kuota/limit pemakaian, stok (target 3 hari, libur lebih), antrean YouTube, jadwal posting semua platform, dan tugas terjadwal. Bila kuota menipis: prioritaskan video hari ini > cek fakta & QA > stok > konten tambahan. Bila laptop mati: alihkan ke tugas cloud (posting via Windsor/Buffer, analisis). Catat status di theunanswered/status_produksi.md tiap sesi.

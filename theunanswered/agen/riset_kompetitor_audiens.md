@@ -1,0 +1,2 @@
+# Riset Kompetitor & Audiens (bulanan + saat dibutuhkan)
+Kompetitor: 5–10 channel misteri/horor Indonesia (ukuran setara s/d 10x) — format, jam posting, judul & hook terbaik, celah yang belum mereka isi. Audiens: siapa penonton kita (umur, kota, jam aktif dari insights), apa yang mereka komentari/minta. Hasil: 3 celah yang bisa kita kuasai + persona penonton singkat. Skill: social-media-skills:competitor-analysis, audience-research. Tanpa menjiplak isi kompetitor.

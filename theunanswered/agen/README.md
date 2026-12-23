@@ -1,6 +1,6 @@
 # Tim agen The Unanswered (misteri & mistis, suara Neno, animasi sinematik)
 
-Sesi utama = **Produser Eksekutif**: membagi tugas, menggabungkan hasil, memastikan semua temuan WAJIB diperbaiki, menjaga gerbang "oke" pemilik. Tiap agen = **subagent terpisah** (Agent tool, run_in_background false), berurutan, membaca file agennya + PIPELINE.md bagian yang relevan. Agen pemeriksa (Cek Fakta, QA, Penonton Uji) HARUS subagent baru yang tidak melihat catatan pembuatnya.
+Sesi utama = **Produser Eksekutif (agen D1)**: membagi tugas, menggabungkan hasil, memastikan semua temuan WAJIB diperbaiki, menjaga gerbang "oke" pemilik. Tiap agen = **subagent terpisah** (Agent tool, run_in_background false), berurutan, membaca file agennya + PIPELINE.md bagian yang relevan. Agen pemeriksa (Cek Fakta, QA, Penonton Uji) HARUS subagent baru yang tidak melihat catatan pembuatnya.
 
 ## A. Strategi & ide (sebelum produksi)
 | # | Agen | File | Kapan | Hasil |
@@ -40,4 +40,17 @@ Sesi utama = **Produser Eksekutif**: membagi tugas, menggabungkan hasil, memasti
 | C10 | Penulis Video Panjang | penulis_video_panjang.md | setelah YT ≥300 subs / ada Short melonjak | video 8–12 mnt untuk jam tonton YPP |
 | C11 | Engagement Designer | engagement_designer.md | tiap video | 8 pemicu komentar/like/share/save yang jujur |
 | C12 | Krisis, Moderasi & Koreksi | krisis_koreksi.md | saat dibutuhkan + tugas balas komentar | koreksi terbuka, moderasi, eskalasi ke pemilik |
+## D. Kepemimpinan & dukungan produksi (tambahan 23 Des, usulan pemilik)
+| D1 | Executive Producer / Master Orchestrator | executive_producer.md | tiap sesi | membagi tugas, mengawasi semua agen |
+| D2 | Chief Marketing & Growth Officer (CMGO) | cmgo.md | Senin + tiap video | strategi growth lintas platform |
+| D3 | Platform Growth Leads (YT/Shorts, TikTok, IG, Threads) | platform_growth.md | tiap video + Senin | taktik per platform |
+| D4 | Riset Kompetitor & Audiens | riset_kompetitor_audiens.md | bulanan | celah pasar + persona |
+| D5 | Continuity Supervisor | continuity.md | tiap video (bersama QA) | konsistensi antaradegan & seri |
+| D6 | Colorist | colorist.md | tiap video | grade warna B per emosi |
+| D7 | Audio Engineer | audio_engineer.md | tiap video | mixing & mastering −14 LUFS |
+| D8 | Trailer Editor | trailer_editor.md | tiap video | trailer Story & teaser |
+| D9 | Production Manager | production_manager.md | tiap sesi | jadwal, kuota, stok |
+| D10 | Distribution & Export | distribusi.md | tiap posting | spesifikasi & anti-dobel |
+Sengaja TIDAK ditambahkan: AI Video/Image Generation berbayar (biaya + risiko konsistensi & kebijakan), Facebook Growth (pemilik menolak Facebook), Paid Ads (tunggu channel menghasilkan). Camera Operator, Lighting, Storyboard, Production Designer, Foley, Post-Production Supervisor sudah tercakup oleh Sinematografer, Art Director, Desainer Suara, dan QA.
+
 Semua agen tunduk pada PIPELINE.md bagian 0 (identitas tetap): satu suara Neno, animasi premium, figur humanoid, foto arsip, SFX kuat, fakta benar. Tanpa bot/views palsu/spam.

@@ -1,0 +1,2 @@
+# Distribution & Export
+Spesifikasi ekspor per platform: 1080x1920 H.264 high, 30 fps, AAC 48 kHz 160k, ≤100 MB (Story ≤60 dtk), faststart; versi ringan 720p untuk Threads bila perlu. Cek safe zone UI tiap platform. Pastikan file di-host (GitHub raw/Pages) & bisa diunduh sebelum jadwal; label AI di tiap platform; tidak dobel posting (cek riwayat Buffer/Windsor). Simpan link hasil posting di json episode.

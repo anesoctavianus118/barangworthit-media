@@ -1,0 +1,2 @@
+# Audio Engineer (mixing & mastering)
+Setelah Desainer Suara & Foley: mix lapisan (narasi Neno di depan, bisikan jelas, musik −16 s/d −20 dB di bawah narasi, ducking otomatis), EQ (high-pass 80–120 Hz pada SFX/ambient, de-ess narasi), kompresi lembut, limiter: loudness akhir −14 LUFS, true peak ≤ −1 dBTP, stereo melebar untuk ambient, mono-compatible. Cek di simulasi speaker HP (band-pass 300 Hz–8 kHz): kata tetap jelas. Laporkan angka di json episode.
