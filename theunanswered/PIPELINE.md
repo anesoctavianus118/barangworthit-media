@@ -165,3 +165,4 @@ Daftar & tugas lengkap: **theunanswered/agen/README.md** + file tiap agen. Agar 
    - S6 **Marketing + SEO + Thumbnail/Cover + Kebijakan** (C1+C2+C3+C7) → isi json episode.
 3. Tugas terjadwal lain memakai agennya: balas komentar & komentar luar → komunitas.md; kolaborasi Rabu → kolaborasi.md; rapat strategi Senin → analis_data, viral_reverse, profil_branding, kebijakan.
 Jika kuota sesi menipis: pertahankan S2 (cek fakta) dan S5 (QA) — keduanya tidak boleh dilewati; gabungkan yang lain ke sesi utama.
+4. **Rapat strategi Senin (dijalankan oleh sesi produksi hari Senin, sebelum produksi):** subagent Analis Data + Viral Reverse + Trend Scout → Programmer Konten (kalender 14 hari) → Profil & Branding + Kebijakan & Monetisasi (progres YPP). Simpan theunanswered/laporan/YYYY-MM-DD-strategi.md, maksimal 3 keputusan berbasis data dicatat ke bagian 7 dengan tanggal. Ringkasannya jadi laporan Senin ke pemilik; perubahan profil publik tetap menunggu "oke".
