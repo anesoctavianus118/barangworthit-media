@@ -24,13 +24,16 @@ def _limb(x, y, a1, a2, L1, L2, w1, w2, col):
             f'<circle cx="{fx:.1f}" cy="{fy:.1f}" r="{w2*0.55:.1f}" fill="{col}"/>'), (fx, fy)
 
 
-def walker(x, y, h, t, phase=0.0, facing=1, coat="#141a26", rim="#ffcf7a", rim_k=0.0, panic=0.0, view="side", scarf="#5a2a22"):
+def walker(x, y, h, t, phase=0.0, facing=1, coat="#141a26", rim="#ffcf7a", rim_k=0.0, panic=0.0, view="side", scarf="#5a2a22", stand=False):
+    """stand=True: berdiri (kaki lurus, lengan menggantung, napas & bobot bergeser, mantel tertiup angin)."""
     u = h / 7.5                      # satuan kepala
     spd = 5.2 + 3.5 * panic
     p = t * spd + phase
     s = math.sin(p); c = math.cos(p)
     lean = math.radians(4 + 14 * panic) * facing
     bob = abs(math.sin(p)) * u * 0.18 * (1 + panic)
+    if stand:
+        lean = math.radians(2 + 1.5 * math.sin(t * 0.7 + phase)) * facing; bob = 0.0
     breath = math.sin(t * 2.2 + phase) * u * 0.03
     hipx, hipy = x, y - 3.9 * u + bob
     neckx = hipx + math.sin(lean) * 2.9 * u
@@ -43,6 +46,8 @@ def walker(x, y, h, t, phase=0.0, facing=1, coat="#141a26", rim="#ffcf7a", rim_k
         a1 = -stride * sw * facing
         knee = max(0.0, math.sin(p + ph + 1.4)) * (0.55 + 0.35 * panic)
         a2 = -knee * facing   # lutut menekuk: betis ke belakang
+        if stand:
+            a1 = side * 0.07 * facing + 0.02 * math.sin(t * 0.9 + phase); a2 = -0.03 * facing
         col = coat if side == 1 else "#0b0f18"
         if view == "back":
             a1 *= 0.35; a2 *= 0.5
@@ -54,6 +59,8 @@ def walker(x, y, h, t, phase=0.0, facing=1, coat="#141a26", rim="#ffcf7a", rim_k
         out.append(f'<ellipse cx="{foot[0]+facing*u*0.25:.1f}" cy="{foot[1]:.1f}" rx="{u*0.42:.1f}" ry="{u*0.16:.1f}" fill="{col}"/>')
     # mantel panjang (trapesium berkibar)
     flutter = math.sin(p * 2 + 0.7) * u * 0.25 * (1 + panic)
+    if stand:
+        flutter = math.sin(t * 3.1 + phase) * u * 0.18
     bx = neckx - facing * u * 0.1
     coat_path = (f'M{neckx-u*0.55:.1f},{necky+u*0.15:.1f} Q{neckx-u*0.95:.1f},{necky+u*0.35:.1f} {neckx-u*0.85:.1f},{necky+u*1.2:.1f} '
                  f'Q{hipx-u*0.7:.1f},{hipy-u*0.4:.1f} {hipx-u*0.9+flutter*0.3:.1f},{hipy+u*1.25:.1f} '
@@ -66,13 +73,19 @@ def walker(x, y, h, t, phase=0.0, facing=1, coat="#141a26", rim="#ffcf7a", rim_k
         sw = math.sin(p + ph)
         a1 = (0.35 + 0.35 * panic) * sw * facing + lean
         a2 = (0.35 + 0.55 * panic) * facing * (0.7 + 0.3 * sw)   # siku menekuk ke depan
+        if stand:
+            a1 = lean * 0.3 + side * 0.07 * facing + 0.03 * math.sin(t * 1.1 + phase + side); a2 = 0.16 * facing
         col = coat if side == 1 else "#0b0f18"
         seg, hand = _limb(neckx, necky + u * 0.35, a1, a2, 1.45 * u, 1.35 * u, u * 0.46, u * 0.4, col)
         out.insert(0 if side == -1 else len(out), seg)
     # syal berkibar
-    sc = math.sin(p * 1.5) * u * 0.4
-    out.append(f'<path d="M{neckx-u*0.35:.1f},{necky+u*0.15:.1f} Q{neckx-facing*u*1.2:.1f},{necky+u*0.3+sc:.1f} {neckx-facing*u*1.4:.1f},{necky+u*0.9+sc*1.2:.1f}" '
-               f'stroke="{scarf}" stroke-width="{u*0.2:.1f}" stroke-linecap="round" fill="none"/>')
+    sc = math.sin((t * 2.6 + phase) if stand else p * 1.5) * u * 0.4
+    if stand:   # syal menggantung di dada, ujungnya bergoyang tertiup angin (tidak terbaca sebagai lengan)
+        out.append(f'<path d="M{neckx-u*0.3:.1f},{necky+u*0.15:.1f} Q{neckx-facing*u*0.55:.1f},{necky+u*0.9:.1f} {neckx-facing*u*(0.45+0.25*math.sin(t*2.6+phase)):.1f},{necky+u*1.7:.1f}" '
+                   f'stroke="{scarf}" stroke-width="{u*0.2:.1f}" stroke-linecap="round" fill="none"/>')
+    else:
+      out.append(f'<path d="M{neckx-u*0.35:.1f},{necky+u*0.15:.1f} Q{neckx-facing*u*1.2:.1f},{necky+u*0.3+sc:.1f} {neckx-facing*u*1.4:.1f},{necky+u*0.9+sc*1.2:.1f}" '
+                 f'stroke="{scarf}" stroke-width="{u*0.2:.1f}" stroke-linecap="round" fill="none"/>')
     # kepala bertudung + leher
     hx = neckx + math.sin(lean) * u * 0.6 + math.sin(p * 2) * u * 0.04
     hy = necky - u * 0.75
