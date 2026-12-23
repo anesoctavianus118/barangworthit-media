@@ -9,4 +9,5 @@
 - 2026-12-24 · Legenda Pasar Setan, Gunung Lawu — legenda Indonesia
 - 2026-12-23 · Misteri mercusuar Kepulauan Flannan, tiga penjaga hilang (1900) — misteri dunia
 - 2026-12-25 · Sinyal Wow! dari luar angkasa (1977) — fenomena aneh dunia
+- 2026-12-25 · Kamar 308 Hotel Samudra Beach, Pelabuhan Ratu (legenda Nyi Roro Kidul) — legenda Indonesia
 - 2026-12-22 · Kapal hantu SS Ourang Medan, Selat Malaka (±1947–1948) — misteri dunia/perairan Indonesia (upload manual)
