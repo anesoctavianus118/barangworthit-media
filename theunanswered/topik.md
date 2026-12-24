@@ -13,3 +13,4 @@
 - 2026-12-22 · Kapal hantu SS Ourang Medan, Selat Malaka (±1947–1948) — misteri dunia/perairan Indonesia (upload manual)
 - 2026-12-24 · Pesawat Star Dust & pesan Morse "STENDEC" (Andes, 1947) — misteri dunia (24-1, 2.5D)
 - 2026-12-24 · Asal nama Pontianak & legenda kuntilanak/meriam (Kalbar, 1771) — legenda Indonesia (24-2, 2.5D)
+- 2026-12-25 · Peristiwa Tunguska, Siberia (1908) — ledakan tanpa kawah, misteri dunia (25-1, 2.5D)
