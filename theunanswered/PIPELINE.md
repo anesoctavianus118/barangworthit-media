@@ -1,8 +1,11 @@
 # THE UNANSWERED — panduan produksi video (misteri · mistis · hal aneh)
 
-## ⚡ SESI PRODUKSI 24 DES: video 24-1 & 24-2 sudah dipraproduksi di theunanswered/praproduksi/2026-12-24-N/ — JANGAN buat ulang. Tinggal: rekam suara Neno dari naskah.md (kalimat [BISIK] dibisikkan), sesuaikan timing adegan bila durasi suara beda (modul .py ada), mix dengan sfx.wav (Audio Engineer, −14 LUFS), QA akhir, buat trailer Story, tulis episodes/2026-12-24-N.json dengan "mesin": "2.5D", lalu minta 'oke' pemilik.
+## ⚡ SESI PRODUKSI 24 DES: video 24-1, 24-2, 25-1 & 25-2 sudah dipraproduksi di theunanswered/praproduksi/2026-12-2X-N/ — JANGAN buat ulang. Tinggal: rekam suara Neno dari naskah.md (kalimat [BISIK] dibisikkan), sesuaikan timing adegan bila durasi suara beda (modul .py ada), mix dengan sfx.wav (Audio Engineer, −14 LUFS), QA akhir, buat trailer Story, tulis episodes/2026-12-2X-N.json dengan "mesin": "2.5D", lalu minta 'oke' pemilik.
 - 24-1 (19.00): Star Dust & "STENDEC" (1947) — modul stardust_25d.py + sfx_stardust.py. 24-2 (20.30): Pontianak & legenda kuntilanak (1771) — modul pontianak_25d.py + sfx_pontianak.py.
 - Hanya 1 kalimat [BISIK] per video (24-1: "Lalu… hening."; 24-2: "Pontianak. Kuntilanak."); sisanya suara narator normal. sfx.wav = stem −20 LUFS tanpa narasi; bila timing berubah, ubah daftar NARASI/SHOTS/CUES lalu jalankan ulang skrip .py (render 2 worker ±13 mnt, grade `color_grade.video(..., crf="22")`).
+- **Rekam suara Neno untuk KEEMPAT video sekaligus di sesi 24 Des** (24-1, 24-2, 25-1, 25-2) — laptop pemilik kemungkinan mati 25–27 Des, jadi suara 25-x tidak bisa direkam besok.
+- 25-1 (19.00): Peristiwa Tunguska, Siberia (1908) — modul tunguska_25d.py + sfx_tunguska.py; [BISIK]: "Di tengahnya, pohon masih berdiri. Hangus. Tanpa dahan." (render: jalankan per segmen shot / 1 worker — Pool 2 worker kena OOM). 25-2 (20.30): Kampung Pitu, Gunungkidul — dikerjakan agen lain, lihat folder 2026-12-25-2.
+- 25-x = **stok siap tayang**: setelah suara & mix jadi, tulis episodes/2026-12-25-N.json dengan "mesin": "2.5D" (+ skor ukur_gerak & kecerahan) dan upload video ke repo, supaya bisa diposting 25 Des lewat jalur cloud (tanpa laptop) setelah 'oke' pemilik.
 - Pustaka baru: tools/u25d.py (aset 2.5D bersama), tools/mixkit.py (trek SFX stereo organik: langkah per pijakan, klik mekanis, detak, dentum sub, whoosh dari rekaman angin, HENING, ducking), humanoid.walker(stand=True) untuk figur berdiri.
 
 
