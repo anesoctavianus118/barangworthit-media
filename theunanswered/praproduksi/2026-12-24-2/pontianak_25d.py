@@ -1,7 +1,7 @@
 """The Unanswered 2026-12-24-2 — PONTIANAK: kota yang konon dinamai dari nama hantu (1771). 2.5D penuh 1080x1920 30fps, tanpa suara.
 Mesin: bimo/tools/panggung.py · figur: tools/humanoid.py · aset bersama: tools/u25d.py.
 Render:  python3 pontianak_25d.py render out.mp4      Still: python3 pontianak_25d.py still 3.0 7.5 ...
-Bila durasi suara Neno berbeda: geser angka SHOTS/CUES/FIRE (detik)."""
+Timing = suara Neno ASLI (24 Des, atempo 1.15; /home/claude/work/2026-12-24-2/timeline.json)."""
 import sys, math, random, os
 sys.path.insert(0, "/home/claude/barangworthit-media/bimo/tools")
 sys.path.insert(0, "/home/claude/barangworthit-media/theunanswered/tools")
@@ -10,23 +10,27 @@ from panggung import static, dyn, keys, handheld, shake, ease, W, H
 import humanoid as Hm
 import u25d as U
 
-DUR = 45.0
-SHOTS = [(0.00, "tree_night"), (2.20, "river_wide"), (4.22, "map"), (6.80, "boats"), (9.20, "boats_close"), (10.49, "jungle_pov"),
-         (12.90, "boat_turn"), (15.00, "tree_close"), (17.26, "ghost"), (18.38, "ghost_far"), (20.40, "moon_tree"),
-         (22.35, "cannon_load"), (24.60, "cannon_fire"), (27.09, "ball_arc"), (28.30, "palace"), (29.51, "scroll"),
-         (31.60, "punti"), (33.60, "pirates"), (35.79, "karbit"), (38.00, "karbit_close"), (40.14, "question"), (42.40, "tree_loop")]
+DUR = 49.5
+SHOTS = [(0.00, "tree_night"), (2.15, "river_wide"), (4.12, "map"), (7.61, "boats"), (10.87, "boats_close"), (12.62, "jungle_pov"),
+         (15.46, "boat_turn"), (17.93, "tree_close"), (20.55, "ghost"), (23.68, "ghost_far"), (25.63, "moon_tree"), (27.51, "cannon_load"),
+         (29.20, "cannon_fire"), (31.76, "ball_arc"), (33.16, "palace"), (34.69, "scroll"), (36.74, "punti"), (38.71, "pirates"),
+         (40.86, "karbit"), (43.06, "karbit_close"), (45.20, "question"), (47.02, "tree_loop")]
 GOLD = "#ffcf7a"; RED = "#ff6a5a"
-CUES = [(0.25, 1.9, "ADA KOTA DI INDONESIA"), (1.9, 3.1, "YANG KONON DINAMAI"), (3.1, 4.22, "DARI NAMA HANTU", RED),
-        (4.22, 6.0, "PONTIANAK", GOLD), (6.0, 7.6, "23 OKTOBER 1771"), (7.6, 9.0, "PERTEMUAN SUNGAI"), (9.0, 10.49, "KAPUAS &amp; LANDAK"),
-        (10.49, 12.0, "MENURUT LEGENDA…", GOLD), (12.0, 13.6, "MENYUSURI SUNGAI"), (13.6, 15.2, "DARI HUTAN TERDENGAR"), (15.2, 16.1, "TANGIS…"), (16.1, 16.76, "LALU TAWA", RED),
-        (17.26, 18.38, "PONTIANAK. KUNTILANAK.", "#dfe6ee"), (18.38, 20.4, "KONON, ARWAH PEREMPUAN"), (20.4, 22.35, "MENINGGAL SAAT MELAHIRKAN"),
-        (22.35, 24.0, "SANG PENDIRI"), (24.0, 25.6, "MEMERINTAHKAN MERIAM"), (25.6, 27.09, "DITEMBAKKAN KE HUTAN"),
-        (27.09, 28.3, "DI TEMPAT PELURU JATUH"), (28.3, 29.51, "KESULTANAN DIDIRIKAN", GOLD), (29.51, 31.1, "SEJARAWAN: VERSI LAIN"),
-        (31.1, 32.8, "DARI POHON TINGGI…"), (32.8, 34.3, "ATAU 'HANTU' ITU"), (34.3, 35.79, "PEROMPAK SUNGAI"), (35.79, 37.6, "SETIAP MALAM LEBARAN"),
-        (37.6, 40.14, "MERIAM KARBIT MASIH BERDENTUM", GOLD), (40.14, 42.2, "KAMU DI ROMBONGAN ITU…"), (42.2, 44.49, "MENEMBAK… ATAU PUTAR BALIK?", GOLD)]
-FIRE = [25.05, 26.25]             # meriam ditembakkan (kilat moncong + guncang)
-KARBIT = [36.4, 37.5, 38.6, 39.4]  # dentuman meriam karbit
-LAND = 28.05                       # peluru jatuh
+CUES = [(0.25, 1.43, "ADA KOTA DI INDONESIA"), (1.43, 2.76, "YANG KONON DINAMAI"), (2.76, 3.74, "DARI NAMA HANTU", RED),
+        (4.12, 6.01, "PONTIANAK", GOLD), (6.01, 10.16, "BERDIRI 23 OKTOBER"), (10.16, 11.03, "PERTEMUAN SUNGAI"),
+        (11.03, 12.24, "KAPUAS &amp; LANDAK"), (12.62, 13.37, "MENURUT LEGENDA…", GOLD), (13.37, 15.9, "ROMBONGAN SYARIF ABDURRAHMAN"),
+        (15.9, 17.25, "MENYUSURI SUNGAI"), (17.25, 18.22, "DARI HUTAN TERDENGAR"), (18.22, 19.09, "TANGIS…"),
+        (19.09, 20.12, "LALU TAWA PEREMPUAN", RED), (20.55, 21.67, "PONTIANAK.", "#dfe6ee"), (21.67, 23.3, "KUNTILANAK.", "#dfe6ee"),
+        (23.68, 25.05, "KONON, ARWAH PEREMPUAN"), (25.05, 26.25, "YANG MENINGGAL SAAT HAMIL"), (26.25, 27.13, "ATAU MELAHIRKAN"),
+        (27.51, 28.19, "SANG PENDIRI"), (28.19, 29.05, "MEMERINTAHKAN MERIAM"), (29.05, 30.4, "DITEMBAKKAN KE HUTAN"),
+        (30.4, 31.38, "UNTUK MENGUSIR MEREKA"), (31.76, 33.26, "DI TEMPAT PELURU JATUH"), (33.26, 34.31, "KESULTANAN DIDIRIKAN", GOLD),
+        (34.69, 36.45, "SEJARAWAN: VERSI LAIN"), (36.45, 38.05, "NAMA DARI POHON TINGGI…"), (38.05, 39.08, "ATAU 'HANTU' ITU"),
+        (39.08, 40.48, "KIASAN PEROMPAK SUNGAI"), (40.86, 42.52, "SETIAP MALAM LEBARAN"), (42.52, 44.01, "MERIAM KARBIT MASIH BERDENTUM", GOLD),
+        (44.01, 44.82, "DI TEPI KAPUAS"), (45.2, 46.96, "KAMU DI ROMBONGAN ITU…"), (46.96, 48.12, "IKUT MENEMBAK…"),
+        (48.12, 49.2, "ATAU PUTAR BALIK?", GOLD)]
+FIRE = [29.65, 30.78]             # meriam ditembakkan (kilat moncong + guncang)
+KARBIT = [42.52, 43.21, 43.7, 44.36]  # dentuman meriam karbit
+LAND = 32.59                       # peluru jatuh
 
 # ---------------------------------------------------------------- lapisan statis
 SKY = static("sky", U.sky(top="#143450", mid="#2f6474", bot="#7aa6a0", moon=(0.66, 0.26), stars=160, moon_r=110), d=6.0, cw=2400, ch=3200)
@@ -236,7 +240,7 @@ def main(t):
         cam = dict(x=keys(lt, [(0, 120), (L, -100)]) + hx * .5, y=keys(lt, [(0, 100), (L, -40)]) + hy * .5, z=keys(lt, [(0, 0.0), (L, 0.18)]), roll=hr + 3)
         layers = [static("desk", '<rect width="2000" height="2800" fill="#2e2218"/>' + U.glow(1000, 1300, 1000, "#ffcf7a", .45, "dg"), d=1.4, cw=2000, ch=2800),
                   dyn(river_map(t, min(1, lt / 1.6)), d=1.0, cw=1600, ch=2400), dyn(U.fireflies(t, 4, 14, col="#ffe2a8", op=.5), d=0.7, blur=3)]
-        ui += U.kinetic("KALIMANTAN BARAT", t, 4.5, y=300, size=58, col=GOLD)
+        ui += U.kinetic("KALIMANTAN BARAT", t, 4.49, y=300, size=58, col=GOLD)
     elif name in ("boats", "boats_close", "boat_turn"):
         close = name != "boats"
         cam = dict(x=keys(lt, [(0, -220), (L, 160)]) + hx, y=keys(lt, [(0, 80 if close else -100), (L, 140 if close else -40)]) + hy,
@@ -249,7 +253,7 @@ def main(t):
                    fog(1800, .28), ff(5, 20)]
         post["bloom"] = 0.7
         if name == "boats":
-            ui += U.kinetic("1771", t, 6.9, y=330, size=120, col=GOLD)
+            ui += U.kinetic("1771", t, 8.19, y=330, size=120, col=GOLD)
     elif name == "jungle_pov":
         cam = dict(x=keys(lt, [(0, -300), (L, 220)]) + hx * 1.3, y=keys(lt, [(0, 0), (L, -60)]) + hy * 1.3, z=keys(lt, [(0, 0.15), (L, 0.45)]), roll=hr * 1.5)
         layers = [SKY, FAR_TREES, MID_TREES, TALL, WATER, dyn(ripples(t, y0=1700), d=2.4, cw=2600, ch=2600),
@@ -289,7 +293,7 @@ def main(t):
         for ft in FIRE:
             if 0 <= t - ft < 0.15: post["flash"] = 0.4 * (1 - (t - ft) / 0.15)
     elif name == "ball_arc":
-        k = min(1.0, lt / (LAND - 27.09))
+        k = min(1.0, lt / (LAND - 31.758))
         bx = 300 + 1000 * k; by = 900 - math.sin(k * math.pi) * 420 + k * 700
         sx, sy, sr = shake(t, LAND, dur=0.5, amp=24)
         cam = dict(x=keys(lt, [(0, -150), (L, 150)]) + hx + sx, y=keys(lt, [(0, -250), (L, -100)]) + hy + sy, z=keys(lt, [(0, 0.05), (L, 0.2)]), roll=hr + sr)
@@ -302,13 +306,13 @@ def main(t):
                   static("wd", water(y0=1820, col1="#8a6a5a", col2="#2a2a34", moonx=None), d=1.0, cw=1600, ch=2400),
                   dyn(palace(t), d=1.0, cw=1600, ch=2400), dyn(ripples(t, y0=1850, cw=1600, n=20, op=.3), d=1.0, cw=1600, ch=2400), ff(11, 14)]
         post["rays"] = (W * 0.3, 360, 0.3, (255, 210, 150))
-        ui += U.kinetic("KESULTANAN PONTIANAK", t, 28.4, y=330, size=62, col=GOLD)
+        ui += U.kinetic("KESULTANAN PONTIANAK", t, 33.26, y=330, size=62, col=GOLD)
     elif name == "scroll":
         cam = dict(x=keys(lt, [(0, 100), (L, -100)]) + hx * .7, y=keys(lt, [(0, 120), (L, -80)]) + hy * .7, z=keys(lt, [(0, 0.05), (L, 0.3)]), roll=hr + 4)
         layers = [static("desk2", '<rect width="2000" height="2800" fill="#2a1e14"/>', d=1.4, cw=2000, ch=2800),
                   dyn(scroll(t), d=1.0, cw=1600, ch=2400), dyn(torch(1380, 1900, t, 1.8, seed=4), d=0.75, cw=1600, ch=2400, blur=2),
                   dyn(U.fireflies(t, 12, 16, col="#ffe2a8", op=.5), d=0.7, blur=3)]
-        ui += U.kinetic("VERSI SEJARAWAN", t, 29.7, y=330, size=62, col=GOLD)
+        ui += U.kinetic("VERSI SEJARAWAN", t, 34.89, y=330, size=62, col=GOLD)
     elif name == "punti":
         cam = dict(x=keys(lt, [(0, -200), (L, 200)]) + hx, y=keys(lt, [(0, -450), (L, -150)]) + hy, z=keys(lt, [(0, 0.0), (L, 0.25)]), roll=hr - 2)
         layers = [SKY, FAR_TREES, TALL, static("tall2", tall_trees(1800, 2400, 21, "#081a1e", n=4, base=2300), d=1.1, cw=1800, ch=2400), fog(1700, .4), ff(13, 26)]
@@ -332,7 +336,7 @@ def main(t):
         for ft in KARBIT:
             if 0 <= t - ft < 0.18: post["flash"] = 0.5 * (1 - (t - ft) / 0.18)
         if not close:
-            ui += U.kinetic("MERIAM KARBIT · TEPI KAPUAS", t, 36.0, y=330, size=54, col=GOLD)
+            ui += U.kinetic("MERIAM KARBIT · TEPI KAPUAS", t, 41.07, y=330, size=54, col=GOLD)
     else:  # question — perahu berobor menghadap hutan; sosok putih samar di kejauhan
         cam = dict(x=keys(lt, [(0, 120), (L, -100)]) + hx, y=keys(lt, [(0, -40), (L, 60)]) + hy, z=keys(lt, [(0, 0.1), (L, 0.32)]), roll=hr)
         layers = [SKY, FAR_TREES, WATER, dyn(ripples(t, y0=1600), d=2.4, cw=2600, ch=2600), MID_TREES,
