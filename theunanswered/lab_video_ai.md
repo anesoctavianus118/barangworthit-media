@@ -21,3 +21,16 @@ Tujuan: naikkan kualitas visual tanpa biaya & tanpa boros kuota — pakai HANYA 
 ## Log percobaan
 | Tgl | Alat | Adegan | Prompt (ringkas) | Nilai | Catatan/perbaikan |
 |---|---|---|---|---|---|
+
+## Template prompt "gaya The Unanswered" (wajib dipakai, supaya klip sama dengan video kita)
+Bahasa Inggris, urutan: SUBJEK + AKSI → TEMPAT & ERA → KAMERA → CAHAYA & WARNA → TEKSTUR → LARANGAN.
+> "[subjek, siluet tanpa wajah jelas] [aksi lambat], [tempat], [tahun/era], vertical 9:16, slow cinematic push-in, handheld subtle, night, cold teal shadows, warm amber practical light, single deep red accent, volumetric fog, 35mm film grain, archival photo texture, muted, eerie, realistic, no text, no logo, no gore, no visible faces"
+- Image-to-video: pakai still dari render 2.5D kita sebagai frame awal (warna & komposisi sudah sama).
+- Gerak: "subtle", "slow" — hindari gerak cepat (AI sering cacat).
+- Setelah jadi: color_grade.py (warna B, kecerahan 80–115), grain sama, potong 3–5 dtk terbaik, ukur_gerak.py.
+- QA: bandingkan berdampingan dengan 2 still video kita; kalau warnanya/teksturnya beda mencolok → ulang grade atau buang.
+
+## Video "Legenda Fantasi" 30 dtk (izin pemilik 24 Des)
+- Dari jatah gratis yang tersisa: 6–8 klip 4–5 dtk → satu video 30 dtk bertema legenda/makhluk mitos Nusantara & dunia (contoh: Naga Baruklinting, Nyi Roro Kidul versi laut badai tanpa wajah, Wendigo).
+- WAJIB ada narasi Neno + cek fakta legenda ("menurut cerita rakyat…") + efek suara kita → bukan klip AI mentah (aman monetisasi).
+- Maks 2–3 per minggu, sebagai slot tambahan (bukan pengganti 2 video utama). Pantau: kalau rasio subscriber turun, hentikan.
