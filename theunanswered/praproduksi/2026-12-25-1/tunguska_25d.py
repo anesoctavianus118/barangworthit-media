@@ -1,7 +1,7 @@
 """The Unanswered 2026-12-25-1 — PERISTIWA TUNGUSKA (30 Juni 1908). 2.5D penuh 1080x1920 30fps, tanpa suara.
 Mesin: bimo/tools/panggung.py · figur: tools/humanoid.py · aset bersama: tools/u25d.py.
 Render:  python3 tunguska_25d.py render out.mp4      Still: python3 tunguska_25d.py still 3.0 7.5 ...
-Bila durasi suara Neno berbeda: geser angka SHOTS/CUES/event (detik) — tiap shot memakai waktu lokal lt."""
+Timing = suara Neno ASLI (24 Des, atempo 1.15; /home/claude/work/2026-12-25-1/timeline.json). Render: 1 worker (2 worker OOM)."""
 import sys, math, random, os
 sys.path.insert(0, "/home/claude/barangworthit-media/bimo/tools")
 sys.path.insert(0, "/home/claude/barangworthit-media/theunanswered/tools")
@@ -10,31 +10,30 @@ from panggung import static, dyn, keys, handheld, shake, ease, W, H
 import humanoid as Hm
 import u25d as U
 
-DUR = 45.6
-SHOTS = [(0.00, "fireball"), (2.20, "blast"), (3.80, "flattened"), (5.63, "map"), (7.80, "river"),
-         (10.25, "post"), (12.60, "porch"), (15.63, "sky_split"), (17.20, "heat"), (18.71, "thrown"), (19.90, "windows"),
-         (21.40, "skyglow"), (23.00, "skyglow2"), (24.48, "kulik"), (26.20, "kulik_close"), (27.56, "fallen_aerial"),
-         (29.20, "fallen_ground"), (30.63, "bog"), (32.56, "standing"), (35.00, "standing_close"), (37.06, "airburst"),
-         (38.50, "airburst2"), (39.75, "search"), (42.06, "question"), (43.80, "loop")]
+DUR = 55.39
+SHOTS = [(0.00, "fireball"), (2.76, "blast"), (4.82, "flattened"), (7.17, "map"), (9.23, "river"),
+         (11.55, "post"), (13.88, "porch"), (16.89, "sky_split"), (18.64, "heat"), (21.69, "thrown"),
+         (23.45, "windows"), (25.16, "skyglow"), (26.47, "skyglow2"), (29.25, "kulik"), (30.83, "kulik_close"),
+         (32.73, "fallen_aerial"), (34.21, "fallen_ground"), (37.17, "bog"), (39.05, "standing"), (42.92, "standing_close"),
+         (45.60, "airburst"), (47.41, "airburst2"), (48.89, "search"), (51.57, "question"), (53.32, "loop")]
 GOLD = "#ffcf7a"; RED = "#ff6a5a"; PALE = "#dfe6ee"
-CUES = [(0.25, 1.7, "LEDAKAN INI"), (1.7, 3.1, "MERATAKAN HUTAN"), (3.1, 4.3, "±3× LUAS JAKARTA", GOLD), (4.3, 5.63, "TANPA SATU KAWAH PUN", RED),
-        (5.63, 7.4, "30 JUNI 1908"), (7.4, 8.8, "PAGI DI TUNGUSKA", GOLD), (8.8, 10.25, "SIBERIA"),
-        (10.25, 11.9, "POS DAGANG VANAVARA"), (11.9, 13.6, "65 KM JAUHNYA"), (13.6, 15.63, "SEORANG PRIA DI BERANDA"),
-        (15.63, 17.1, "LANGIT SEAKAN TERBELAH", GOLD), (17.1, 18.71, "BAJUNYA SEPERTI TERBAKAR", RED),
-        (18.71, 19.9, "IA TERLEMPAR"), (19.9, 21.4, "KACA JENDELA PECAH"),
-        (21.4, 22.9, "MALAM-MALAM BERIKUTNYA"), (22.9, 24.48, "LANGIT BERCAHAYA ANEH", GOLD),
-        (24.48, 26.0, "19 TAHUN KEMUDIAN"), (26.0, 27.56, "LEONID KULIK TIBA", GOLD),
-        (27.56, 29.1, "POHON TUMBANG"), (29.1, 30.63, "MENJAUHI SATU TITIK"),
-        (30.63, 31.7, "KAWAH?"), (31.7, 32.56, "TIDAK ADA.", RED),
-        (33.06, 34.6, "DI TENGAHNYA…", PALE), (34.6, 35.9, "POHON MASIH BERDIRI", PALE), (35.9, 37.06, "HANGUS. TANPA DAHAN.", PALE),
-        (37.06, 38.2, "DUGAAN TERKUAT"), (38.2, 39.0, "BATU ANGKASA"), (39.0, 39.75, "MELEDAK DI UDARA", GOLD),
-        (39.75, 41.0, "TAPI BONGKAHAN BESAR"), (41.0, 42.06, "TAK PERNAH DITEMUKAN", RED),
-        (42.06, 43.6, "ASTEROID…", GOLD), (43.6, 45.4, "ATAU KOMET ES?", GOLD)]
-HOOK_FLASH = 2.45     # kilat ledakan di hook
-SPLIT = 15.9          # langit terbelah (bola api melintas)
-WAVE = 18.92          # gelombang kejut sampai di Vanavara (Semenov terlempar)
-GLASS = 20.12         # kaca jendela pecah
-AIRBURST = 37.95      # ledakan di udara (penjelasan)
+CUES = [(0.25, 1.02, "LEDAKAN INI"), (1.02, 2.1, "MERATAKAN HUTAN"), (2.1, 4.65, "±3× LUAS JAKARTA", GOLD),
+        (4.65, 6.79, "TANPA SATU KAWAH PUN", RED), (7.17, 9.49, "30 JUNI 1908"), (9.49, 10.53, "PAGI DI TUNGUSKA", GOLD),
+        (10.53, 11.17, "SIBERIA"), (11.55, 13.06, "POS DAGANG VANAVARA"), (13.06, 14.91, "65 KM JAUHNYA"),
+        (14.91, 16.51, "SEORANG PRIA DI BERANDA"), (16.89, 18.74, "LANGIT SEAKAN TERBELAH", GOLD), (18.74, 21.31, "BAJUNYA SEPERTI TERBAKAR", RED),
+        (21.69, 23.6, "IA TERLEMPAR"), (23.6, 24.78, "KACA JENDELA PECAH"), (25.16, 26.57, "MALAM-MALAM BERIKUTNYA"),
+        (26.57, 27.84, "LANGIT EROPA &amp; ASIA"), (27.84, 28.87, "BERCAHAYA ANEH", GOLD), (29.25, 30.93, "19 TAHUN KEMUDIAN"),
+        (30.93, 32.35, "LEONID KULIK TIBA", GOLD), (32.73, 34.31, "POHON TUMBANG BERJAJAR"), (34.31, 36.79, "REBAH MENJAUHI SATU TITIK"),
+        (37.17, 38.43, "IA MENCARI KAWAH…"), (38.43, 39.17, "TIDAK ADA.", RED), (39.63, 40.92, "DI TENGAHNYA…", PALE),
+        (40.92, 43.22, "POHON MASIH BERDIRI", PALE), (43.22, 44.46, "HANGUS.", PALE), (44.46, 45.22, "TANPA DAHAN.", PALE),
+        (45.6, 46.59, "DUGAAN TERKUAT"), (46.59, 47.43, "BATU ANGKASA"), (47.43, 48.61, "MELEDAK DI UDARA", GOLD),
+        (48.99, 50.16, "TAPI BONGKAHAN BESAR"), (50.16, 51.29, "TAK PERNAH DITEMUKAN", RED), (51.67, 52.72, "ASTEROID…", GOLD),
+        (52.72, 55.2, "ATAU KOMET ES?", GOLD)]
+HOOK_FLASH = 3.08     # kilat ledakan di hook
+SPLIT = 17.31          # langit terbelah (bola api melintas)
+WAVE = 21.96          # gelombang kejut sampai di Vanavara (Semenov terlempar)
+GLASS = 24.28         # kaca jendela pecah
+AIRBURST = 46.72      # ledakan di udara (penjelasan)
 
 # ---------------------------------------------------------------- aset statis
 SKY_DAWN = static("skyd", U.sky(top="#1a3054", mid="#53648a", bot="#d6946a", moon=(0.30, 0.42), stars=30, moon_r=80, seed=5), d=6.0, cw=2400, ch=3200)
@@ -379,7 +378,7 @@ def main(t):
         cam = dict(x=keys(lt, [(0, -160), (L, 120)]) + hx * .7, y=keys(lt, [(0, 160), (L, -60)]) + hy * .7, z=keys(lt, [(0, -0.25), (L, 0.12)]), roll=keys(lt, [(0, -10), (L, 6)]) + hr)
         layers = [FALLEN_AIR, mist(1300, .25, "#f0e0c0"), dyn(U.fog(t, y=900, op=.2, col="#f0e0c0", gid="f2"), d=0.6, cw=2600, ch=2600, blur=4)]
         post["rays"] = (W * 0.8, 200, 0.2, (255, 226, 170))
-        ui += U.kinetic("±2.150 KM²", t, 3.9, y=330, size=72, col=GOLD)
+        ui += U.kinetic("±2.150 KM²", t, 4.95, y=330, size=72, col=GOLD)
     elif name == "map":
         cam = dict(x=keys(lt, [(0, 140), (L, -80)]) + hx * .5, y=keys(lt, [(0, 120), (L, -40)]) + hy * .5, z=keys(lt, [(0, -0.05), (L, 0.2)]), roll=hr + 3)
         layers = [static("desk", '<rect width="2000" height="2800" fill="#3a2a1c"/>' + U.glow(1000, 1300, 1000, "#ffcf7a", .5, "dg"), d=1.4, cw=2000, ch=2800),
@@ -389,13 +388,13 @@ def main(t):
         layers = [SKY_DAWN, FAR_T, MID_T, RIVER, dyn("".join(f'<line x1="{(i * 173 - t * 40) % 2600:.0f}" y1="{1800 + (i * 61) % 700}" x2="{(i * 173 - t * 40) % 2600 + 160:.0f}" y2="{1800 + (i * 61) % 700}" stroke="#e8f0f4" stroke-width="4" opacity=".35"/>' for i in range(30)), d=2.0, cw=2600, ch=2600),
                   mist(1800, .4), dust(5)]
         post["rays"] = (W * 0.35, 640, 0.3, (255, 226, 170))
-        ui += U.kinetic("SUNGAI TUNGUSKA", t, 7.95, y=330, size=60, col=GOLD)
+        ui += U.kinetic("SUNGAI TUNGUSKA", t, 9.37, y=330, size=60, col=GOLD)
     elif name == "post":
         cam = dict(x=keys(lt, [(0, -200), (L, 140)]) + hx, y=keys(lt, [(0, 60), (L, 120)]) + hy, z=keys(lt, [(0, 0.1), (L, 0.32)]), roll=hr - 1)
         man = Hm.walker(1500 - lt * 150, 1980, 300, t, phase=0.0, facing=-1, coat="#3a3028", rim="#ffd9a0", rim_k=0.75, scarf="#7a2a1c")
         layers = [SKY_DAY, FAR_T, MID_T, dyn(post_scene(t), d=1.0, cw=1600, ch=2400), dyn(man, d=1.0, cw=1600, ch=2400), mist(1950, .25), dust(6, 12)]
         post["rays"] = (W * 0.75, 560, 0.28, (255, 226, 170))
-        ui += U.kinetic("VANAVARA · ±65 KM", t, 10.4, y=330, size=58, col=GOLD)
+        ui += U.kinetic("VANAVARA · ±65 KM", t, 11.7, y=330, size=58, col=GOLD)
     elif name == "porch":
         cam = dict(x=keys(lt, [(0, 120), (L, -60)]) + hx * .8, y=keys(lt, [(0, -40), (L, 40)]) + hy * .8, z=keys(lt, [(0, 0.08), (L, 0.36)]), roll=hr)
         layers = [dyn(porch(t), d=1.0, cw=1600, ch=2400), dyn(smoke(1350, 600, t, .8, 4, .25), d=0.9, cw=1600, ch=2400, blur=2), dust(7, 16)]
@@ -445,7 +444,7 @@ def main(t):
         layers = [SKY_GLOW, dyn(skyglow_bands(t), d=6.0, cw=2400, ch=3200, blur=6), TOWN, STREET, dyn(reader + paper + walker2, d=1.0, cw=1600, ch=2400), mist(2000, .2, "#d8d8e8")]
         post["bloom"] = 0.6
         if not two:
-            ui += U.kinetic("EROPA · TENGAH MALAM", t, 21.5, y=330, size=56, col=GOLD)
+            ui += U.kinetic("EROPA · TENGAH MALAM", t, 25.29, y=330, size=56, col=GOLD)
     elif name in ("kulik", "kulik_close"):
         close = name == "kulik_close"
         cam = dict(x=keys(lt, [(0, -120), (L, 140)]) + hx, y=keys(lt, [(0, 300 if close else 220), (L, 340 if close else 260)]) + hy,
@@ -456,7 +455,7 @@ def main(t):
             layers.append(FALLEN_G2)
         post["rays"] = (W * 0.7, 520, 0.3, (255, 226, 170))
         if not close:
-            ui += U.kinetic("1927", t, 24.6, y=330, size=120, col=GOLD)
+            ui += U.kinetic("1927", t, 29.39, y=330, size=120, col=GOLD)
     elif name == "fallen_aerial":
         cam = dict(x=keys(lt, [(0, 100), (L, -60)]) + hx * .6, y=keys(lt, [(0, -80), (L, 60)]) + hy * .6, z=keys(lt, [(0, 0.3), (L, -0.2)]), roll=keys(lt, [(0, 8), (L, -6)]) + hr)
         layers = [FALLEN_AIR, dyn(U.fog(t, y=1000, op=.22, col="#f0e0c0", gid="f3"), d=0.6, cw=2600, ch=2600, blur=4)]
@@ -466,7 +465,7 @@ def main(t):
         exp = expedition(t, lt, 1100, 2000, 320, n=2, speed=70, facing=-1)
         layers = [SKY_DAY, FAR_T, POLES_FAR, FALLEN_G, dyn(exp, d=1.0, cw=1600, ch=2400), FALLEN_G2, mist(1900, .25), dust(10, 12)]
         post["rays"] = (W * 0.75, 520, 0.3, (255, 226, 170))
-        ui += U.kinetic("SEMUA MENJAUHI PUSAT", t, 29.3, y=330, size=56, col=GOLD)
+        ui += U.kinetic("SEMUA MENJAUHI PUSAT", t, 35.25, y=330, size=56, col=GOLD)
     elif name == "bog":
         cam = dict(x=keys(lt, [(0, -100), (L, 100)]) + hx, y=keys(lt, [(0, 260), (L, 300)]) + hy, z=keys(lt, [(0, 0.15), (L, 0.42)]), roll=hr - 1)
         k = U.stander(800, 2000, 400, t, phase=0.2, facing=1, coat="#4a3a2a", rim="#ffd9a0", rim_k=0.8, turn=4, scarf="#8a3a22")
@@ -480,7 +479,7 @@ def main(t):
                   dyn(U.fireflies(t, 12, 30, col="#ffd0a0", op=.6), d=0.9, blur=1.5), POLES_NEAR]
         post["rays"] = (W * 0.5, 560, 0.38, (255, 220, 170)); post["sat"] = 0.9
         if not close:
-            ui += U.kinetic("PUSAT LEDAKAN", t, 33.1, y=330, size=58, col=PALE)
+            ui += U.kinetic("PUSAT LEDAKAN", t, 39.69, y=330, size=58, col=PALE)
     elif name == "airburst":
         bx = 300 + min(lt, AIRBURST - t0) * 700; by = 300 + min(lt, AIRBURST - t0) * 520
         sx, sy, sr = shake(t, AIRBURST + 0.2, dur=0.7, amp=24)
@@ -492,7 +491,7 @@ def main(t):
         post["bloom"] = 0.9
         if 0 <= t - AIRBURST < 0.25:
             post["flash"] = 0.6 * (1 - (t - AIRBURST) / 0.25)
-        ui += U.kinetic("5–10 KM DI ATAS TANAH", t, 37.2, y=330, size=54, col=GOLD)
+        ui += U.kinetic("5–10 KM DI ATAS TANAH", t, 45.77, y=330, size=54, col=GOLD)
     elif name == "airburst2":
         cam = dict(x=keys(lt, [(0, 60), (L, -60)]) + hx, y=keys(lt, [(0, 120), (L, 200)]) + hy, z=keys(lt, [(0, 0.05), (L, 0.25)]), roll=hr)
         cone = (f'<path d="M800,700 L{800 - 900 * ease(min(1, lt / 0.8)):.0f},2000 L{800 + 900 * ease(min(1, lt / 0.8)):.0f},2000 Z" fill="#fff0c8" opacity=".18"/>'
@@ -529,4 +528,4 @@ if __name__ == "__main__":
         for a in sys.argv[2:]:
             P.still(main, float(a), f"/home/claude/work25/t1_{float(a):05.1f}.png")
     elif sys.argv[1] == "render":
-        P.render(me, "main", DUR, sys.argv[2], workers=2)
+        P.render(me, "main", float(os.environ.get("T1", DUR)), sys.argv[2], workers=int(os.environ.get("WORKERS","1")), t0=float(os.environ.get("T0","0")))
