@@ -1,3 +1,5 @@
+## 🎬 LAB VIDEO AI (pemilik 24 Des): tiap sesi laptop, pakai jatah GRATIS Higgsfield & Google Flow untuk 1–2 klip hook/klimaks, catat & perbaiki prompt di lab_video_ai.md. Tanpa beli kredit.
+
 ## 🎙️ BISIKAN (pemilik 24 Des): bisikan Star Dust terdengar suara berbeda & seperti bercanda. Mulai sekarang bisikan dibuat dalam take yang sama dengan narasi, nada serius; kalau masih beda/lucu → pakai suara normal pelan. Lihat agen/voice_director.md.
 
 ## 🚫 KLISE DILARANG (pemilik 24 Des: "lalu hening… sound stupid"): jangan pakai "lalu hening", "dan semuanya sunyi", "sejak itu tak ada yang tahu", "hingga kini masih misteri", "bulu kuduk merinding". Ganti dengan fakta konkret yang mengejutkan (angka, benda, kalimat asli). Bisikan dipakai untuk fakta paling tajam, bukan kalimat transisi. Narasi & caption sama-sama dicek.
