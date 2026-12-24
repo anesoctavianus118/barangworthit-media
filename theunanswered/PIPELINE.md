@@ -1,3 +1,5 @@
+## 🚫 KLISE DILARANG (pemilik 24 Des: "lalu hening… sound stupid"): jangan pakai "lalu hening", "dan semuanya sunyi", "sejak itu tak ada yang tahu", "hingga kini masih misteri", "bulu kuduk merinding". Ganti dengan fakta konkret yang mengejutkan (angka, benda, kalimat asli). Bisikan dipakai untuk fakta paling tajam, bukan kalimat transisi. Narasi & caption sama-sama dicek.
+
 ## ✅ IZIN PEMILIK (24 Des 18.51): "kalau aku tidak jawab besok atau lusa, oke kerjakan saja" — video 2.5D yang LULUS cek fakta & QA boleh langsung diposting tanpa menunggu "oke" sampai pemilik kembali. Komentar/DM/kesepakatan kolab baru tetap tunggu pemilik. Judul YouTube TANPA #shorts.
 
 ## ✅ STATUS 24 Des 16.30: 24-1 Star Dust, 24-2 Pontianak, dan stok 25-1 Tunguska SELESAI (final 2.5D, suara Neno asli, json di episodes/, menunggu 'oke'). 25-2 TIDAK dibuat (mode hemat, disetujui pemilik: 25 Des tayang 1 video 19.00). Stok 26–28 Des: tidak ada; produksi baru dilanjutkan setelah laptop menyala lagi & kuota reset (Senin malam). Pemilik sudah menghentikan proyek lain — kuota hanya untuk The Unanswered.
