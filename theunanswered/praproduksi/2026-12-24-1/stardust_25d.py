@@ -11,23 +11,23 @@ from panggung import static, dyn, keys, handheld, shake, ease, W, H
 import humanoid as Hm
 import u25d as U
 
-DUR = 45.7
-SHOTS = [(0.00, "radio"), (2.40, "plane"), (4.60, "plane_close"), (6.14, "airfield"), (8.70, "map"), (11.00, "andes_fly"),
-         (13.18, "operator"), (15.40, "tape"), (17.92, "tape2"), (19.40, "silence"), (20.81, "empty"), (22.85, "glacier"),
-         (24.90, "climbers"), (27.60, "engine"), (30.40, "jet"), (33.00, "descend"), (35.60, "impact"), (37.06, "avalanche"),
-         (38.40, "glacier_x"), (39.87, "stendec_end"), (41.15, "question"), (43.20, "radio_loop")]
-# subtitle kata kunci (sesuai naskah.md; detik perkiraan — geser setelah suara Neno jadi)
+DUR = 56.4
+SHOTS = [(0.00, "radio"), (2.49, "plane"), (4.78, "plane_close"), (6.39, "airfield"), (9.78, "map"), (12.84, "andes_fly"),
+         (15.73, "operator"), (19.01, "tape"), (22.73, "tape2"), (23.94, "silence"), (26.16, "empty"), (28.70, "glacier"),
+         (30.41, "climbers"), (33.55, "engine"), (36.82, "jet"), (40.07, "descend"), (43.15, "impact"), (45.15, "avalanche"),
+         (47.19, "glacier_x"), (49.43, "stendec_end"), (52.58, "question"), (54.18, "radio_loop")]
+# subtitle kata kunci — timing suara Neno ASLI (24 Des, atempo 1.15; /home/claude/work/2026-12-24-1/timeline.json)
 GOLD = "#ffcf7a"; RED = "#ff6a5a"
-CUES = [(0.25, 1.8, "PESAN TERAKHIR"), (1.8, 3.6, "HANYA SATU KATA…"), (3.6, 4.8, "TAK ADA YANG YAKIN"), (4.8, 6.1, "ARTINYA"),
-        (6.14, 7.9, "2 AGUSTUS 1947"), (7.9, 9.2, "PESAWAT STAR DUST"), (9.2, 11.0, "BUENOS AIRES – SANTIAGO"), (11.0, 12.2, "MENYEBERANGI ANDES"),
-        (12.2, 13.18, "11 ORANG", GOLD), (13.18, 15.0, "4 MENIT SEBELUM TIBA"), (15.0, 16.3, "KODE MORSE:"), (16.3, 17.92, "STENDEC", GOLD),
-        (17.92, 19.19, "DIULANG 2 KALI"), (19.69, 20.81, "LALU… HENING.", "#c9d6e8"), (20.81, 22.85, "LENYAP TANPA JEJAK"),
-        (22.85, 24.9, "YANG PALING ANEH…", GOLD), (24.9, 26.7, "51 TAHUN KEMUDIAN"), (26.7, 28.0, "DUA PENDAKI"), (28.0, 29.3, "MESIN ROLLS-ROYCE"),
-        (29.3, 30.4, "DI GLETSER TUPUNGATO"), (30.4, 31.8, "ANGIN KENCANG"), (31.8, 33.0, "MEMPERLAMBAT PESAWAT"), (33.0, 34.6, "MENGIRA SUDAH LEWAT PUNCAK"),
-        (34.6, 36.0, "TURUN MENEMBUS BADAI"), (36.0, 37.06, "MENABRAK GUNUNG", RED), (37.06, 38.4, "LONGSORAN SALJU"), (38.4, 39.87, "TERSIMPAN SETENGAH ABAD"),
-        (39.87, 41.15, "STENDEC?", GOLD), (41.15, 43.0, "SALAH DENGAR…"), (43.0, 45.1, "ATAU PESAN?", GOLD)]
+CUES = [(0.28, 1.88, "PESAN TERAKHIR"), (1.88, 3.47, "HANYA SATU KATA…"), (3.47, 5.36, "TAK ADA YANG YAKIN"), (5.36, 6.09, "ARTINYA"),
+        (6.41, 8.9, "2 AGUSTUS 1947"), (9.33, 10.35, "PESAWAT STAR DUST"), (10.35, 12.12, "BUENOS AIRES – SANTIAGO"), (12.12, 14.19, "MENYEBERANGI ANDES"),
+        (14.19, 15.43, "11 ORANG", GOLD), (15.75, 17.65, "4 MENIT SEBELUM TIBA"), (17.65, 20.17, "KODE MORSE:"), (20.17, 22.43, "STENDEC", GOLD),
+        (22.75, 23.85, "DIULANG 2 KALI"), (24.229, 25.86, "LALU… HENING.", "#c9d6e8"), (26.19, 28.4, "LENYAP TANPA JEJAK"), (28.73, 30.11, "YANG PALING ANEH…", GOLD),
+        (30.43, 32.31, "51 TAHUN KEMUDIAN"), (32.31, 33.82, "DUA PENDAKI"), (33.82, 35.0, "MESIN ROLLS-ROYCE"), (35.0, 36.52, "DI GLETSER TUPUNGATO"),
+        (36.85, 38.16, "ANGIN KENCANG"), (38.16, 39.64, "MEMPERLAMBAT PESAWAT"), (39.64, 41.55, "MENGIRA SUDAH LEWAT PUNCAK"), (41.55, 43.65, "TURUN MENEMBUS BADAI"),
+        (43.65, 44.85, "MENABRAK GUNUNG", RED), (45.18, 47.15, "LONGSORAN SALJU"), (47.15, 49.13, "TERSIMPAN SETENGAH ABAD"), (49.45, 52.28, "STENDEC?", GOLD),
+        (52.61, 54.14, "SALAH DENGAR…"), (54.14, 55.79, "ATAU PESAN?", GOLD)]
 MORSE = {"S": "...", "T": "-", "E": ".", "N": "-.", "D": "-..", "C": "-.-."}
-IMPACT = 36.30
+IMPACT = 44.81
 
 # ---------------------------------------------------------------- lapisan statis
 SKY = static("sky", U.sky(top="#0c1d38", mid="#24466c", bot="#5b7ea2"), d=6.0, cw=2400, ch=3200)
@@ -224,7 +224,7 @@ def main(t):
         layers = [SKY, FAR, RUNWAY, dyn(U.plane(1350, 1560, 1.15, t, rot=0, lit=True), d=1.25, cw=2400, ch=2600),
                   dyn(walkers, d=1.0, cw=1600, ch=2400, blur=0.5), dyn(U.fog(t, y=1900, op=.25), d=0.9), dyn(U.snow(t, 11, 40, 3, 60, op=.4), d=0.8)]
         post["rays"] = (W * 0.2, 760, 0.22, (255, 220, 160))
-        ui += U.kinetic("BUENOS AIRES", t, 6.3, y=300, size=60, col=GOLD)
+        ui += U.kinetic("BUENOS AIRES", t, 6.6, y=300, size=60, col=GOLD)
     elif name == "map":
         prog = ease(lt / L)
         cam = dict(x=keys(lt, [(0, 160), (L, -120)]) + hx * .6, y=keys(lt, [(0, 160), (L, -60)]) + hy * .6, z=keys(lt, [(0, 0.12), (L, -0.05)]), roll=hr - 3)
@@ -245,7 +245,7 @@ def main(t):
                   dyn(op, d=1.1, cw=1600, ch=2400), dyn(morse_key(t, cx=1050, cy=1560, s=0.7), d=0.95, cw=1600, ch=2400),
                   dyn(U.fog(t, y=1000, op=.1, col="#ffd9a0"), d=1.0)]
         post["bloom"] = 0.7
-        ui += U.kinetic("RADIO SANTIAGO", t, 13.4, y=300, size=56, col=GOLD)
+        ui += U.kinetic("RADIO SANTIAGO", t, 16.05, y=300, size=56, col=GOLD)
     elif name in ("tape", "tape2", "stendec_end"):
         rev = {"tape": min(7, lt * 4.5), "tape2": 7, "stendec_end": 7}[name]
         cam = dict(x=keys(lt, [(0, -90), (L, 90)]) + hx * 1.3, y=hy + keys(lt, [(0, 50), (L, -50)]), z=keys(lt, [(0, 0.12), (L, 0.32)]), roll=hr - 5 + (3 if name == "tape2" else 0))
@@ -258,7 +258,7 @@ def main(t):
         post["bloom"] = 0.6
         if name == "stendec_end":
             post["tint"] = (150, 30, 30, 0.12)
-            ui += U.kinetic("S T E N D E C", t, 39.95, y=520, size=110, col=GOLD, flicker=True)
+            ui += U.kinetic("S T E N D E C", t, 49.62, y=520, size=110, col=GOLD, flicker=True)
     elif name == "silence":
         cam = dict(x=hx * .5, y=hy * .5 + keys(lt, [(0, 0), (L, -40)]), z=keys(lt, [(0, 0.3), (L, 0.5)]), roll=hr * .5)
         fade = max(0.0, 1 - lt / 0.8)
@@ -273,7 +273,7 @@ def main(t):
         cam = dict(x=keys(lt, [(0, -200), (L, 180)]) + hx, y=keys(lt, [(0, -420), (L, -120)]) + hy, z=keys(lt, [(0, 0.0), (L, 0.3)]), roll=hr + 2)
         layers = [SKY, FAR, MID, ICE, dyn(U.fog(t, y=1500, op=.3), d=1.6, cw=2600, ch=2400), dyn(U.snow(t, 16, 90, 3, 90), d=1.0), sn_fg(17)]
         post["rays"] = (W * 0.72, 480, 0.30, (255, 226, 170))
-        ui += U.kinetic("TUPUNGATO · 1998", t, 23.1, y=300, size=58, col=GOLD)
+        ui += U.kinetic("TUPUNGATO · 1998", t, 28.91, y=300, size=58, col=GOLD)
     elif name == "climbers":
         cam = dict(x=keys(lt, [(0, -160), (L, 200)]) + hx, y=keys(lt, [(0, 140), (L, 260)]) + hy, z=keys(lt, [(0, 0.2), (L, 0.5)]), roll=hr - 1)
         cl = climber(560 + lt * 90, 1900, 360, t, 0.0, "#8a3a26") + climber(880 + lt * 90, 1840, 330, t, 2.3, "#2f4a6a")
@@ -284,7 +284,7 @@ def main(t):
         cam = dict(x=keys(lt, [(0, 240), (L, -120)]) + hx, y=keys(lt, [(0, 0), (L, 80)]) + hy, z=keys(lt, [(0, 0.25), (L, 0.6)]), roll=hr + 3)
         layers = [SKY, FAR, dyn(engine_ice(t), d=1.0, cw=1600, ch=2400), dyn(U.snow(t, 20, 100, 4, 140), d=0.9), sn_fg(21)]
         post["bloom"] = 0.6
-        ui += U.kinetic("51 TAHUN", t, 27.8, y=330, size=96, col=GOLD)
+        ui += U.kinetic("51 TAHUN", t, 33.79, y=330, size=96, col=GOLD)
     elif name == "jet":
         cam = dict(x=keys(lt, [(0, 0), (L, 60)]) + hx * 1.8, y=hy * 1.8 - 120, z=keys(lt, [(0, 0.2), (L, 0.45)]), roll=hr * 2 + math.sin(t * 3) * 2)
         layers = [SKY_STORM, FAR, dyn(U.clouds(t, y=1300, op=.55, speed=-420, seed=7), d=2.0, cw=2600, ch=2600),
@@ -302,7 +302,7 @@ def main(t):
         pre = t < IMPACT
         layers = [SKY_STORM, FAR, MID, dyn(U.clouds(t, y=1300, op=.45, speed=300, seed=9, ry=200), d=1.6, cw=2600, ch=2600)]
         if pre:
-            k = (t - 35.6) / (IMPACT - 35.6)
+            k = (lt) / (IMPACT - t0)
             layers.append(dyn(U.plane(250 + k * 620, 1350 - k * 260, 0.75, t, rot=-6), d=1.0, cw=1600, ch=2400))
         layers += [dyn(cliff(t), d=1.0, cw=1600, ch=2400), dyn(U.snow(t, 26, 200, 5, 300, wind=1.0), d=0.9), sn_fg(27)]
         if not pre:
@@ -310,14 +310,14 @@ def main(t):
             post["tint"] = (150, 30, 30, min(0.22, (t - IMPACT) * 0.3))
             layers.append(dyn(avalanche(t, 0.9 + (t - IMPACT) * 0.8), d=1.0, cw=1600, ch=2400, blur=3))
     elif name == "avalanche":
-        sx, sy, sr = shake(t, 37.06, dur=1.2, amp=18)
+        sx, sy, sr = shake(t, 45.15, dur=1.2, amp=18)
         cam = dict(x=keys(lt, [(0, 100), (L, -100)]) + hx + sx, y=keys(lt, [(0, -200), (L, 100)]) + hy + sy, z=keys(lt, [(0, 0.2), (L, 0.45)]), roll=hr + sr)
         layers = [SKY_STORM, FAR, MID, NEAR, dyn(cliff(t), d=1.1, cw=1600, ch=2400), dyn(avalanche(t, lt + 1.5), d=1.0, cw=1600, ch=2400, blur=3), dyn(U.snow(t, 28, 220, 6, 420, wind=.5), d=0.8), sn_fg(29)]
         post["sat"] = 0.85
     elif name == "glacier_x":
         cam = dict(x=keys(lt, [(0, -150), (L, 150)]) + hx, y=keys(lt, [(0, 100), (L, 200)]) + hy, z=keys(lt, [(0, 0.15), (L, 0.4)]), roll=hr - 4)
         layers = [SKY, FAR, dyn(glacier_x(t), d=1.0, cw=1600, ch=2400), dyn(U.snow(t, 30, 80, 3, 100), d=0.9)]
-        ui += U.kinetic("± 50 TAHUN", t, 38.5, y=330, size=90, col=GOLD)
+        ui += U.kinetic("± 50 TAHUN", t, 47.34, y=330, size=90, col=GOLD)
     else:  # question — dua pendaki berdiri menatap puncak di bawah bulan
         cam = dict(x=keys(lt, [(0, 120), (L, -80)]) + hx, y=keys(lt, [(0, 40), (L, -120)]) + hy, z=keys(lt, [(0, 0.30), (L, 0.05)]), roll=hr)
         fig = (U.stander(640, 1800, 300, t, phase=0.0, facing=-1, coat="#8a3a26", rim="#ffe2b0", rim_k=0.7)
