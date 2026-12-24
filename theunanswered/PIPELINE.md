@@ -1,3 +1,6 @@
+## 🚨 24 DES — LAPTOP PEMILIK MATI ±16.00–17.00 WIB (pesan pemilik 14.40)
+URUTAN WAJIB: (1) rekam suara Neno untuk 24-1 → 24-2 → 25-1 → 25-2 di AI Studio SECEPATNYA, simpan WAV mentah tiap video ke theunanswered/praproduksi/2026-12-2X-N/narasi_mentah.wav, commit & push setelah TIAP video; (2) baru setelah semua suara aman: penyesuaian timing, mix, QA, render — semua ini bisa di cloud setelah laptop mati. Jangan render/mix dulu sebelum 4 suara terekam.
+
 # THE UNANSWERED — panduan produksi video (misteri · mistis · hal aneh)
 
 ## ⚡ SESI PRODUKSI 24 DES: video 24-1, 24-2, 25-1 & 25-2 sudah dipraproduksi di theunanswered/praproduksi/2026-12-2X-N/ — JANGAN buat ulang. Tinggal: rekam suara Neno dari naskah.md (kalimat [BISIK] dibisikkan), sesuaikan timing adegan bila durasi suara beda (modul .py ada), mix dengan sfx.wav (Audio Engineer, −14 LUFS), QA akhir, buat trailer Story, tulis episodes/2026-12-2X-N.json dengan "mesin": "2.5D", lalu minta 'oke' pemilik.
