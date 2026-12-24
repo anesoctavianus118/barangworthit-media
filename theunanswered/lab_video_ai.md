@@ -1,3 +1,5 @@
+## 🔀 PEMBAGIAN TOKEN GRATIS (pemilik 24 Des): token gratis SEMUA alat video AI dipakai untuk KEDUA seri. Urutan prioritas harian: (1) hook 0–3 dtk + klimaks untuk 2 video utama 1 menit, (2) sisa token → Horor 30 Detik. Rotasi alat sampai semua jatah gratis hari itu terpakai.
+
 # Lab Video AI (mulai saat pemilik kembali & laptop menyala)
 
 Tujuan: naikkan kualitas visual tanpa biaya & tanpa boros kuota — pakai HANYA jatah GRATIS harian.
