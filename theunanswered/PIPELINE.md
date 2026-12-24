@@ -1,3 +1,5 @@
+## 🎞️ 2 SERI (pemilik 24 Des): Seri utama ±1 menit (2.5D, misteri nyata) + Seri "Horor 30 Detik" dari klip AI gratis. Detail di lab_video_ai.md.
+
 ## 📲 PANGGIL PEMILIK (24 Des): sebelum kerja yang butuh laptop (suara Neno, Lab Video AI), kirim PushNotification singkat ke HP pemilik: "Nyalakan laptop: rekam suara <judul>". Cek perangkat dulu; kalau laptop mati, kerjakan bagian cloud saja (posting, cek fakta, naskah) lalu tunggu — JANGAN coba berulang. Email belum ada konektor; pakai notifikasi HP.
 
 ## 🎬 LAB VIDEO AI (pemilik 24 Des): tiap sesi laptop, pakai jatah GRATIS Higgsfield & Google Flow untuk 1–2 klip hook/klimaks, catat & perbaiki prompt di lab_video_ai.md. Tanpa beli kredit.

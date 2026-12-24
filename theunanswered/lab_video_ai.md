@@ -30,7 +30,12 @@ Bahasa Inggris, urutan: SUBJEK + AKSI → TEMPAT & ERA → KAMERA → CAHAYA & W
 - Setelah jadi: color_grade.py (warna B, kecerahan 80–115), grain sama, potong 3–5 dtk terbaik, ukur_gerak.py.
 - QA: bandingkan berdampingan dengan 2 still video kita; kalau warnanya/teksturnya beda mencolok → ulang grade atau buang.
 
-## Video "Legenda Fantasi" 30 dtk (izin pemilik 24 Des)
-- Dari jatah gratis yang tersisa: 6–8 klip 4–5 dtk → satu video 30 dtk bertema legenda/makhluk mitos Nusantara & dunia (contoh: Naga Baruklinting, Nyi Roro Kidul versi laut badai tanpa wajah, Wendigo).
-- WAJIB ada narasi Neno + cek fakta legenda ("menurut cerita rakyat…") + efek suara kita → bukan klip AI mentah (aman monetisasi).
-- Maks 2–3 per minggu, sebagai slot tambahan (bukan pengganti 2 video utama). Pantau: kalau rasio subscriber turun, hentikan.
+## SERI 2: "Horor 30 Detik" (koreksi pemilik 24 Des — BUKAN fantasi)
+Channel punya 2 seri:
+1. Seri utama (±1 menit): misteri/legenda nyata, animasi 2.5D, cek fakta — tetap 2 video/hari.
+2. Seri "Horor 30 Detik": cerita horor pendek (fiksi atau cerita rakyat/urban legend), visual dari klip AI GRATIS (Higgsfield, Google Flow, Kling, Hailuo, dll.).
+- Struktur 30 dtk: hook 0–2 dtk (kalimat paling seram) → 3 ketukan cerita → twist di detik 25–28 → potong (bikin putar ulang).
+- 6–8 klip 4–5 dtk pakai template prompt gaya kita; warna B + efek suara + narasi Neno (1 momen bisik, take yang sama).
+- Fiksi wajib diberi label "cerita fiksi" di caption; urban legend pakai "konon/menurut cerita". Tanpa gore, tanpa jumpscare murahan, tanpa wajah jelas.
+- Judul seri tetap: "Horor 30 Detik #N" (biar jadi serial & orang cari episode lain).
+- Jumlah mengikuti jatah gratis yang ada; jangan pernah beli token. Pantau rasio subscriber; kalau turun, kurangi.
