@@ -5,15 +5,12 @@
 3. LOGO POJOK: lentera kecil (kanan atas, di luar zona UI TikTok/Reels), opasitas ±35%, nyala berdenyut pelan; sepanjang video.
 4. NAMA PENONTON: "Penjaga Lentera" — dipakai di caption, balasan komentar, dan video "Kalian yang minta".
 
-5. KARAKTER KHAS: "SANG PENJAGA"
-- Siluet penjaga mercusuar berjubah & bertudung, wajah TIDAK terlihat (gelap), memegang lentera amber. Dibuat dengan humanoid.py (coat, hood, rim light) — desain sama di semua video.
-- Tampil 2 kali saja (jangan mengganggu cerita):
-  a. Pembuka: berdiri di tepi frame, mengangkat lentera → cahaya membuka adegan pertama (bersamaan dentang, ±1 dtk).
-  b. Penutup: muncul dari kabut, menurunkan lentera saat Neno mengucapkan kalimat penutup + pertanyaan debat (±3 dtk).
-- Sang Penjaga TIDAK bicara sendiri & tidak mengaku manusia — dia simbol/maskot animasi; narasi tetap Neno (sesuai kebijakan YouTube tentang persona AI).
-- Variasi kecil per video boleh (salju untuk Andes, hujan untuk Kapuas) tapi siluet & lentera tetap.
-- Dipakai juga: foto profil semua platform, Story trailer, thumbnail video panjang.
-
+5. KARAKTER KHAS: "SANG PENJAGA" (v2, disetujui arah oleh pemilik 25 Des — kepala LENTERA)
+- Kepala = lentera besi tua (gagang cincin, atap, kaca berbingkai X, api putih-amber di dalam) — TANPA wajah. Badan: mantel panjang gelap kerah tinggi, rompi berkancing kuningan, kemeja & dasi gelap, syal MERAH, kalung kompas kuningan. Acuan: acuan/sang-penjaga-konsep-v2.png. Gaya: siluet datar 2.5D kita + rim light amber + warna B (bukan gaya ilustrasi detail).
+- Pose pustaka: "ssst" (jari di depan kaca), membuka buku tua bersimbol kompas, menunjuk ke penonton, telapak terbuka (menjelaskan), terkejut (dua tangan), melambai pamit. Api lentera = emosi: redup (sedih/seram), berkedip (tegang), menyala besar (kejutan).
+- Tampil 2 kali: pembuka (api menyala bersama dentang lonceng, ±1 dtk) & penutup (pose "ssst"/lambai saat kalimat penutup, ±3 dtk). Tidak bicara; narasi tetap Neno.
+- Kostum menyesuaikan latar tapi siluet kepala-lentera + syal merah TETAP: salju (mantel bulu, salju menempel di atap lentera), hujan Kapuas (jas hujan basah, tetes di kaca), Jawa (beskap/surjan gelap + blangkon tidak — cukup kain batik gelap di bahu), laut (jas pelaut). Tetap misterius: cahaya rendah, banyak bayangan.
+- Dipakai juga: foto profil, Story, thumbnail.
 Total tambahan durasi ±3–4 dtk; jaga video utama ±1 menit.
 
 6. NAMA: tetap "The Unanswered". Nama tampilan semua platform: "The Unanswered · Misteri & Legenda" (handle tidak berubah). Ganti bersamaan jadwal 28 Des.
