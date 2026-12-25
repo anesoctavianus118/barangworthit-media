@@ -69,3 +69,9 @@ ATURAN WAJIB (keamanan monetisasi & etika):
 Kandidat (cek fakta dulu):
 - Belum terpecahkan: Zodiac (AS, 1960-an, sandi Z340 dipecahkan 2020 tapi pelaku belum resmi), Jack the Ripper (London 1888), Pembunuh Kapak New Orleans (1918–19), Pembunuh Torso Cleveland (1930-an), Hinterkaifeck (Jerman 1922, bukan berantai — kasus satu rumah).
 - Terpecahkan: BTK (terungkap 2005 lewat disket), Golden State Killer (terungkap 2018 lewat DNA silsilah), H.H. Holmes (1890-an), Kasus Dukun AS Medan (1997, divonis), Kasus Ryan Jombang (2008, divonis — pertimbangkan kepekaan, tunggu persetujuan pemilik).
+
+PRIORITAS PEMBUNUHAN BERANTAI (pilihan Claude 25 Des, berdasarkan potensi views):
+1. Zodiac — sandi Z340 baru terpecahkan 2020 (51 thn), pelaku tak pernah tertangkap. Kemasan: Part 1 (surat & sandi) / Part 2 (isi sandi & tersangka). Kaca pembesar pada simbol sandi.
+2. Golden State Killer — terungkap 2018 lewat situs silsilah DNA, 40+ tahun kemudian. Twist teknologi.
+3. Jack the Ripper — paling terkenal sedunia; angle: surat "From Hell" & ratusan tersangka.
+4. BTK — tertangkap karena satu disket yang ia kirim sendiri.
