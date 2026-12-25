@@ -13,10 +13,13 @@
 - KOSTUM WAJIB DISESUAIKAN LATAR TIAP VIDEO (pengingat pemilik 25 Des) — cek di QA: kostum sesuai tempat & era cerita.
 - Pose pustaka: "ssst" (jari di depan kaca), membuka buku tua bersimbol kompas, menunjuk ke penonton, telapak terbuka (menjelaskan), terkejut (dua tangan), melambai pamit. Api lentera = emosi: redup (sedih/seram), berkedip (tegang), menyala besar (kejutan).
 - WAJIB MENYATU DENGAN ADEGAN (pemilik 25 Des): Sang Penjaga dianimasikan DI DALAM adegan video itu sendiri — berdiri di lokasi cerita (tebing salju, tepi Kapuas, kampung), kena cahaya & cuaca adegan (salju menempel, hujan, angin pada mantel & syal), punya bayangan di tanah, terhalang kabut/pohon depan, ikut gerak kamera (parallax 2.5D). DILARANG menempel gambar/foto mascot sebagai stiker atau kotak di atas video. Hanya Sang Penjaga yang muncul sebagai mascot (tidak ada karakter maskot lain).
-- Tampil 2 kali: pembuka (api menyala bersama dentang lonceng, ±1 dtk) & penutup (pose "ssst"/lambai saat kalimat penutup, ±3 dtk). Tidak bicara; narasi tetap Neno.
+- Tampil MINIMAL 3 kali (pemilik 25 Des). Tidak bicara; narasi tetap Neno.
+  a. AWAL (±1 dtk): mengangkat lentera, api menyala bersama dentang lonceng, cahayanya membuka adegan.
+  b. TENGAH (±2–3 dtk, saat penjelasan/fakta kunci atau dua teori): pose "dengar ini…" (menunjuk), membuka buku kompas, atau telapak terbuka; lenteranya menerangi bukti (peta, foto arsip, benda). Tetap di dalam adegan, tidak memotong alur.
+  c. AKHIR (±3 dtk): pose "sssttt…" atau melambai, saat kalimat penutup + "Kamu tim mana, Penjaga Lentera?".
 - Kostum menyesuaikan latar tapi siluet kepala-lentera + syal merah TETAP: salju (mantel bulu, salju menempel di atap lentera), hujan Kapuas (jas hujan basah, tetes di kaca), Jawa (beskap/surjan gelap + blangkon tidak — cukup kain batik gelap di bahu), laut (jas pelaut). Tetap misterius: cahaya rendah, banyak bayangan.
 - Dipakai juga: foto profil, Story, thumbnail.
-Total tambahan durasi ±3–4 dtk; jaga video utama ±1 menit.
+Total tambahan durasi ±5–7 dtk (bagian tengah boleh tumpang-tindih dengan narasi); jaga video utama ±1 menit.
 
 6. NAMA: tetap "The Unanswered". Nama tampilan semua platform: "The Unanswered · Misteri & Legenda" (handle tidak berubah). Ganti bersamaan jadwal 28 Des.
 7. Mascot WAJIB menyesuaikan latar tiap video (pakaian/cuaca/properti), siluet & lentera tetap.
