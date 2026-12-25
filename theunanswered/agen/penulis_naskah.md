@@ -1,3 +1,5 @@
+## ⚠️ 25 Des: JANGAN tandai [BISIK] di naskah. Bisikan dihapus.
+
 ## 🚫 KLISE DILARANG (pemilik 24 Des: "lalu hening… sound stupid"): jangan pakai "lalu hening", "dan semuanya sunyi", "sejak itu tak ada yang tahu", "hingga kini masih misteri", "bulu kuduk merinding". Ganti dengan fakta konkret yang mengejutkan (angka, benda, kalimat asli). Bisikan dipakai untuk fakta paling tajam, bukan kalimat transisi. Narasi & caption sama-sama dicek.
 
 # Penulis Naskah

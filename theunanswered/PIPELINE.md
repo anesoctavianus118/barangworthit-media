@@ -1,3 +1,5 @@
+## 🚫 TANPA BISIKAN (pemilik 25 Des): HAPUS semua bisikan. Hasilnya tidak terdengar berbisik & tidak seram. Seluruh narasi Neno suara normal: tenang, rendah, tegang; seram dibangun lewat jeda, tempo lambat di fakta paling ganjil, dan sound design — bukan bisik. Abaikan semua aturan [BISIK] lama di file lain.
+
 ## 📅 ROTASI TOPIK HARIAN (pemilik 25 Des: "selang-seling, kamu atur"): Sen misteri dunia/hilang | Sel legenda Nusantara | Rab kasus kriminal (pembunuhan berantai, maks 1×/minggu) | Kam tempat angker/sejarah kelam Indonesia (malam Jumat) | Jum fenomena aneh/sains misteri | Sab "Kalian yang minta" | Min Fakta vs Mitos / seri bersambung. Video ke-2 tiap hari beda kategori dari video ke-1. Horor 30 Detik bebas mengisi. ±60% topik Indonesia tetap.
 
 ## 🏮 MASCOT MENYATU (25 Des): Sang Penjaga dianimasikan DI DALAM adegan (cahaya, cuaca, bayangan, parallax), BUKAN gambar ditempel. Lihat brand.md.

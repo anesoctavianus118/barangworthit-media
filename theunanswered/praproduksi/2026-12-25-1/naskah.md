@@ -1,6 +1,6 @@
 # 2026-12-25-1 · Peristiwa Tunguska (1908) — misteri dunia · tayang 19.00
 Format: misteri biasa 45 dtk · 112 kata · perkiraan total ±45,1 dtk (video 45,6 dtk)
-Suara: Neno (style tetap). **Hanya SATU momen berbisik** (ditandai [BISIK], 3 kalimat pendek); kalimat lain suara narator normal — tenang, rendah, tegang. Jeda HENING ±0,5 dtk sebelum [BISIK].
+Suara: Neno (style tetap). **Hanya SATU momen berbisik** (ditandai , 3 kalimat pendek); kalimat lain suara narator normal — tenang, rendah, tegang. Jeda HENING ±0,5 dtk sebelum .
 Catatan Natal: topik sains/alam, tanpa unsur agama.
 
 ## Teks final untuk AI Studio (angka ditulis kata)
@@ -13,14 +13,14 @@ Catatan Natal: topik sains/alam, tanpa unsur agama.
 7. Sembilan belas tahun kemudian, ilmuwan Leonid Kulik tiba.
 8. Pohon tumbang berjajar, semuanya rebah menjauhi satu titik.
 9. Ia mencari kawah… tidak ada.
-10. [BISIK] Di tengahnya, pohon masih berdiri. Hangus. Tanpa dahan.
+10. Di tengahnya, pohon masih berdiri. Hangus. Tanpa dahan.
 11. Dugaan terkuat: batu angkasa meledak di udara.
 12. Tapi bongkahan besarnya tak pernah ditemukan.
 13. Asteroid… atau komet es yang menguap di udara?
 
 *(eja: "Tung-gus-ka", "Va-na-va-ra", "Le-o-nid Ku-lik")*
 
-## Timing per kalimat (perkiraan ±2,6 kata/dtk; [BISIK] ±2 kata/dtk + hening 0,5)
+## Timing per kalimat (perkiraan ±2,6 kata/dtk; ±2 kata/dtk + hening 0,5)
 | # | mulai–selesai (dtk) | kata | shot |
 |---|---|---|---|
 | 1 | 0,25–5,63 | 14 | fireball → blast (kilat 2,45) → flattened |
@@ -32,12 +32,12 @@ Catatan Natal: topik sains/alam, tanpa unsur agama.
 | 7 | 24,48–27,56 | 8 | kulik → kulik_close |
 | 8 | 27,56–30,63 | 8 | fallen_aerial → fallen_ground |
 | 9 | 30,63–32,56 | 5 | bog |
-| 10 [BISIK] | 33,06–37,06 | 8 | standing → standing_close (HENING 32,56–33,06 di sfx) |
+| 10 | 33,06–37,06 | 8 | standing → standing_close (HENING 32,56–33,06 di sfx) |
 | 11 | 37,06–39,75 | 7 | airburst (ledakan 37,95) → airburst2 |
 | 12 | 39,75–42,06 | 6 | search |
 | 13 | 42,06–45,14 | 8 | question → loop (kembali ke bola api detik 0) |
 
-Kalimat paling penting jangan tertutup efek: "tanpa meninggalkan satu kawah pun" (4,3), "Ia terlempar" (18,7 — letusan 18,92 tepat setelah kata), "Ia mencari kawah… tidak ada" (efek diredam), seluruh [BISIK] (hanya angin tipis + detak).
+Kalimat paling penting jangan tertutup efek: "tanpa meninggalkan satu kawah pun" (4,3), "Ia terlempar" (18,7 — letusan 18,92 tepat setelah kata), "Ia mencari kawah… tidak ada" (efek diredam), seluruh (hanya angin tipis + detak).
 
 ## Pemicu engagement (Engagement Designer)
 - Hook kontradiksi "meratakan hutan… tanpa satu kawah pun" + teks layar "TANPA KAWAH?" di frame 0, bola api sudah bergerak.
