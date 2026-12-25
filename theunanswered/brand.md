@@ -1,7 +1,12 @@
 # Brand The Unanswered (disetujui pemilik 25 Des)
 
 1. PEMBUKA KHAS (0,0–1,0 dtk): satu dentang lonceng mercusuar berat (sampel organik, bukan "ding" sintetis) + sorot lampu menyapu layar. Sama persis di tiap video. Hook naskah tetap mulai di detik 0 (di atas dentang).
-2. KALIMAT PENUTUP TETAP (Neno, suara normal-rendah, bukan bisik): "Ada pertanyaan… yang memang tidak pernah dijawab." Lalu "Kamu tim mana, Penjaga Lentera?" (pertanyaan debat dua teori sudah disebut sebelumnya).
+2. KALIMAT PENUTUP TETAP (Neno, suara normal-rendah, ±5 dtk, TANPA bisik) — WAJIB sebut nama channel (penonton Shorts sering tak tahu nama kita):
+   "Ada pertanyaan… yang memang tidak pernah dijawab. Ini The Unanswered.
+    Kamu tim mana, Penjaga Lentera? Tulis di komentar — dan ikuti, biar lentera berikutnya tidak terlewat."
+   - Variasi kecil ajakan boleh digilir (jangan sama persis tiap hari): "…subscribe biar nggak ketinggalan kasus berikutnya", "…kirim ke teman yang paling penakut", "…Part 2 besok malam".
+   - Teks layar ikut muncul: "THE UNANSWERED" + ikon "?" kuning + tombol ikuti kecil, bersamaan api lentera padam.
+   - Ajakan HANYA di akhir (jangan di awal — merusak retensi).
 3. LOGO = TANDA TANYA "?" KUNING (#f2c230, serif tebal). Pojok kanan atas (di luar zona UI TikTok/Reels), opasitas ±60%, sepanjang video.
 4. NAMA PENONTON: "Penjaga Lentera" — dipakai di caption, balasan komentar, dan video "Kalian yang minta".
 
