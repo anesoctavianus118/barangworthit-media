@@ -46,11 +46,12 @@
 <rect x="-86" y="-40" width="172" height="18" fill="#1c1612"/>
 <path d="M-40,-22 h80 l-10,30 h-60z" fill="#120e0c"/>
 </g>
-<g transform="translate(395,760)">
-<circle r="34" fill="#141016" stroke="#f2c230" stroke-width="4"/>
-<text x="0" y="17" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="52" fill="#f2c230">?</text>
-</g>
-<g transform="translate(1000,90)" opacity=".85"><text x="0" y="0" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="64" fill="#f2c230">?</text></g><!-- lengan kanan & tangan "ssst" -->
+<g transform="translate(1000,90)" opacity=".85"><text x="0" y="0" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="64" fill="#f2c230">?</text></g><g transform="translate(335,905) rotate(-3)">
+<rect x="0" y="0" width="182" height="62" rx="8" fill="#141016" stroke="#f2c230" stroke-width="3" stroke-dasharray="6 4"/>
+<text x="26" y="47" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="46" fill="#f2c230">?</text>
+<text x="50" y="28" font-family="Georgia,serif" font-size="15" fill="#e9dcc0" letter-spacing="2">THE</text>
+<text x="50" y="48" font-family="Georgia,serif" font-size="14" fill="#e9dcc0" letter-spacing="1">UNANSWERED</text>
+</g><!-- lengan kanan & tangan "ssst" -->
 <path d="M765,760 Q790,960 670,800 L610,610" stroke="#141019" stroke-width="80" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
 <path d="M765,760 Q790,960 670,800" stroke="#ffc46b" stroke-width="3" fill="none" opacity=".4"/>
 <path d="M570,585 q40,-20 60,10 q10,40 -30,50 q-40,-5 -30,-60z" fill="#120d0b"/>
