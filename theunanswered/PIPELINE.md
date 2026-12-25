@@ -1,3 +1,11 @@
+## 📈 PELAJARAN DARI CHANNEL BESAR (25 Des) — tambahan wajib:
+1. VIDEO PANJANG MINGGUAN 8–12 mnt (Minggu): satu kasus utuh dari seri Shorts minggu itu + Sang Penjaga sebagai pemandu bab. Shorts mengarahkan penonton ke sini (jam tonton YPP).
+2. "RELATED VIDEO" di tiap YouTube Short → Part 2 / video panjang terkait; komentar tersemat berisi link Part 2.
+3. SLOT "LAGI VIRAL": 1×/minggu angkat cerita horor/misteri yang sedang ramai di Indonesia (cek tren), dikemas gaya kita + cek fakta.
+4. COVER GRID: frame pertama/sampul tiap video seragam (Sang Penjaga + judul 3–4 kata + "?" kuning) agar profil TikTok/IG rapi & mudah dikenali.
+5. POSTINGAN KOMUNITAS/POLLING YouTube & Story IG 2×/minggu: "Kasus mana minggu depan?" — penonton ikut menentukan.
+6. NAMA SEGMEN tetap: "Lentera Kasus" (kriminal), "Lentera Nusantara" (legenda), "Horor 30 Detik", "Kalian yang Minta".
+
 ## 🚫 TANPA BISIKAN (pemilik 25 Des): HAPUS semua bisikan. Hasilnya tidak terdengar berbisik & tidak seram. Seluruh narasi Neno suara normal: tenang, rendah, tegang; seram dibangun lewat jeda, tempo lambat di fakta paling ganjil, dan sound design — bukan bisik. Abaikan semua aturan [BISIK] lama di file lain.
 
 ## 📅 ROTASI TOPIK HARIAN (pemilik 25 Des: "selang-seling, kamu atur"): Sen misteri dunia/hilang | Sel legenda Nusantara | Rab kasus kriminal (pembunuhan berantai, maks 1×/minggu) | Kam tempat angker/sejarah kelam Indonesia (malam Jumat) | Jum fenomena aneh/sains misteri | Sab "Kalian yang minta" | Min Fakta vs Mitos / seri bersambung. Video ke-2 tiap hari beda kategori dari video ke-1. Horor 30 Detik bebas mengisi. ±60% topik Indonesia tetap.
