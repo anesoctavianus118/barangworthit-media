@@ -1,3 +1,5 @@
+## 📅 ROTASI TOPIK HARIAN (pemilik 25 Des: "selang-seling, kamu atur"): Sen misteri dunia/hilang | Sel legenda Nusantara | Rab kasus kriminal (pembunuhan berantai, maks 1×/minggu) | Kam tempat angker/sejarah kelam Indonesia (malam Jumat) | Jum fenomena aneh/sains misteri | Sab "Kalian yang minta" | Min Fakta vs Mitos / seri bersambung. Video ke-2 tiap hari beda kategori dari video ke-1. Horor 30 Detik bebas mengisi. ±60% topik Indonesia tetap.
+
 ## 🏮 MASCOT MENYATU (25 Des): Sang Penjaga dianimasikan DI DALAM adegan (cahaya, cuaca, bayangan, parallax), BUKAN gambar ditempel. Lihat brand.md.
 
 ## 🏮 BRAND WAJIB (25 Des): baca brand.md — pembuka dentang+sorot, kalimat penutup tetap, logo lentera pojok, "Penjaga Lentera", karakter Sang Penjaga (buka & tutup). Berlaku mulai produksi berikutnya, juga Horor 30 Detik.
