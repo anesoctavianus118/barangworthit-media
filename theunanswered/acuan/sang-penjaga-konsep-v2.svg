@@ -12,7 +12,7 @@
 </filter>
 <filter id="emb"><feDropShadow dx="0" dy="1.5" stdDeviation=".6" flood-color="#000" flood-opacity=".8"/><feDropShadow dx="0" dy="-0.6" stdDeviation=".3" flood-color="#ffd98a" flood-opacity=".35"/></filter>
 <linearGradient id="fall" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".55"/></linearGradient>
-<clipPath id="coatclip"><path d="M590,580 L700,570 Q760,600 772,720 L780,900 L630,900Z"/></clipPath></defs>
+<clipPath id="coatclip"><path d="M300,1190 L312,720 Q322,610 400,568 L470,560 L470,1190Z"/></clipPath></defs>
 <rect width="1080" height="1350" fill="url(#sky)"/>
 <polygon points="110,980 140,600 180,600 210,980" fill="#0a1d21"/><circle cx="160" cy="585" r="12" fill="#ffd590"/>
 <polygon points="160,585 0,520 0,640" fill="#ffe3a8" opacity=".12"/>
@@ -34,13 +34,13 @@
 <path d="M420,560 L380,470 L470,560Z" fill="#1a1512"/>
 <path d="M660,560 L700,470 L610,560Z" fill="#1a1512"/>
 <g clip-path="url(#coatclip)" filter="url(#fabric)">
-<g transform="translate(722,712) rotate(-5) skewY(-4) scale(.8)" filter="url(#emb)">
+<g transform="translate(352,760) rotate(3) skewY(3) scale(.78)" filter="url(#emb)">
 <text x="0" y="0" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="74" fill="#c99a2a">?</text>
 <text x="0" y="0" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="74" fill="none" stroke="#f2c230" stroke-width="1" stroke-dasharray="2 2" opacity=".7">?</text>
 <text x="0" y="34" text-anchor="middle" font-family="Georgia,serif" font-size="13" fill="#b8ad98" letter-spacing="2.5" opacity=".85">THE</text>
 <text x="0" y="52" text-anchor="middle" font-family="Georgia,serif" font-size="13" fill="#b8ad98" letter-spacing="1.5" opacity=".85">UNANSWERED</text>
 </g>
-<rect x="600" y="570" width="190" height="330" fill="url(#fall)" opacity=".5"/>
+<rect x="300" y="560" width="170" height="630" fill="url(#fall)" opacity=".35" transform="scale(-1,1) translate(-770,0)"/>
 </g><!-- syal merah -->
 <path d="M390,560 Q420,700 380,1050 L430,1060 Q460,760 470,570Z" fill="#8f2a24"/>
 <path d="M690,560 Q730,640 870,610 Q790,690 690,650Z" fill="#a8302a"/>
