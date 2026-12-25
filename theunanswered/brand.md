@@ -2,12 +2,13 @@
 
 1. PEMBUKA KHAS (0,0–1,0 dtk): satu dentang lonceng mercusuar berat (sampel organik, bukan "ding" sintetis) + sorot lampu menyapu layar. Sama persis di tiap video. Hook naskah tetap mulai di detik 0 (di atas dentang).
 2. KALIMAT PENUTUP TETAP (Neno, suara normal-rendah, bukan bisik): "Ada pertanyaan… yang memang tidak pernah dijawab." Lalu "Kamu tim mana, Penjaga Lentera?" (pertanyaan debat dua teori sudah disebut sebelumnya).
-3. LOGO POJOK: lentera kecil (kanan atas, di luar zona UI TikTok/Reels), opasitas ±35%, nyala berdenyut pelan; sepanjang video.
+3. LOGO = TANDA TANYA "?" KUNING (#f2c230, serif tebal). Pojok kanan atas (di luar zona UI TikTok/Reels), opasitas ±60%, sepanjang video.
 4. NAMA PENONTON: "Penjaga Lentera" — dipakai di caption, balasan komentar, dan video "Kalian yang minta".
 
 5. KARAKTER KHAS: "SANG PENJAGA" (v2, disetujui arah oleh pemilik 25 Des — kepala LENTERA)
 - Kepala = lentera besi tua (gagang cincin, atap, kaca berbingkai X, api putih-amber di dalam) — TANPA wajah. Badan: mantel panjang gelap kerah tinggi, rompi berkancing kuningan, kemeja & dasi gelap, syal MERAH, kalung kompas kuningan. Acuan: acuan/sang-penjaga-konsep-v2.png. Gaya: siluet datar 2.5D kita + rim light amber + warna B (bukan gaya ilustrasi detail).
 - Setiap pose diberi TEKS gestur kecil serif miring warna krem + garis merah tipis, agar maksudnya terbaca tanpa suara: "sssttt…" (ssst), "!!" (terkejut), "dengar ini…" (menunjuk), "sampai jumpa, Penjaga Lentera" (lambai).
+- LENCANA LOGO: setiap kostum Sang Penjaga WAJIB memakai lencana bulat gelap ber-"?" kuning (di dada kiri/lengan/topi sesuai kostum) — ciri khas The Unanswered.
 - KOSTUM WAJIB DISESUAIKAN LATAR TIAP VIDEO (pengingat pemilik 25 Des) — cek di QA: kostum sesuai tempat & era cerita.
 - Pose pustaka: "ssst" (jari di depan kaca), membuka buku tua bersimbol kompas, menunjuk ke penonton, telapak terbuka (menjelaskan), terkejut (dua tangan), melambai pamit. Api lentera = emosi: redup (sedih/seram), berkedip (tegang), menyala besar (kejutan).
 - Tampil 2 kali: pembuka (api menyala bersama dentang lonceng, ±1 dtk) & penutup (pose "ssst"/lambai saat kalimat penutup, ±3 dtk). Tidak bicara; narasi tetap Neno.
