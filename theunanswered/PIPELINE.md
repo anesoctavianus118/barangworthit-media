@@ -1,3 +1,5 @@
+## 🏮 BRAND WAJIB (25 Des): baca brand.md — pembuka dentang+sorot, kalimat penutup tetap, logo lentera pojok, "Penjaga Lentera", karakter Sang Penjaga (buka & tutup). Berlaku mulai produksi berikutnya, juga Horor 30 Detik.
+
 ## 🧵 THREADS VIDEO (24 Des): Windsor sekarang punya threads_create_video_post → mulai 25 Des Threads pakai VIDEO (bukan gambar), tanpa perlu laptop.
 
 ## ⚖️ SATU RASA + HEMAT (pemilik 24 Des): klip AI yang feel-nya beda dari video kita (warna, grain, gerak, suasana) = DIBUANG, tidak ditayangkan. Hemat kuota: generate semua klip sekaligus dalam 1 sesi laptop per hari, pakai ulang prompt yang sudah terbukti, QA cukup 3 still per klip.
