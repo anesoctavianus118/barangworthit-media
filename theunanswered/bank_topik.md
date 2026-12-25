@@ -53,3 +53,19 @@ Aturan: ±60% Indonesia. Hindari tragedi baru dengan keluarga korban yang masih 
 
 ## Ide seri (franchise)
 - "Kapal Hantu #N", "Hilang Tanpa Jejak #N", "Indonesia Angker #N", "Fakta vs Mitos #N", "Kode yang Belum Terpecahkan #N"
+
+
+## KATEGORI BARU: PEMBUNUHAN BERANTAI (pemilik 25 Des) — terpecahkan & belum terpecahkan
+ATURAN WAJIB (keamanan monetisasi & etika):
+- Tanpa gore, tanpa detail cara membunuh, tanpa foto/rekaman jenazah atau TKP asli; korban digambarkan sebagai siluet/benda (sepatu, lampu jalan), bukan tubuh.
+- Fokus: misteri penyelidikan, petunjuk, kode, salah tangkap, bagaimana akhirnya terungkap (atau kenapa belum).
+- Hormati korban: sebut sebagai manusia; jangan mengagungkan pelaku, jangan beri julukan keren berlebihan, jangan musik "heroik" untuk pelaku.
+- Utamakan kasus LAMA (sebelum ±2000) / sudah sangat terdokumentasi; hindari kasus baru dengan keluarga yang masih berduka di media & persidangan berjalan.
+- JANGAN menuduh orang hidup yang tidak dihukum pengadilan; tersangka = "diduga", sebut putusan resmi.
+- Judul curiosity tanpa kata sadis (hindari "dimutilasi", "dibantai"); thumbnail tanpa darah/senjata.
+- Cek fakta wajib 2 sumber kredibel (arsip berita besar, buku, dokumen resmi).
+- Maksimal 1 video per minggu dari kategori ini (jaga channel tetap misteri, bukan true-crime sadis).
+
+Kandidat (cek fakta dulu):
+- Belum terpecahkan: Zodiac (AS, 1960-an, sandi Z340 dipecahkan 2020 tapi pelaku belum resmi), Jack the Ripper (London 1888), Pembunuh Kapak New Orleans (1918–19), Pembunuh Torso Cleveland (1930-an), Hinterkaifeck (Jerman 1922, bukan berantai — kasus satu rumah).
+- Terpecahkan: BTK (terungkap 2005 lewat disket), Golden State Killer (terungkap 2018 lewat DNA silsilah), H.H. Holmes (1890-an), Kasus Dukun AS Medan (1997, divonis), Kasus Ryan Jombang (2008, divonis — pertimbangkan kepekaan, tunggu persetujuan pemilik).

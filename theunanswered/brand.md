@@ -27,3 +27,9 @@ Total tambahan durasi ±5–7 dtk (bagian tengah boleh tumpang-tindih dengan nar
 
 6. NAMA: tetap "The Unanswered". Nama tampilan semua platform: "The Unanswered · Misteri & Legenda" (handle tidak berubah). Ganti bersamaan jadwal 28 Des.
 7. Mascot WAJIB menyesuaikan latar tiap video (pakaian/cuaca/properti), siluet & lentera tetap.
+
+8. ANTI-MONOTON (pemilik 25 Des): penonton tidak boleh merasa "itu-itu saja".
+- Catat di episodes/*.json field "mascot": {aksi_tengah, pose_akhir, kostum, sudut_kamera, transisi}. Sebelum produksi, cek 5 video terakhir: aksi tengah, pose akhir, sudut kamera, & transisi TIDAK boleh sama dengan video sebelumnya; tiap kombinasi maksimal 1× per 5 video.
+- Variasi pembuka: cara korek menyala boleh beda (korek api batang, pemantik kuno, percik batu api), posisi Sang Penjaga beda (jauh di kabut, dekat kamera, dari balik pintu).
+- Variasi akhir: api padam karena ditiup angin, karena hujan, meredup pelan, atau dipadamkan jarinya sendiri.
+- Ritme cerita juga digilir: dibuka dari akhir kisah, dari benda bukti, dari kutipan asli, dari pertanyaan.
