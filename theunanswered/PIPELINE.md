@@ -1,3 +1,5 @@
+## 🖥️ PERANGKAT (25 Des): pemilik punya komputer rumah menyala 24 jam (kadang mati lampu). Jangan minta pemilik melakukan langkah teknis lagi ("ribet"). Tiap sesi: cek get_device_info; kalau ada perangkat tersambung → kerjakan suara Neno/stok; kalau tidak → kerjakan bagian cloud saja, tanpa mengeluh ke pemilik.
+
 ## 🔋 MODE HEMAT KETAT s/d Senin 28 Des 21.00 WIB (usage mingguan 76% pada 25 Des): sisa ±24% untuk 4 hari (±6%/hari).
 - Tugas "komentar di video kreator lain" (16.37 & 20.37): LEWATI, langsung selesai tanpa membuka browser.
 - Balas komentar: hanya jadwal malam, maks 10 balasan singkat, tanpa riset.
