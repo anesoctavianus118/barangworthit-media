@@ -1,3 +1,11 @@
+## 🔋 MODE HEMAT KETAT s/d Senin 28 Des 21.00 WIB (usage mingguan 76% pada 25 Des): sisa ±24% untuk 4 hari (±6%/hari).
+- Tugas "komentar di video kreator lain" (16.37 & 20.37): LEWATI, langsung selesai tanpa membuka browser.
+- Balas komentar: hanya jadwal malam, maks 10 balasan singkat, tanpa riset.
+- Produksi: maks 1 video baru/hari (hanya jika laptop menyala); tanpa subagent kecuali 1 cek fakta; render sekali, cek 3 still.
+- Posting stok yang sudah jadi tetap jalan (murah).
+- DITUNDA sampai reset: Lab Video AI, animasi mascot/brand baru, video panjang mingguan, kolab baru, laporan panjang, dashboard.
+- Pesan ke pemilik maks 3 kalimat.
+
 ## 📈 PELAJARAN DARI CHANNEL BESAR (25 Des) — tambahan wajib:
 1. VIDEO PANJANG MINGGUAN 8–12 mnt (Minggu): satu kasus utuh dari seri Shorts minggu itu + Sang Penjaga sebagai pemandu bab. Shorts mengarahkan penonton ke sini (jam tonton YPP).
 2. "RELATED VIDEO" di tiap YouTube Short → Part 2 / video panjang terkait; komentar tersemat berisi link Part 2.
