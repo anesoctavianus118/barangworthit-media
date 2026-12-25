@@ -1,3 +1,5 @@
+## 🌙 JAM PERANGKAT (25 Des): komputer rumah (desktop-8bvvs37) biasanya menyala SORE–MALAM saat pemilik pulang. Kerja yang butuh komputer (suara Neno, browser) dilakukan malam hari untuk stok besok; siang hari cukup kerja cloud.
+
 ## 🖥️ PERANGKAT (25 Des): pemilik punya komputer rumah menyala 24 jam (kadang mati lampu). Jangan minta pemilik melakukan langkah teknis lagi ("ribet"). Tiap sesi: cek get_device_info; kalau ada perangkat tersambung → kerjakan suara Neno/stok; kalau tidak → kerjakan bagian cloud saja, tanpa mengeluh ke pemilik.
 
 ## 🔋 MODE HEMAT KETAT s/d Senin 28 Des 21.00 WIB (usage mingguan 76% pada 25 Des): sisa ±24% untuk 4 hari (±6%/hari).
