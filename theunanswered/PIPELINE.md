@@ -1,3 +1,5 @@
+## 🏮 MASCOT MENYATU (25 Des): Sang Penjaga dianimasikan DI DALAM adegan (cahaya, cuaca, bayangan, parallax), BUKAN gambar ditempel. Lihat brand.md.
+
 ## 🏮 BRAND WAJIB (25 Des): baca brand.md — pembuka dentang+sorot, kalimat penutup tetap, logo lentera pojok, "Penjaga Lentera", karakter Sang Penjaga (buka & tutup). Berlaku mulai produksi berikutnya, juga Horor 30 Detik.
 
 ## 🧵 THREADS VIDEO (24 Des): Windsor sekarang punya threads_create_video_post → mulai 25 Des Threads pakai VIDEO (bukan gambar), tanpa perlu laptop.
