@@ -7,6 +7,8 @@
 
 5. KARAKTER KHAS: "SANG PENJAGA" (v2, disetujui arah oleh pemilik 25 Des — kepala LENTERA)
 - Kepala = lentera besi tua (gagang cincin, atap, kaca berbingkai X, api putih-amber di dalam) — TANPA wajah. Badan: mantel panjang gelap kerah tinggi, rompi berkancing kuningan, kemeja & dasi gelap, syal MERAH, kalung kompas kuningan. Acuan: acuan/sang-penjaga-konsep-v2.png. Gaya: siluet datar 2.5D kita + rim light amber + warna B (bukan gaya ilustrasi detail).
+- Setiap pose diberi TEKS gestur kecil serif miring warna krem + garis merah tipis, agar maksudnya terbaca tanpa suara: "sssttt…" (ssst), "!!" (terkejut), "dengar ini…" (menunjuk), "sampai jumpa, Penjaga Lentera" (lambai).
+- KOSTUM WAJIB DISESUAIKAN LATAR TIAP VIDEO (pengingat pemilik 25 Des) — cek di QA: kostum sesuai tempat & era cerita.
 - Pose pustaka: "ssst" (jari di depan kaca), membuka buku tua bersimbol kompas, menunjuk ke penonton, telapak terbuka (menjelaskan), terkejut (dua tangan), melambai pamit. Api lentera = emosi: redup (sedih/seram), berkedip (tegang), menyala besar (kejutan).
 - Tampil 2 kali: pembuka (api menyala bersama dentang lonceng, ±1 dtk) & penutup (pose "ssst"/lambai saat kalimat penutup, ±3 dtk). Tidak bicara; narasi tetap Neno.
 - Kostum menyesuaikan latar tapi siluet kepala-lentera + syal merah TETAP: salju (mantel bulu, salju menempel di atap lentera), hujan Kapuas (jas hujan basah, tetes di kaca), Jawa (beskap/surjan gelap + blangkon tidak — cukup kain batik gelap di bahu), laut (jas pelaut). Tetap misterius: cahaya rendah, banyak bayangan.

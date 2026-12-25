@@ -52,7 +52,10 @@
 <path d="M570,585 q40,-20 60,10 q10,40 -30,50 q-40,-5 -30,-60z" fill="#120d0b"/>
 <rect x="558" y="430" width="22" height="165" rx="11" fill="#120d0b"/>
 <rect x="558" y="430" width="22" height="165" rx="11" fill="none" stroke="#ffc46b" stroke-width="2" opacity=".6"/>
-<rect width="1080" height="1350" filter="url(#grain)"/>
+<g transform="translate(700,300) rotate(-8)">
+<text x="0" y="0" font-family="Georgia,serif" font-style="italic" font-size="72" fill="#e9dcc0" opacity=".92" letter-spacing="4">sssttt…</text>
+<path d="M-20,20 q60,18 250,6" stroke="#b5302a" stroke-width="3" fill="none" opacity=".8"/>
+</g><rect width="1080" height="1350" filter="url(#grain)"/>
 <rect y="1190" width="1080" height="160" fill="#06100f" opacity=".75"/>
 <text x="540" y="1265" text-anchor="middle" font-family="Georgia,serif" font-size="46" fill="#e9dcc0" letter-spacing="6">SANG PENJAGA</text>
 <text x="540" y="1310" text-anchor="middle" font-family="Georgia,serif" font-size="22" fill="#8fb8b2" letter-spacing="4">THE UNANSWERED</text>
