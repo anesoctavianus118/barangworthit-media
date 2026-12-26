@@ -1,3 +1,5 @@
+## 🆕 FORMAT UJI "SEJARAH KELAM NUSANTARA" (acuan pemilik 26 Des: tiktok @plmadafaka ORP Piorun — 32K likes, berlabel AI): karakter 3D karikatur ekspresif (alat video AI gratis), teks besar putih + kata kunci merah sebagai penggerak cerita, musik epik + SFX cuaca, kisah dramatis/heroik/tragis Indonesia (Van der Wijck, kapal hantu, pertempuran laut). Saat pemilik unggah dari HP: sarankan lagu tren dari pustaka TikTok di caption. Label AI tidak mematikan jangkauan.
+
 ## ⚠️ TIKTOK STUDIO WEB (26 Des): CSP TikTok memblokir fetch video dari GitHub/S3 & popup → file tidak bisa dimasukkan otomatis. Cara jalan: kirim file video ke pemilik (SendUserFile) + caption siap tempel → pemilik unggah dari aplikasi TikTok di HP. Uji 26 Des: Kamar 308 (belum pernah di TikTok).
 
 ## ⏳ CADANGAN TIKTOK (26 Des): pemilik sering kerja lapangan. Jika laptop/komputer mati saat video siap: IG, YouTube, Threads tetap tayang dari cloud; TikTok DITAHAN sampai laptop menyala (siapkan di TikTok Studio lalu notifikasi HP).
