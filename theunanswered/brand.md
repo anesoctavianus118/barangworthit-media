@@ -59,6 +59,8 @@ PEMBUKA (±1–1,5 dtk):
  P6 Kilat — gelap total, kilat menyambar, sekilas siluetnya terlihat, kilat kedua: lentera menyala.
  P7 Bayangan di dinding — bayangan lentera besar di tembok bergerak, kamera berputar: ia berdiri di belakang kita.
  P8 Jam berdentang — jam tua menunjuk 00.00, dentang ke-12, api lentera menyala bersama dentang terakhir.
+ P9 Cermin — pantulan di cermin/kaca jendela menampakkan Sang Penjaga lebih dulu, kamera menoleh: ia benar-benar ada di sana.
+ P10 Air — permukaan air/genangan tenang, riak muncul, pantulan lentera menyala di air lalu ia terlihat berdiri di tepinya (cocok kisah laut/sungai/kapal).
 PENUTUP (±2–3 dtk, setelah kalimat penutup):
  T1 Api padam ditiup angin — asap tipis naik, hanya "?" samar tersisa.
  T2 Dipadamkan jarinya sendiri — pose "sssttt" lalu jari menekan sumbu, gelap.
@@ -68,4 +70,6 @@ PENUTUP (±2–3 dtk, setelah kalimat penutup):
  T6 Hujan — tetes hujan mengenai kaca lentera "ssss", api meredup, ia menunduk & menghilang di balik tirai hujan.
  T7 Kembali jadi patung — ia kembali berdiri kaku, retakan batu menjalar di mantel, lentera terakhir meredup (seperti patung penjaga).
  T8 Liontin dilempar ke kamera — ia melempar liontin ke arah penonton, liontin memenuhi layar = logo + ajakan ikuti.
-Pilih yang paling cocok dengan cerita (contoh: kasus tenggelam → T6 hujan; cerita sejarah → P2 & T3; rumah angker → P4 & T7).
+ T9 Jadi abu/kunang-kunang — tubuhnya pecah jadi ribuan bara/kunang-kunang amber yang terbang ke langit, terakhir liontin jatuh ke tanah berbunyi 'ting'.
+ T10 Menulis di buku — ia menulis tanda '?' besar di halaman terakhir buku, tinta menyala kuning, kamera masuk ke dalam '?' → logo.
+Total kombinasi 10 pembuka × 10 penutup = 100 varian (belum termasuk aksi tengah & kostum). Pilih yang paling cocok dengan cerita (contoh: kasus tenggelam → T6 hujan; cerita sejarah → P2 & T3; rumah angker → P4 & T7).
