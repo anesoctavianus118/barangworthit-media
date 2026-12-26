@@ -1,3 +1,5 @@
+## 🧍 MASCOT v4 (pemilik 26 Des: "lebih manusia, full human form"): proporsi anatomi 7,5 kepala (bahu, pinggang, pinggul, siku, lutut, tangan berjari). Versi SVG hanya panduan proporsi; versi final dibuat setelah reset dengan Blender/alat gambar AI gratis (realistis bergaya, tubuh manusia penuh, kepala lentera tetap). Figuran = siluet manusia anatomis juga.
+
 ## 🧍 MASCOT v3 + FIGURAN (pemilik 26 Des): Sang Penjaga BERTUBUH MANUSIA utuh (proporsi manusia: bahu, lengan, tangan bersarung, kaki, sepatu, mantel sampai lutut) — acuan acuan/sang-penjaga-tubuh-manusia-v3.png. SEMUA karakter lain di video = SILUET MANUSIA hitam (tanpa wajah) dengan rim light tipis amber, bayangan di tanah.
 
 ## 🎬 VIDEO PANJANG (pemilik 26 Des): #1 "5 Tempat Paling Angker di Indonesia" dikerjakan mulai SENIN 28 Des malam setelah reset (bersama aset mascot), tayang Kamis 31 Des malam (malam Jumat + malam tahun baru). #2 tayang Minggu 3 Jan (topik: kapal hilang/Van der Wijck atau Zodiac lengkap). 8–12 mnt, Sang Penjaga pemandu bab, pakai ulang bahan Shorts.
