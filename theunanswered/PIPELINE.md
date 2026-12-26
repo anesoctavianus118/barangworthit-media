@@ -1,3 +1,4 @@
+## 🎥 PRIORITAS #1 SETELAH RESET (pemilik 26 Des): uji gaya "karakter 2D di dunia 3D" (acuan: instagram.com/p/DgYkE6AMRFL @motionformat) — latar 3D sungguhan (Blender di komputer rumah via BlenderMCP) + Sang Penjaga 2D datar bergaris tepi tebal yang kena cahaya lentera di dunia 3D; palet kita (gelap, teal-amber-merah). 1 video uji → bandingkan retensi vs 2.5D.
 ## ✅ STATUS 25 Des 11.25: 25-1 Tunguska terjadwal 19.00 (izin pemilik). 25-2 tidak ada (disetujui). Stok 26-1 = Benteng Pendem Ngawi (praproduksi/2026-12-26-1, LULUS cek fakta, BELUM suara/render — dijadwalkan malam 21.15 saat komputer menyala). 26-2 & 27-x kosong. Draf 26-1 Star Dust dibuang (sudah tayang 24-1).
 
 ## 🌙 JAM PERANGKAT (25 Des): komputer rumah (desktop-8bvvs37) biasanya menyala SORE–MALAM saat pemilik pulang. Kerja yang butuh komputer (suara Neno, browser) dilakukan malam hari untuk stok besok; siang hari cukup kerja cloud.
