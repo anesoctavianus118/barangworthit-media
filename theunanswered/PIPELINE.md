@@ -1,3 +1,5 @@
+## 🎞️ KOMPILASI MINGGU 3 JAN (pemilik 26 Des: "tidak masalah, untuk awal itu yang ada"): tugas kompilasi otomatis TETAP JALAN — boleh memakai Shorts lama yang sudah ada (pengecualian dari STOP rebranding), TAPI jangan masukkan Benteng Pendem (mascot kasar). Pilih yang terbaik: Lawang Sewu, Kamar 308, Pasar Setan Lawu, Pontianak, Roanoke. Beri pembuka/penghubung baru.
+
 ## 🎙️ UJI SUARA SENIN (pemilik 26 Des): rekam 1 kalimat uji sama di ElevenLabs, Fish Audio, Cartesia, Google AI Studio (pria muda ±25 th, tenang-tegang, Indonesia) → kirim sampel ke pemilik, pemilik pilih. Syarat: boleh komersial (cek lisensi), beda dari suara TTS umum (hindari CapCut/TTSMaker). Pakai elipsis untuk jeda; latar dengung rendah + reverb tipis; tanpa bisik.
 
 ## 🎙️ SUARA BARU (26 Des): Neno diganti — Sang Penjaga pria ±25 th (lahir 11-10-2001), suara tenang tapi tegang. Pilihan suara oleh pemilik dari 4 sampel (brand.md poin 11).
