@@ -38,3 +38,13 @@ Total tambahan durasi ±5–7 dtk (bagian tengah boleh tumpang-tindih dengan nar
 - Variasi pembuka: cara korek menyala boleh beda (korek api batang, pemantik kuno, percik batu api), posisi Sang Penjaga beda (jauh di kabut, dekat kamera, dari balik pintu).
 - Variasi akhir: api padam karena ditiup angin, karena hujan, meredup pelan, atau dipadamkan jarinya sendiri.
 - Ritme cerita juga digilir: dibuka dari akhir kisah, dari benda bukti, dari kutipan asli, dari pertanyaan.
+
+9. LIONTIN "?" = MESIN WAKTU (ide pemilik 26 Des) — penutup varian baru, digilir dengan "api padam".
+   Urutan penutup "TERSEDOT KE LIONTIN" (±3 dtk, mulai saat kalimat penutup selesai):
+   a. Sang Penjaga menekan liontin "?" dengan dua jari → bunyi "klik" kuningan + detak jam ganda (tik-tok cepat).
+   b. Liontin menyala KUNING; garis-garis cahaya melingkar seperti jarum jam berputar mundur di sekeliling dada.
+   c. Gravitasi terbalik: kabut, daun, percik api lentera, & ujung syal merah tertarik memutar ke arah liontin (pusaran/black hole kecil, distorsi lensa di sekitarnya).
+   d. Tubuhnya meregang & terlipat masuk ke dalam liontin (mulai dari mantel, lalu lengan, terakhir kepala lentera — apinya memanjang jadi garis cahaya terakhir) dengan suara "whoom" mengecil (sedotan udara terbalik, bukan bunyi sintetis "UFO").
+   e. Tinggal liontin kecil melayang di udara gelap, berputar pelan → "?" kuning membesar & berubah jadi logo "? THE UNANSWERED" + ajakan ikuti → potong.
+   Varian: sesekali bisa dibalik di AWAL video — ia MUNCUL dari liontin yang jatuh di lokasi cerita (tiba dari masa lain), cocok untuk cerita sejarah ("ia datang ke tahun 1908…").
+   Rotasi penutup: api padam (tiupan/hujan/redup/dipadamkan jari) ↔ tersedot liontin; jangan sama 2 video berturut-turut.
