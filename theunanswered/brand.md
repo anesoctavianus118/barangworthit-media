@@ -48,3 +48,24 @@ Total tambahan durasi ±5–7 dtk (bagian tengah boleh tumpang-tindih dengan nar
    e. Tinggal liontin kecil melayang di udara gelap, berputar pelan → "?" kuning membesar & berubah jadi logo "? THE UNANSWERED" + ajakan ikuti → potong.
    Varian: sesekali bisa dibalik di AWAL video — ia MUNCUL dari liontin yang jatuh di lokasi cerita (tiba dari masa lain), cocok untuk cerita sejarah ("ia datang ke tahun 1908…").
    Rotasi penutup: api padam (tiupan/hujan/redup/dipadamkan jari) ↔ tersedot liontin; jangan sama 2 video berturut-turut.
+
+10. PUSTAKA PEMBUKA & PENUTUP (digilir; catat di episodes/*.json "mascot.pembuka"/"mascot.penutup"; tidak boleh sama dengan 3 video terakhir). Hook narasi tetap di detik 0.
+PEMBUKA (±1–1,5 dtk):
+ P1 Korek dinyalakan — percik korek di kaca lentera, api hidup, ia "bangun".
+ P2 Tiba dari liontin — liontin jatuh di lokasi, pusaran terbalik, ia keluar dari dalamnya (cocok cerita sejarah, tampil tahun di layar).
+ P3 Dari kabut — hanya cahaya lentera di kejauhan, mendekat cepat, kabut tersibak, ia berhenti tepat di depan kamera.
+ P4 Pintu terbuka — derit pintu tua, cahaya lentera masuk lebih dulu, lalu ia melangkah masuk.
+ P5 Halaman buku — buku "?" terbuka, ilustrasi di halaman berubah jadi adegan nyata, ia sudah berdiri di dalamnya.
+ P6 Kilat — gelap total, kilat menyambar, sekilas siluetnya terlihat, kilat kedua: lentera menyala.
+ P7 Bayangan di dinding — bayangan lentera besar di tembok bergerak, kamera berputar: ia berdiri di belakang kita.
+ P8 Jam berdentang — jam tua menunjuk 00.00, dentang ke-12, api lentera menyala bersama dentang terakhir.
+PENUTUP (±2–3 dtk, setelah kalimat penutup):
+ T1 Api padam ditiup angin — asap tipis naik, hanya "?" samar tersisa.
+ T2 Dipadamkan jarinya sendiri — pose "sssttt" lalu jari menekan sumbu, gelap.
+ T3 Tersedot ke liontin — mesin waktu (lihat poin 9).
+ T4 Menutup buku — "BUK", debu beterbangan, cahaya padam bersama buku tertutup, sampul "?" menyala lalu meredup.
+ T5 Berjalan menjauh — membelakangi kamera masuk kabut, cahaya lentera mengecil jadi titik, titik itu berubah jadi "?" logo.
+ T6 Hujan — tetes hujan mengenai kaca lentera "ssss", api meredup, ia menunduk & menghilang di balik tirai hujan.
+ T7 Kembali jadi patung — ia kembali berdiri kaku, retakan batu menjalar di mantel, lentera terakhir meredup (seperti patung penjaga).
+ T8 Liontin dilempar ke kamera — ia melempar liontin ke arah penonton, liontin memenuhi layar = logo + ajakan ikuti.
+Pilih yang paling cocok dengan cerita (contoh: kasus tenggelam → T6 hujan; cerita sejarah → P2 & T3; rumah angker → P4 & T7).
