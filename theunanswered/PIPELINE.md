@@ -1,3 +1,5 @@
+## 🎙️ UJI SUARA SENIN (pemilik 26 Des): rekam 1 kalimat uji sama di ElevenLabs, Fish Audio, Cartesia, Google AI Studio (pria muda ±25 th, tenang-tegang, Indonesia) → kirim sampel ke pemilik, pemilik pilih. Syarat: boleh komersial (cek lisensi), beda dari suara TTS umum (hindari CapCut/TTSMaker). Pakai elipsis untuk jeda; latar dengung rendah + reverb tipis; tanpa bisik.
+
 ## 🎙️ SUARA BARU (26 Des): Neno diganti — Sang Penjaga pria ±25 th (lahir 11-10-2001), suara tenang tapi tegang. Pilihan suara oleh pemilik dari 4 sampel (brand.md poin 11).
 
 ## 🎙️ NARASI JUGA DIREBRANDING (pemilik 26 Des): "topik bagus tapi narasi buruk bikin malas nonton". Persiapan Minggu tambah naskah_standar.md: hook 1 kalimat paling mengejutkan di detik 0, kalimat pendek bercerita (bukan daftar fakta), tiap 5–7 dtk ada pertanyaan/kejutan baru, tempo tenang dengan jeda dramatis, tanpa klise, penutup wajib ("Ada pertanyaan… Ini The Unanswered. Kamu tim mana, Penjaga Lentera?"). Naskah dibaca keras dulu (uji telinga) sebelum rekam. Target kualitas: setara production house — penonton terpaku.
