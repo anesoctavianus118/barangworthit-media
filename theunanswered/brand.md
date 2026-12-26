@@ -73,3 +73,13 @@ PENUTUP (±2–3 dtk, setelah kalimat penutup):
  T9 Jadi abu/kunang-kunang — tubuhnya pecah jadi ribuan bara/kunang-kunang amber yang terbang ke langit, terakhir liontin jatuh ke tanah berbunyi 'ting'.
  T10 Menulis di buku — ia menulis tanda '?' besar di halaman terakhir buku, tinta menyala kuning, kamera masuk ke dalam '?' → logo.
 Total kombinasi 10 pembuka × 10 penutup = 100 varian (belum termasuk aksi tengah & kostum). Pilih yang paling cocok dengan cerita (contoh: kasus tenggelam → T6 hujan; cerita sejarah → P2 & T3; rumah angker → P4 & T7).
+
+11. SANG PENJAGA = NARATOR & PENYELIDIK (pemilik 26 Des — PALING PENTING)
+- Dia bukan hiasan. Dialah yang MENYELIDIKI, MENGAMATI, dan MENCERITAKAN. Voice over = suara Sang Penjaga.
+- Gaya narasi orang pertama yang menuntun: "Malam ini aku membawa kalian ke…", "Lihat ini…", "Aku menemukan sesuatu yang aneh…". Penonton = "kalian / Penjaga Lentera".
+- API LENTERA = MULUTNYA: api berdenyut/berkedip mengikuti amplitudo suara narasi (lebih terang saat bicara, meredup saat jeda) → penonton langsung paham dialah yang bicara. Wajib di setiap adegan dia tampil.
+- Layar penuh dia di awal (memperkenalkan kasus) & akhir (menutup); di tengah dia terlihat menyelidiki di lokasi (memeriksa bukti, kaca pembesar, membaca buku) sambil tetap bercerita; saat adegan rekonstruksi, suaranya tetap jadi pemandu.
+- Teks nama saat pertama muncul di tiap video: "SANG PENJAGA" kecil kuning + sub "penyelidik pertanyaan tak terjawab" (1,5 dtk).
+- VIDEO PERKENALAN (wajib, disematkan/pinned di semua platform, sebelum video rebranding pertama): 30–40 dtk — siapa dia ("Aku Sang Penjaga. Lentera ini menerangi pertanyaan yang tak pernah dijawab…"), liontin "?" = mesin waktu yang membawanya ke setiap kasus, ajakan jadi "Penjaga Lentera".
+- Suara harus cocok dengan sosoknya: tenang, dalam, berwibawa, sedikit misterius. Cek suara Neno: kalau tidak cocok dengan sosok pria berlentera, laporkan ke pemilik dengan contoh alternatif (keputusan pemilik — jangan ganti sendiri).
+- Kebijakan: dia jelas tokoh animasi/fiksi (bukan menyamar manusia nyata) — aman; cek fakta tetap wajib.
