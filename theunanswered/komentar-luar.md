@@ -3,6 +3,19 @@
 Aturan: maks 5/platform/sesi, 10/platform/hari, 35 total/hari. Jangan 2x di video sama; maks 2x/minggu per kreator.
 Status: DRAF = menunggu "oke" pemilik; POSTED = sudah terposting.
 
+## 2026-12-26 (sesi 16.37, jalan ~17.40 WIB) — DRAF
+Catatan: TikTok minta captcha saat buka tag → TikTok dilewati hari ini. Threads: tak ada post horor/misteri ≤48 jam yang sedang naik.
+| # | Platform | Kreator | Link | Teks | Status |
+|---|---|---|---|---|---|
+| 1 | YouTube | Gue Punya Cerita | https://www.youtube.com/watch?v=T_YUzfDZ8UI | Detail anak-anak yang lari muterin pohon tanpa suara sama sekali itu yang paling dingin, apalagi pas ketahuan tiga anak itu dikubur persis di bawah pohon yang sama. Pesan Ryu soal "jangan disimpan sendiri" kena banget, coba dari awal dia cerita, mungkin kakaknya nggak masuk kamar sendirian. | DRAF |
+| 2 | YouTube | SANG EXPLORE | https://www.youtube.com/watch?v=wM-x-w_vJ3s | Yang bikin penasaran justru palu yang siang tadi posisinya di sana tapi malamnya pindah, plus bercak basah yang baunya wangi, bukan anyir. Ditunggu part uji nyali di ruangan yang pintunya dulu gerak sendiri itu, Bang. | DRAF |
+| 3 | YouTube | illo bercerita | https://www.youtube.com/watch?v=NRZVu3VVAX8 | Detail rumah panggung kayu ulin, tikar purun sama iwak karing bikin suasana Kalimantan Selatan 90-annya kerasa banget. Yang bikin mikir, kalau sumpahnya "tiap 10 tahun" ngikutin darah Abah Juri, berarti Nini Ranti yang bukan sedarah harusnya aman ya? | DRAF |
+| 4 | Instagram | @lorongkelabu | https://www.instagram.com/p/DhVHxsJBehO/ | Aturan "kalau dia buka kelopak matamu, jangan bergerak" itu kejam banget, napas bisa ditahan tapi detak jantung nggak. Penasaran, yang dicek itu cuma sudah tidur atau belum, atau dia lagi nyari satu orang tertentu di desa itu? | DRAF |
+| 5 | Instagram | @malammharii1 | https://www.instagram.com/p/DhXhvw3T3ap/ | Satu tarikan haus, dua minta ditemani, tiga jangan datang. Yang bikin merinding, dari kamar sebelah kita nggak pernah tahu tangan yang narik tali itu beneran tangan Nenek atau bukan. | DRAF |
+| 6 | Instagram | @lorongsunyi.files | https://www.instagram.com/p/DhYHFs8havh/ | Pas banget dikaitin sama lampor: di cerita orang tua Jawa, lampor dipercaya nggak bisa jongkok, makanya dulu warga milih tidur di lantai atau di bawah dipan sambil mukul kentongan pas angin kencang datang. Di kampung kalian dulu ada kebiasaan begitu juga? | DRAF |
+| 7 | Instagram | @jam3pagihorror.id | https://www.instagram.com/p/DhZjWG0sGrm/ | Bagian "nggak pernah kulakan" tapi tiap subuh keliling makam bawa ember itu langsung bikin curiga. Mawar merah di makam pojok bawah kamboja itu kayaknya bukan buat dijual ulang, Yu Tinah. | DRAF |
+| 8 | Instagram | @sirohigh | https://www.instagram.com/p/DhVPHkNSp6R/ | Tangga yang tiba-tiba nambah satu itu serem justru karena sederhana, orang jarang ngitung tangga rumah sendiri. Kalau hitungannya sampai sembilan, anak tangga terakhir itu kita injak atau malah lagi nungguin kita? | DRAF |
+
 ## 2026-12-23 (sesi 20.37 tgl 22 yang telat jalan, ~10.52 WIB) — DRAF
 | # | Platform | Kreator | Link | Teks | Status |
 |---|---|---|---|---|---|
