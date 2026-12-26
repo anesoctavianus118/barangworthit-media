@@ -1,3 +1,5 @@
+## 🧍 MASCOT v3 + FIGURAN (pemilik 26 Des): Sang Penjaga BERTUBUH MANUSIA utuh (proporsi manusia: bahu, lengan, tangan bersarung, kaki, sepatu, mantel sampai lutut) — acuan acuan/sang-penjaga-tubuh-manusia-v3.png. SEMUA karakter lain di video = SILUET MANUSIA hitam (tanpa wajah) dengan rim light tipis amber, bayangan di tanah.
+
 ## 🎬 VIDEO PANJANG (pemilik 26 Des): #1 "5 Tempat Paling Angker di Indonesia" dikerjakan mulai SENIN 28 Des malam setelah reset (bersama aset mascot), tayang Kamis 31 Des malam (malam Jumat + malam tahun baru). #2 tayang Minggu 3 Jan (topik: kapal hilang/Van der Wijck atau Zodiac lengkap). 8–12 mnt, Sang Penjaga pemandu bab, pakai ulang bahan Shorts.
 
 ## 🆕 FORMAT UJI "SEJARAH KELAM NUSANTARA" (acuan pemilik 26 Des: tiktok @plmadafaka ORP Piorun — 32K likes, berlabel AI): karakter 3D karikatur ekspresif (alat video AI gratis), teks besar putih + kata kunci merah sebagai penggerak cerita, musik epik + SFX cuaca, kisah dramatis/heroik/tragis Indonesia (Van der Wijck, kapal hantu, pertempuran laut). Saat pemilik unggah dari HP: sarankan lagu tren dari pustaka TikTok di caption. Label AI tidak mematikan jangkauan.

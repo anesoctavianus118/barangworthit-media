@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1350" viewBox="0 0 1080 1350">
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#06161a"/><stop offset=".7" stop-color="#0d2a2e"/><stop offset="1" stop-color="#071214"/></linearGradient>
+<radialGradient id="flame" cx=".5" cy=".6" r=".7"><stop offset="0" stop-color="#ffe9b0"/><stop offset=".45" stop-color="#ffb24a"/><stop offset="1" stop-color="#b9561c"/></radialGradient>
+<radialGradient id="glow" cx="560" cy="300" r="520" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#ffc46b" stop-opacity=".45"/><stop offset=".45" stop-color="#e8933a" stop-opacity=".12"/><stop offset="1" stop-color="#e8933a" stop-opacity="0"/></radialGradient>
+<linearGradient id="coat" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0e1219"/><stop offset=".45" stop-color="#2a1f1a"/><stop offset="1" stop-color="#0c1016"/></linearGradient>
+<filter id="blur"><feGaussianBlur stdDeviation="22"/></filter>
+<filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="7"/><feColorMatrix values="0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .09 0"/></filter>
+</defs>
+<rect width="1080" height="1350" fill="url(#sky)"/>
+<!-- jalan kampung & rumah -->
+<path d="M0,820 L120,760 L220,820 Z M760,800 L880,730 L1000,800 Z" fill="#0a1c20"/>
+<rect x="20" y="820" width="200" height="200" fill="#0a1c20"/><rect x="770" y="800" width="220" height="220" fill="#0a1c20"/>
+<rect x="150" y="880" width="34" height="46" fill="#e8a04a" opacity=".55"/>
+<rect y="1020" width="1080" height="330" fill="#071214"/>
+<rect y="960" width="1080" height="140" fill="#9fc7c2" opacity=".07" filter="url(#blur)"/>
+<g transform="translate(170,820) scale(3.3)" opacity="0.95">
+<ellipse cx="0" cy="7" rx="6.2" ry="7.4" fill="#05080b"/>
+<path d="M-4,13 h8 l1,4 h-10z" fill="#05080b"/>
+<path d="M-10,18 Q0,15 10,18 L12,55 Q0,58 -12,55Z" fill="#05080b"/>
+<path d="M-9,22 Q-15,40 -13,55" stroke="#05080b" stroke-width="5.5" stroke-linecap="round" fill="none"/>
+<path d="M9,22 Q15,40 13,55" stroke="#05080b" stroke-width="5.5" stroke-linecap="round" fill="none"/>
+<path d="M-6,55 L-8,99 M6,55 L8,99" stroke="#05080b" stroke-width="7" stroke-linecap="round"/>
+<path d="M-10,18 Q0,15 10,18" stroke="#ffc46b" stroke-width="1" fill="none" opacity=".6"/>
+<ellipse cx="0" cy="100" rx="16" ry="2.5" fill="#000" opacity=".5"/></g><g transform="translate(255,840) scale(3.0)" opacity="0.9">
+<ellipse cx="0" cy="7" rx="6.2" ry="7.4" fill="#05080b"/>
+<path d="M-4,13 h8 l1,4 h-10z" fill="#05080b"/>
+<path d="M-10,18 Q0,15 10,18 L12,55 Q0,58 -12,55Z" fill="#05080b"/>
+<path d="M-9,22 Q-22,35 -28,30" stroke="#05080b" stroke-width="5.5" stroke-linecap="round" fill="none"/>
+<path d="M9,22 Q15,40 13,55" stroke="#05080b" stroke-width="5.5" stroke-linecap="round" fill="none"/>
+<path d="M-6,55 L-8,99 M6,55 L8,99" stroke="#05080b" stroke-width="7" stroke-linecap="round"/>
+<path d="M-10,18 Q0,15 10,18" stroke="#ffc46b" stroke-width="1" fill="none" opacity=".6"/>
+<ellipse cx="0" cy="100" rx="16" ry="2.5" fill="#000" opacity=".5"/></g><g transform="translate(900,840) scale(2.9)" opacity="0.85">
+<ellipse cx="0" cy="7" rx="6.2" ry="7.4" fill="#05080b"/>
+<path d="M-4,13 h8 l1,4 h-10z" fill="#05080b"/>
+<path d="M-10,18 Q0,15 10,18 L12,55 Q0,58 -12,55Z" fill="#05080b"/>
+<path d="M-9,22 Q-15,40 -13,55" stroke="#05080b" stroke-width="5.5" stroke-linecap="round" fill="none"/>
+<path d="M9,22 Q15,40 13,55" stroke="#05080b" stroke-width="5.5" stroke-linecap="round" fill="none"/>
+<path d="M-6,55 L-8,99 M6,55 L8,99" stroke="#05080b" stroke-width="7" stroke-linecap="round"/>
+<path d="M-10,18 Q0,15 10,18" stroke="#ffc46b" stroke-width="1" fill="none" opacity=".6"/>
+<ellipse cx="0" cy="100" rx="16" ry="2.5" fill="#000" opacity=".5"/></g>
+<rect width="1080" height="1350" fill="url(#glow)"/>
+<!-- bayangan tanah -->
+<ellipse cx="560" cy="1268" rx="170" ry="20" fill="#000" opacity=".55"/>
+<!-- kaki & sepatu -->
+<path d="M512,1000 L502,1250 M608,1000 L622,1250" stroke="#141019" stroke-width="44" stroke-linecap="round"/>
+<path d="M468,1258 q34,-26 62,-6 v14 h-62z M598,1258 q34,-26 62,-6 v14 h-62z" fill="#0b0809"/>
+<!-- mantel panjang sampai lutut -->
+<path d="M410,1060 L435,640 Q445,560 505,540 L615,540 Q675,560 685,640 L710,1060 Q560,1085 410,1060Z" fill="url(#coat)"/>
+<path d="M435,640 Q445,560 505,540" stroke="#ffc46b" stroke-width="4" fill="none" opacity=".7"/>
+<path d="M522,540 L560,640 L598,540Z" fill="#cfc6b8"/>
+<path d="M552,556 h16 l5,110 l-13,18 l-13,-18z" fill="#111"/>
+<path d="M498,560 L560,760 L622,560 L630,1070 L490,1070Z" fill="#17120f"/>
+<g fill="#7a5a32"><circle cx="560" cy="790" r="5"/><circle cx="560" cy="840" r="5"/><circle cx="560" cy="890" r="5"/><circle cx="560" cy="940" r="5"/><circle cx="560" cy="990" r="5"/></g>
+<path d="M520,575 Q560,700 600,575" stroke="#a07a3c" stroke-width="2.5" fill="none"/>
+<circle cx="560" cy="708" r="15" fill="#2a1f14" stroke="#c9a05a" stroke-width="3"/>
+<text x="560" y="718" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="26" fill="#f2c230">?</text>
+<!-- syal -->
+<path d="M465,545 Q480,640 452,880 L486,888 Q504,700 514,552Z" fill="#8f2a24"/>
+<path d="M655,545 Q690,600 790,585 Q730,640 655,620Z" fill="#a8302a"/>
+<!-- bordir logo dada kiri -->
+<g transform="translate(460,680) rotate(3)"><text x="0" y="0" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="44" fill="#c99a2a">?</text>
+<text x="0" y="20" text-anchor="middle" font-family="Georgia,serif" font-size="9" fill="#b8ad98" letter-spacing="1.5" opacity=".85">THE</text><text x="0" y="31" text-anchor="middle" font-family="Georgia,serif" font-size="9" fill="#b8ad98" letter-spacing="1" opacity=".85">UNANSWERED</text></g>
+<!-- lengan kiri turun memegang buku -->
+<path d="M440,600 Q395,760 420,880" stroke="#141019" stroke-width="56" stroke-linecap="round" fill="none"/>
+<path d="M440,600 Q395,760 420,880" stroke="#ffc46b" stroke-width="3" fill="none" opacity=".45" transform="translate(-24,0)"/>
+<rect x="372" y="870" width="70" height="92" rx="5" fill="#2b1d14" stroke="#c9a05a" stroke-width="3" transform="rotate(-8 410 915)"/>
+<text x="408" y="930" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="34" fill="#c99a2a" transform="rotate(-8 410 915)">?</text>
+<ellipse cx="420" cy="884" rx="22" ry="17" fill="#120d0b"/>
+<!-- lengan kanan menekuk, jari "ssst" -->
+<path d="M680,600 Q735,760 650,720 L600,560" stroke="#141019" stroke-width="56" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<g transform="translate(560,560) scale(0.95)">
+<circle cx="0" cy="-330" r="26" fill="none" stroke="#2a211c" stroke-width="11"/>
+<path d="M-38,-300 h76 l10,22 h-96z" fill="#2a211c"/>
+<path d="M-95,-250 Q0,-300 95,-250 L110,-232 H-110Z" fill="#231b17"/>
+<rect x="-80" y="-232" width="160" height="16" fill="#1c1612"/>
+<path d="M-78,-216 L-70,-40 H70 L78,-216Z" fill="url(#flame)"/>
+<path d="M-78,-216 L-70,-40 H70 L78,-216Z" fill="none" stroke="#1c1612" stroke-width="12"/>
+<line x1="-26" y1="-216" x2="-24" y2="-40" stroke="#1c1612" stroke-width="7"/><line x1="26" y1="-216" x2="24" y2="-40" stroke="#1c1612" stroke-width="7"/>
+<path d="M-74,-200 L74,-56 M74,-200 L-74,-56" stroke="#3a2a1e" stroke-width="5" opacity=".7"/>
+<path d="M0,-170 C30,-130 26,-92 0,-70 C-26,-92 -30,-130 0,-170Z" fill="#fff1c8"/>
+<rect x="-86" y="-40" width="172" height="18" fill="#1c1612"/>
+<path d="M-34,-22 h68 l-8,26 h-52z" fill="#120e0c"/></g>
+<path d="M580,520 q30,-14 46,8 q8,30 -22,38 q-30,-4 -24,-46z" fill="#120d0b"/>
+<rect x="572" y="405" width="18" height="125" rx="9" fill="#120d0b" stroke="#ffc46b" stroke-width="1.5" stroke-opacity=".6"/>
+<g transform="translate(720,330) rotate(-8)"><text font-family="Georgia,serif" font-style="italic" font-size="64" fill="#e9dcc0" opacity=".92">sssttt…</text><path d="M-20,18 q60,16 230,5" stroke="#b5302a" stroke-width="3" fill="none"/></g>
+<rect width="1080" height="1350" filter="url(#grain)"/>
+<text x="1040" y="80" text-anchor="end" font-family="Georgia,serif" font-weight="bold" font-size="56" fill="#f2c230" opacity=".85">?</text>
+</svg>
