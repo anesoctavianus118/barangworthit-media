@@ -1,3 +1,5 @@
+## 📉 HASIL UJI TIKTOK (27 Des 10.25, screenshot pemilik): Kamar 308 diunggah dari HP = 123 views (~23 jam); video via Buffer = 121–229 views. KESIMPULAN: cara unggah BUKAN penyebab; TikTok memberi ±120–230 penonton awal, tapi retensi/share kurang → perbaiki kualitas (rebranding). Profil: 3 pengikut, 40 suka. TikTok menyarankan Photo Mode → uji 1 carousel foto "5 Tempat Paling Angker" setelah reset (pemilik unggah dari HP).
+
 ## 🎞️ KOMPILASI MINGGU 3 JAN (pemilik 26 Des: "tidak masalah, untuk awal itu yang ada"): tugas kompilasi otomatis TETAP JALAN — boleh memakai Shorts lama yang sudah ada (pengecualian dari STOP rebranding), TAPI jangan masukkan Benteng Pendem (mascot kasar). Pilih yang terbaik: Lawang Sewu, Kamar 308, Pasar Setan Lawu, Pontianak, Roanoke. Beri pembuka/penghubung baru.
 
 ## 🎙️ UJI SUARA SENIN (pemilik 26 Des): rekam 1 kalimat uji sama di ElevenLabs, Fish Audio, Cartesia, Google AI Studio (pria muda ±25 th, tenang-tegang, Indonesia) → kirim sampel ke pemilik, pemilik pilih. Syarat: boleh komersial (cek lisensi), beda dari suara TTS umum (hindari CapCut/TTSMaker). Pakai elipsis untuk jeda; latar dengung rendah + reverb tipis; tanpa bisik.
