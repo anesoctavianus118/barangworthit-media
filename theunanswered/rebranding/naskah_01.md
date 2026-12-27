@@ -33,3 +33,5 @@ A = tabel di atas. B = kalimat sama, tapi SP sudah berdiri di depan pintu 308 se
 ## Kalimat uji suara (sama untuk semua kandidat)
 "Kamar hotel ini dikosongkan… untuk seorang ratu. Aku Sang Penjaga. Kalau malam ini pintunya terbuka… kamu masuk, atau kabur?"
 Kandidat AI Studio: Enceladus, Iapetus, Algieba, Orus. Per 28 Des 00.15 komputer desktop-84h1ne6 BELUM login Google di browser bawaan (login ada di desktop-8bvvs37).
+Update 28 Des 00.17: login Google AI Studio di desktop-84h1ne6 SUDAH ADA (browser bawaan). Belum ada sampel terekam; dijeda karena sisa kuota mingguan <6% → lanjut setelah reset 21.00. Pemilih suara kini berisi 2.000+ suara (filter bahasa tidak menampilkan Indonesia; pakai kotak "Search voices" untuk nama kandidat).
+Gaya uji: "Pria muda Indonesia sekitar 25 tahun, narator misteri. Suara tenang dan rendah tapi terasa tegang, artikulasi jelas, logat Indonesia netral. Tempo sedang, jeda dramatis di tanda elipsis. Suara normal, jangan berbisik."
