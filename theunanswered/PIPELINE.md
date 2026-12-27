@@ -1,3 +1,12 @@
+## 📈 PELAJARAN RETENSI (ringkasan video DecodingYT dari pemilik, 27 Des) — WAJIB:
+1. VISUAL PER KALIMAT: naskah ditulis 2 kolom (kalimat | yang terlihat di layar). Tiap kalimat punya gambar yang berubah/bergerak; tidak ada kalimat tanpa visual.
+2. JANGAN BERHENTI MENJELASKAN: narasi tidak boleh "jeda kuliah" (penjelasan panjang tanpa kejadian) — di contoh, grafik retensi turun tepat di bagian itu. Penjelasan dipecah jadi kejadian/bukti visual.
+3. AKHIRI SAAT CERITA SELESAI: penutup brand dipadatkan ≤3 dtk (kalimat penutup + logo sekaligus; animasi Sang Penjaga berjalan bersamaan, bukan setelahnya). Tanpa ekor panjang.
+4. UJI PEMBUKA (A/B): topik serupa, 2–3 cara membuka berbeda → bandingkan "ditonton vs digeser" & detik penonton pergi (grafik retensi YouTube Studio). Simpan hasil di data/uji_hook.md.
+5. BANDINGKAN VIDEO MIRIP: bedah perbedaan pembuka, topik, penyuntingan — jangan simpulkan satu gaya pasti berhasil.
+6. UKUR KETERHUBUNGAN: komentar & jumlah dibagikan per video dicatat; topik yang banyak dibagikan = diperbanyak.
+7. TOPIK TERVALIDASI: utamakan topik yang SUDAH terbukti ramai (video kita yang tertinggi: Lawang Sewu, Kamar 308, Roanoke, Lawu; atau topik yang sedang ramai di kreator lain) — "posting yang kita tahu akan disukai".
+
 ## 🎯 KELUAR DARI "1K VIEW JAIL" (27 Des, acuan video DecodingYT): bukan posting lebih banyak tapi PERUBAHAN BERARTI — (1) penyajian baru (rebranding visual realistis & gerak), (2) PERSEMPIT TEMA: fokus "misteri & tempat angker INDONESIA" (±90%), topik luar negeri ditunda sampai channel dikenal, (3) beri kelompok penonton uji alasan jelas menonton: hook detik 0 + sampul "Tempat, Tahun. Pertanyaan?". Pantau di YouTube Studio: "Ditonton vs digeser" & rata-rata durasi tonton tiap video.
 
 ## 🧭 PELAJARAN @asalpahlawan (27 Des; 5 video → 5.402 pengikut, top 614rb): topik YANG SUDAH DIKENAL + sisi yang belum diketahui; RUMUS SAMPUL "Tempat, Tahun. + pertanyaan mengejutkan?" (2 baris besar, seragam); rasa bangga/kedekatan lokal → dibagikan; visual 3D sinematik berwajah ekspresif; sedikit video tapi kuat. Terapkan di rebranding: setiap sampul & judul pakai rumus ini (mis. "Lawang Sewu, 1904. Kenapa disebut seribu pintu?").
