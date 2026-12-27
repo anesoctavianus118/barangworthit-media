@@ -78,3 +78,5 @@ PRIORITAS PEMBUNUHAN BERANTAI (pilihan Claude 25 Des, berdasarkan potensi views)
 
 
 ## IDE MASA DEPAN: LIVE game interaktif (acuan @kalpafisherman, 27 Des — game memancing 3D, gift = aksi, 522 penonton). Versi kita: "Mansion Angker"/Sang Penjaga menyalakan lentera per gift. Syarat: TikTok ≥1.000 pengikut, PC siaran 24 jam, kuota besar. Mulai setelah TikTok tumbuh.
+
+## IDE LIVE UTAMA (pemilik 27 Des, acuan LIVE @pisaangbakar — tiap komentar dibahas): "SANG PENJAGA MENJAWAB" — penonton komentar tempat/pertanyaan misteri → Sang Penjaga sebut nama penonton & bahas (fakta + legenda "konon" + pertanyaan balik), api lentera berdenyut saat bicara; latar ruang kerja realistis (meja, peta Indonesia, buku "?"); gift = efek (lentera terang, liontin berputar). Syarat: TikTok ≥1.000 pengikut, PC rumah menyala, pembaca komentar + AI jawaban (API berbayar terpisah — keputusan pemilik) + TTS suara Sang Penjaga + OBS; filter komentar kasar/berbahaya; tanpa cerita sadis.
