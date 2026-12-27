@@ -84,3 +84,9 @@ Total kombinasi 10 pembuka × 10 penutup = 100 varian (belum termasuk aksi tenga
 - Suara harus cocok dengan sosoknya: tenang, dalam, berwibawa, sedikit misterius. Cek suara Neno: kalau tidak cocok dengan sosok pria berlentera, laporkan ke pemilik dengan contoh alternatif (keputusan pemilik — jangan ganti sendiri).
 - Kebijakan: dia jelas tokoh animasi/fiksi (bukan menyamar manusia nyata) — aman; cek fakta tetap wajib.
 - PROFIL SANG PENJAGA (pemilik 26 Des): lahir 11 Oktober 2001 (±25 tahun). Suara Neno DITOLAK (terlalu tua). Cari suara pria muda ±25 th: tenang, rendah, tapi terasa tegang/misterius. Senin: rekam 1 kalimat uji yang sama dengan 4 kandidat suara Google AI Studio (mis. Enceladus — berdesah/tegang, Iapetus — jernih, Algieba — halus, Orus — tegas; cek daftar terbaru di AI Studio), kirim ke pemilik untuk dipilih. Pemilik yang memutuskan; setelah dipilih, satu suara itu saja untuk semua video.
+
+12. REVISI PEMBUKA (pemilik 27 Des — pembuka mascot di detik 0 bikin orang pergi):
+- Detik 0–2 = MILIK CERITA, bukan mascot: gambar paling mengejutkan dari kasus (mis. pintu 308 bercahaya hijau) + kalimat hook + teks besar "Tempat, Tahun. Pertanyaan?". Tidak ada logo, kartu nama, atau animasi perkenalan di detik ini.
+- Sang Penjaga masuk SETELAH hook (±2–4 dtk), sudah berada di dalam adegan cerita; 10 gaya pembuka (poin 10) dipakai sebagai cara ia MUNCUL di adegan, dipadatkan ≤1 dtk, dan tidak menghentikan narasi.
+- Kartu nama "SANG PENJAGA" hanya teks kecil yang muncul bersamaan ia tampil (tanpa jeda).
+- Uji A/B minggu pertama: (A) cerita dulu → mascot di detik 3; (B) mascot sudah ada di adegan hook sejak detik 0 (memegang bukti). Bandingkan "ditonton vs digeser". Pemenang jadi standar.
