@@ -1,3 +1,5 @@
+## ▶️ STATUS 28 Des 00.15: naskah final video rebranding #1 (Kamar 308) + cek fakta SELESAI di rebranding/naskah_01.md — pakai itu, bukan narasi di storyboard_01.md. BERIKUTNYA: uji 4 suara (butuh login Google AI Studio) → pemilik pilih → aset SP & latar → render → kirim ke pemilik. STOP posting tetap berlaku.
+
 ## 📈 PELAJARAN RETENSI (ringkasan video DecodingYT dari pemilik, 27 Des) — WAJIB:
 1. VISUAL PER KALIMAT: naskah ditulis 2 kolom (kalimat | yang terlihat di layar). Tiap kalimat punya gambar yang berubah/bergerak; tidak ada kalimat tanpa visual.
 2. JANGAN BERHENTI MENJELASKAN: narasi tidak boleh "jeda kuliah" (penjelasan panjang tanpa kejadian) — di contoh, grafik retensi turun tepat di bagian itu. Penjelasan dipecah jadi kejadian/bukti visual.

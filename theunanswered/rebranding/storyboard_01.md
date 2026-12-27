@@ -1,4 +1,5 @@
 # Storyboard Rebranding #1 — "Kamar yang Tidak Disewakan" (Kamar 308) · Short ±45 dtk · 30 fps
+> ⚠️ Narasi & pembuka di file ini sudah diganti: pakai naskah_01.md.
 Alasan: topik lokal yang terbukti paling laku. Narasi = suara Sang Penjaga (orang pertama). Gerak lambat & halus di semua shot.
 
 | # | Waktu | Visual (frame demi frame) | Kamera/gerak | Narasi | SFX |
