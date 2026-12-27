@@ -1,3 +1,5 @@
+## 🧪 KAMAR 308 = CONTOH, BUKAN UNTUK DIUPLOAD (pemilik 28 Des 00.18): video rebranding #1 hanya contoh animasi yang sudah di-upgrade. "Oke" pemilik atas gambar/videonya = setuju GAYANYA, bukan izin tayang. Jangan posting ke platform mana pun kecuali pemilik jelas menyuruh upload.
+
 ## 🖼️ GAMBAR DIAM DULU (pemilik 28 Des 00.18, hemat kuota) — WAJIB: sebelum membuat/merender video apa pun, kirim GAMBAR DIAM sampulnya dulu ke pemilik (SendUserFile, 1 gambar 1080x1920), lalu BERHENTI sampai pemilik bilang "oke". Revisi dilakukan di gambar diam, bukan di video. Dilarang animasi/render/mix sebelum disetujui. Untuk #1: sampul "Pelabuhan Ratu, 1962. Kenapa kamar ini dikosongkan?" (pintu 308, cahaya hijau dari celah bawah; lihat rebranding/naskah_01.md).
 
 ## ▶️ STATUS 28 Des 00.15: naskah final video rebranding #1 (Kamar 308) + cek fakta SELESAI di rebranding/naskah_01.md — pakai itu, bukan narasi di storyboard_01.md. BERIKUTNYA: uji 4 suara (butuh login Google AI Studio) → pemilik pilih → aset SP & latar → render → kirim ke pemilik. STOP posting tetap berlaku.
