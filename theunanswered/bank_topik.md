@@ -75,3 +75,6 @@ PRIORITAS PEMBUNUHAN BERANTAI (pilihan Claude 25 Des, berdasarkan potensi views)
 2. Golden State Killer — terungkap 2018 lewat situs silsilah DNA, 40+ tahun kemudian. Twist teknologi.
 3. Jack the Ripper — paling terkenal sedunia; angle: surat "From Hell" & ratusan tersangka.
 4. BTK — tertangkap karena satu disket yang ia kirim sendiri.
+
+
+## IDE MASA DEPAN: LIVE game interaktif (acuan @kalpafisherman, 27 Des — game memancing 3D, gift = aksi, 522 penonton). Versi kita: "Mansion Angker"/Sang Penjaga menyalakan lentera per gift. Syarat: TikTok ≥1.000 pengikut, PC siaran 24 jam, kuota besar. Mulai setelah TikTok tumbuh.
