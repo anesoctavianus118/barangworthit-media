@@ -90,3 +90,12 @@ Total kombinasi 10 pembuka × 10 penutup = 100 varian (belum termasuk aksi tenga
 - Sang Penjaga masuk SETELAH hook (±2–4 dtk), sudah berada di dalam adegan cerita; 10 gaya pembuka (poin 10) dipakai sebagai cara ia MUNCUL di adegan, dipadatkan ≤1 dtk, dan tidak menghentikan narasi.
 - Kartu nama "SANG PENJAGA" hanya teks kecil yang muncul bersamaan ia tampil (tanpa jeda).
 - Uji A/B minggu pertama: (A) cerita dulu → mascot di detik 3; (B) mascot sudah ada di adegan hook sejak detik 0 (memegang bukti). Bandingkan "ditonton vs digeser". Pemenang jadi standar.
+
+13. WATERMARK LOGO BERGERAK (pemilik 27 Des; acuan gerak: logo "Kabar Musik" — lencana bulat, huruf meliuk, bergoyang halus "line-boil" terus-menerus). JANGAN tiru desain mereka, hanya gaya geraknya.
+Desain kita: lencana bulat gelap tipis (diameter ±110 px di video 1080, pojok kanan atas di luar zona UI). Di tengah "?" kuning tebal (#f2c230) dengan titik "?" berupa NYALA API kecil; teks "THE UNANSWERED" melingkar mengikuti tepi lencana (krem).
+Gerak (loop 2 dtk, halus, tidak mengganggu):
+- Line-boil: kontur "?" & huruf melingkar bergoyang halus 3 varian per detik (efek gambar tangan hidup).
+- Titik "?" = api yang berkedip/berdenyut lembut (glow amber).
+- Teks melingkar berputar sangat pelan (1 putaran / 20 dtk).
+- Saat api lentera Sang Penjaga menyala atau padam, logo ikut berkedip sekali (sinkron).
+Opasitas 70%; render sebagai video alpha (MOV/WEBM) sekali, dipakai di semua video. Dibuat Senin malam bersama aset rebranding.
