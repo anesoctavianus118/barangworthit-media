@@ -41,3 +41,6 @@ Selain itu setiap video misteri biasa ditambah keranjang kuning dengan produk ya
 
 ## Acuan gaya baru (pemilik 29 Des 06.22)
 - Video YouTube "Black Raven – A Dark 2.5D Third-Person Slasher" (PowerNana): gaya gothic pixel art, sprite 2D di lingkungan 3D (HD-2D), gelap, cahaya api, folklore. Pemilik: gaya realistis bikin orang malas menonton → pindah ke gaya ini. Uji lokal: tools/pixel_25d.py; versi final dibuat langsung di Flow dengan prompt "gothic pixel art, HD-2D, dark folklore".
+
+## LIVE gift — revisi pemilik 29 Des 06.25
+- Cerita SINGKAT (penonton malas dengar panjang). Mawar ≤7 dtk (1 fakta), Donat ≤15 dtk, Topi ≤20 dtk (horor + sebut nama), gift besar minimal PAUS atau GALAXY ≤40 dtk (Arsip Rahasia + nama pengirim masuk video berikutnya). Komentar biasa: sapa nama saja.
