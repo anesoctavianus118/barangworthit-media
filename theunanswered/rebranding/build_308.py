@@ -18,20 +18,21 @@ CRIM = '/usr/share/fonts/truetype/google-fonts/ofl/crimsontext/CrimsonText-SemiB
 GOLD = (242, 194, 48)
 
 LINES = [
-    ("Kamar hotel ini dikosongkan… untuk seorang ratu.", 'v_pintu_308|s_pintu_308', 'push', False),
-    ("Aku Sang Penjaga. Ini kamar 308, Pelabuhan Ratu.", 'sp_koridor_ssst_buku', 'push', True),
-    ("Hotelnya mulai dibangun 1962, atas prakarsa Presiden Sukarno.", 's_hotel_tebing', 'up', False),
-    ("Menurut cerita pihak hotel, Sukarno menerima pesan saat berdoa.", 's_pria_pantai', 'push', False),
-    ("Hotelnya boleh berdiri… asal satu kamar disisakan.", 'v_jendela_hijau|s_jendela_hijau', 'push', False),
-    ("Lihat ini. Ada lemari kaca di dalam.", 'sp_kaca_pembesar_lemari', 'push', True),
-    ("Isinya gaun dan kebaya, bernuansa hijau keemasan.", 'sp_kaca_pembesar_lemari@kebaya', 'left', False),
-    ("Lalu bunga, buah… dan alat rias dari pengunjung.", 's_sesaji_meja', 'push', False),
-    ("Warga percaya, pemiliknya Nyi Roro Kidul, Ratu Laut Selatan.", 's_cermin_wanita', 'push', False),
-    ("Tahun 2012, beredar kabar kamar ini mau dibongkar.", 's_koran_tua', 'down', False),
-    ("Tapi kamarnya bertahan.", 's_pintu_308', 'pull', False),
-    ("Kalau malam ini pintunya terbuka… kamu masuk, atau kabur?", 'sp_koridor_308', 'push', True),
-    ("Ada pertanyaan… yang memang tidak pernah dijawab. Ini The Unanswered.", 'v_ssst|sp_ssst', 'pendant', True),
+    ('Di hotel ini, ada satu kamar yang konon sengaja dikosongkan… untuk penghuni yang bukan manusia.', 'v_pintu_308|s_pintu_308', 'push', False),
+    ('Aku Sang Penjaga. Ini kamar 308, Samudra Beach Hotel, Pelabuhan Ratu.', 'sp_koridor_ssst_buku', 'push', True),
+    ('Menurut cerita pihak hotel, saat hotel ini mulai dibangun tahun 1962,', 's_hotel_tebing', 'up', False),
+    ('Presiden Sukarno menerima pesan ketika berdoa.', 's_pria_pantai', 'push', False),
+    ('Hotel boleh berdiri… asal satu kamar disisakan untuk penguasa laut selatan.', 'v_jendela_hijau|s_jendela_hijau', 'push', False),
+    ('Tapi yang bikin merinding… justru isinya.', 'sp_kaca_pembesar_lemari', 'push', True),
+    ('Lemari kaca berisi gaun dan kebaya bernuansa hijau, seolah menunggu pemiliknya pulang.', 'sp_kaca_pembesar_lemari@kebaya', 'left', False),
+    ('Pengunjung datang membawa bunga, buah, bahkan alat rias.', 's_sesaji_meja', 'push', False),
+    ('Warga percaya, pemilik kamar ini adalah Nyi Roro Kidul, Ratu Laut Selatan.', 's_cermin_wanita', 'push', False),
+    ('Tahun 2012, beredar kabar kamar ini akan dibongkar.', 's_koran_tua', 'down', False),
+    ('Tapi kamar itu tetap ada, sampai hari ini.', 's_pintu_308', 'pull', False),
+    ('Kalau tengah malam pintu 308 terbuka sendiri… kamu masuk, atau kabur?', 'sp_koridor_308', 'push', True),
+    ('Ada pertanyaan… yang memang tidak pernah dijawab. Ini The Unanswered.', 'v_ssst|sp_ssst', 'pendant', True),
 ]
+
 CROPS = {'kebaya': (0.0, 0.18, 0.55, 0.75)}  # x0,y0,x1,y1 (fraksi) untuk close-up
 
 
@@ -166,7 +167,7 @@ def main():
         im = load_still(base); stills.append(im); vids.append(vid)
         flames.append(flame_mask(cv2.imread(os.path.join(A, base.split('@')[0] + '.jpg'))))
     # teks
-    cover = text_img([("PELABUHAN RATU, 1962.", GOLD), ("KENAPA KAMAR INI", (255, 255, 255)), ("DIKOSONGKAN?", (255, 255, 255))], 112)
+    cover = text_img([("PELABUHAN RATU, 1962.", GOLD), ("KAMAR INI DISISAKAN", (255, 255, 255)), ("UNTUK SIAPA?", (255, 255, 255))], 112)
     subs = []
     for (t, _, _, _), (s, e) in zip(LINES, spans):
         ph = phrases(t); L = sum(len(p) for p in ph); cur = s
@@ -197,12 +198,20 @@ def main():
         u = (t - starts[k]) / max(0.1, ends[k] - starts[k]) if t < D + 0.2 else 1.0
         if vids[k] is not None:
             vfps = vids[k].get(cv2.CAP_PROP_FPS) or 24; vn = int(vids[k].get(cv2.CAP_PROP_FRAME_COUNT))
-            vids[k].set(cv2.CAP_PROP_POS_FRAMES, min(vn - 1, int((t - starts[k]) * vfps)))
+            voff = 2.4 if k == 0 else 0.0  # hook: mulai saat pintu terbuka & kabut hijau keluar
+            vids[k].set(cv2.CAP_PROP_POS_FRAMES, min(vn - 1, int((t - starts[k] + voff) * vfps)))
             ok, fr = vids[k].read()
             fr = cv2.resize(fr, (int(W * 1.12), int(H * 1.12)), interpolation=cv2.INTER_LANCZOS4)
             fr = warp(fr, min(u, 1.0), mode)
         else:
             fr = warp(stills[k], min(u, 1.0), mode)
+        # HOOK detik pertama: punch-zoom + kilat hijau
+        if t < 0.45:
+            pz = 1.0 + 0.22 * (1 - t / 0.45) ** 2
+            M = np.float32([[pz, 0, W / 2 * (1 - pz)], [0, pz, H / 2 * (1 - pz)]])
+            fr = cv2.warpAffine(fr, M, (W, H), flags=cv2.INTER_LINEAR)
+        if t < 0.12:
+            fr = cv2.addWeighted(fr, 1.0, np.full_like(fr, (120, 255, 150)), 0.35 * (1 - t / 0.12), 0)
         # crossfade 8 frame dari shot sebelumnya
         if k > 0 and t - starts[k] < 8 / FPS and vids[k - 1] is None:
             prev = warp(stills[k - 1], 1.0, LINES[k - 1][2]); a = (t - starts[k]) / (8 / FPS)
@@ -224,7 +233,9 @@ def main():
         fr = np.clip(fr.astype(np.int16) + gr[..., None], 0, 255).astype(np.uint8)
         # judul sampul 0–3 dtk
         if t < 3.2:
-            paste(fr, cover, 210, min(1.0, (3.2 - t) / 0.3))
+            cs = 1.0 + 0.1 * max(0.0, 1 - t / 0.18)  # teks 'dibanting' di frame pertama
+            cv_ = cover if cs == 1.0 else cv2.resize(cover, (int(cover.shape[1] * cs), int(cover.shape[0] * cs)))[:, int(cover.shape[1] * (cs - 1) / 2):int(cover.shape[1] * (cs - 1) / 2) + W]
+            paste(fr, cv_, 210 - (cv_.shape[0] - cover.shape[0]) / 2, min(1.0, (3.2 - t) / 0.3))
         # pertanyaan
         if k == 11 and u > 0.45: paste(fr, q, 300, min(1, (u - 0.45) / 0.15))
         # subtitle
@@ -247,6 +258,12 @@ def main():
     drone = 0.035 * (np.sin(2 * np.pi * 43 * tt) + 0.6 * np.sin(2 * np.pi * 64.5 * tt + 1) ) * (0.6 + 0.4 * np.sin(2 * np.pi * 0.07 * tt))
     trk += drone
     st = lambda i: spans[i][0]
+    # HOOK audio frame 0: sub-hit + dentum + pintu terbuka
+    hn = int(1.2 * 44100); th = np.arange(hn) / 44100
+    trk[:hn] += 0.55 * np.sin(2 * np.pi * (38 + 40 * np.exp(-th * 9)) * th) * np.exp(-th * 3.2)
+    trk[:2200] += np.random.default_rng(1).normal(0, 0.18, 2200) * np.linspace(1, 0, 2200)
+    S.place(trk, 'dentum_jauh', 0, gain=-8, fade=0.0)
+    S.place(trk, 'pintu_derit_buka', 0.05, gain=-13, fade=0.0)
     S.place(trk, 'ombak_laut', 0, gain=-24, fade=1.0, loop_to=TOT)
     S.place(trk, 'ombak_pantai', st(3) - 0.3, gain=-14, fade=0.5, loop_to=st(4) + 0.5)
     S.place(trk, 'langkah_dalam', st(1), gain=-18, fade=0.1)
