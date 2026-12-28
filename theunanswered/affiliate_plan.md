@@ -55,3 +55,13 @@ Selain itu setiap video misteri biasa ditambah keranjang kuning dengan produk ya
 | Money Gun | ditelan bumi, uang beterbangan, lalu naik kembali | ≤20 dtk |
 | Paus / Galaxy | masuk portal dimensi lain (live/live_portal.jpg), cerita dari sana, kembali membawa gulungan bercahaya | Arsip Rahasia ≤40 dtk + nama di video berikutnya |
 Produksi: image-to-video di Google Flow (Veo 3.1 Lite 720p, 10 kredit/klip) dari frame latar; kredit isi ulang ±16.50 WIB.
+### Tambahan (pemilik 06.42): SEMUA gift yang sering dikirim harus punya animasi. Latar memakai sedikit pixelate (blok 4 px).
+| Gift | Animasi |
+|---|---|
+| TikTok (logo) | api lentera berkedip berubah warna teal sesaat |
+| Hati jari / Heart / GG | api lentera membentuk hati lalu tanda "?" |
+| Es krim | hembusan kabut dingin, embun beku menempel di mantel |
+| Parfum | asap ungu berputar, siluet pengintip mundur ketakutan |
+| Corgi | anjing bayangan kecil berlari dan duduk di samping Sang Penjaga |
+| Singa / Universe | setara Galaxy: langit terbelah, versi paling megah |
+Daftar dicek ulang setelah 2–3 LIVE pertama: gift yang benar-benar sering masuk ditambah animasinya.
