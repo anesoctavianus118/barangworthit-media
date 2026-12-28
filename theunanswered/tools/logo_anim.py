@@ -181,13 +181,16 @@ class Watermark:
         if not hasattr(self, 'shadow'):
             sh = cv2.GaussianBlur(self.img[..., 3], (0, 0), 6).astype(np.float32) / 255
             self.shadow = np.clip(sh * 1.4, 0, 1)[..., None]
-        # panel gelap transparan supaya selalu terbaca
-        px, py = 18, 12
-        x0, y0, x1, y1 = x - px, y - py, x + w + px, y + h + py
-        ov = fr[y0:y1, x0:x1].copy()
-        cv2.rectangle(ov, (0, 0), (x1 - x0 - 1, y1 - y0 - 1), (12, 10, 6), -1)
-        cv2.rectangle(ov, (0, 0), (x1 - x0 - 1, y1 - y0 - 1), (48, 150, 200), 2, cv2.LINE_AA)
-        fr[y0:y1, x0:x1] = cv2.addWeighted(ov, 0.55 * alpha, fr[y0:y1, x0:x1], 1 - 0.55 * alpha, 0)
+        # bayangan lembut (tanpa kotak) supaya terbaca di gambar terang
+        if not hasattr(self, 'sh2'):
+            al = self.img[..., 3]
+            pad = 30
+            big = np.zeros((h + 2 * pad, w + 2 * pad), np.float32); big[pad:pad + h, pad:pad + w] = al / 255
+            big = np.maximum(cv2.GaussianBlur(big, (0, 0), 10) * 2.2, cv2.GaussianBlur(cv2.dilate(big, np.ones((5, 5))), (0, 0), 2.5))
+            self.sh2 = np.clip(big, 0, 1)[..., None]; self.pad = pad
+        pd = self.pad; y0, x0 = y - pd, x - pd
+        roi = fr[y0:y0 + h + 2 * pd, x0:x0 + w + 2 * pd].astype(np.float32)
+        fr[y0:y0 + h + 2 * pd, x0:x0 + w + 2 * pd] = (roi * (1 - 0.8 * alpha * self.sh2)).astype(np.uint8)
         add_glow(fr, self.qmask, x, y, (40, 140, 255), 0.9 * fl * alpha, 18)
         over(fr, self.img, x, y, alpha * (0.82 + 0.18 * fl))
 
