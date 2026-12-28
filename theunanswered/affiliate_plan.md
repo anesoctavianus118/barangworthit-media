@@ -32,3 +32,9 @@ Selain itu setiap video misteri biasa ditambah keranjang kuning dengan produk ya
 - Shorts harian (sama dengan TikTok) + video panjang (5 Tempat Paling Angker, Kamis 31 Des).
 - Syarat YPP: 1000 subscriber + 4000 jam tayang video panjang, atau 10 juta views Shorts dalam 90 hari.
 - Tiap upload: judul rasa penasaran, deskripsi dengan keterangan AI, tag, playlist.
+
+## Update pemilik 29 Des 06.18
+- Durasi video jadi ±30 detik (hemat kuota + penonton lebih sering nonton sampai habis).
+- LIVE sudah bisa (1000 pengikut). Konsep: Sang Penjaga BERGERAK/BERCERITA HANYA saat ada gift; makin besar gift makin dalam ceritanya. Yang cuma komentar → disapa. Otomatis lewat TikFinity (Actions & Events: gift tertentu → putar klip video di OBS). Tingkatan: Mawar → 1 fakta misteri singkat (±10 dtk); Donat → cerita lebih dalam (±30 dtk); Topi → cerita horor "khusus buat kamu" sebut nama pengirim (±60 dtk); gift besar → episode arsip rahasia 2–3 mnt + nama pengirim masuk video berikutnya. Siapkan bank klip per tingkat (acak tanpa ulang).
+- Video jualan murni: 1 video animasi singkat khusus produk affiliate (tanpa unsur horor) — tampilkan produk, harga, manfaat, ajakan ke keranjang kuning.
+- Masalah: Kamar 308 (28 Des) baru ±10 penonton.
