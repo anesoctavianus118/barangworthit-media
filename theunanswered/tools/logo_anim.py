@@ -178,6 +178,11 @@ class Watermark:
     def paste(self, fr, t, x=None, y=60, alpha=0.8):
         h, w = self.img.shape[:2]; x = W - w - 40 if x is None else x
         fl = flicker(t, 2)
+        if not hasattr(self, 'shadow'):
+            sh = cv2.GaussianBlur(self.img[..., 3], (0, 0), 6).astype(np.float32) / 255
+            self.shadow = np.clip(sh * 1.4, 0, 1)[..., None]
+        roi = fr[y:y + h, x:x + w].astype(np.float32)
+        fr[y:y + h, x:x + w] = (roi * (1 - 0.55 * alpha * self.shadow)).astype(np.uint8)
         add_glow(fr, self.qmask, x, y, (40, 140, 255), 0.55 * fl * alpha, 14)
         over(fr, self.img, x, y, alpha * (0.82 + 0.18 * fl))
 

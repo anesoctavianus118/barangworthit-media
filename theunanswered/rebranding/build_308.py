@@ -11,6 +11,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 A = os.path.join(HERE, 'aset_flow')
 sys.path.insert(0, os.path.join(HERE, '..', 'tools'))
 import sfx_lib as S
+from logo_anim import Watermark, EndCard
+WM = Watermark(230)
 
 W, H, FPS = 1080, 1920, 30
 ANTON = '/usr/share/fonts/truetype/google-fonts/ofl/anton/Anton-Regular.ttf'
@@ -241,12 +243,9 @@ def main():
         # subtitle
         for s, e, im in subs:
             if s <= t < e and t < D: paste(fr, im, 1390); break
-        # watermark (berkedip pelan seperti api)
+        # watermark logo bergerak ('?' berdenyut seperti api)
         if t < D:
-            al = 0.62 + 0.08 * np.sin(t * 5.3) * np.sin(t * 2.1)
-            bh, bw = badge.shape[:2]; roi = fr[60:60 + bh, W - bw - 50:W - 50].astype(np.float32)
-            a = badge[..., 3:4].astype(np.float32) / 255 * al
-            fr[60:60 + bh, W - bw - 50:W - 50] = (roi * (1 - a) + badge[..., :3] * a).astype(np.uint8)
+            WM.paste(fr, t, alpha=0.85)
         # kartu logo penutup
         if t >= D - 0.2:
             a = min(1, (t - D + 0.2) / 0.4); fr = (fr * (1 - a * 0.85)).astype(np.uint8); paste(fr, logo_card, 760, a)
