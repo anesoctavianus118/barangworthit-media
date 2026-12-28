@@ -38,3 +38,6 @@ Selain itu setiap video misteri biasa ditambah keranjang kuning dengan produk ya
 - LIVE sudah bisa (1000 pengikut). Konsep: Sang Penjaga BERGERAK/BERCERITA HANYA saat ada gift; makin besar gift makin dalam ceritanya. Yang cuma komentar → disapa. Otomatis lewat TikFinity (Actions & Events: gift tertentu → putar klip video di OBS). Tingkatan: Mawar → 1 fakta misteri singkat (±10 dtk); Donat → cerita lebih dalam (±30 dtk); Topi → cerita horor "khusus buat kamu" sebut nama pengirim (±60 dtk); gift besar → episode arsip rahasia 2–3 mnt + nama pengirim masuk video berikutnya. Siapkan bank klip per tingkat (acak tanpa ulang).
 - Video jualan murni: 1 video animasi singkat khusus produk affiliate (tanpa unsur horor) — tampilkan produk, harga, manfaat, ajakan ke keranjang kuning.
 - Masalah: Kamar 308 (28 Des) baru ±10 penonton.
+
+## Acuan gaya baru (pemilik 29 Des 06.22)
+- Video YouTube "Black Raven – A Dark 2.5D Third-Person Slasher" (PowerNana): gaya gothic pixel art, sprite 2D di lingkungan 3D (HD-2D), gelap, cahaya api, folklore. Pemilik: gaya realistis bikin orang malas menonton → pindah ke gaya ini. Uji lokal: tools/pixel_25d.py; versi final dibuat langsung di Flow dengan prompt "gothic pixel art, HD-2D, dark folklore".
