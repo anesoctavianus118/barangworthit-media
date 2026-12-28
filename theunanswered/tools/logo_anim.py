@@ -157,8 +157,8 @@ class Watermark:
 
     def __init__(self, width=210):
         q = glyph('?', font(F, 120, True), GOLD, 12)
-        n1 = glyph('THE', font(F, 30), CREAM, 4)
-        n2 = glyph('UNANSWERED', font(F, 34), CREAM, 4)
+        n1 = glyph('THE', font(F, 32, True), CREAM, 4)
+        n2 = glyph('UNANSWERED', font(F, 38, True), CREAM, 4)
         w = q.shape[1] + 8 + max(n1.shape[1], n2.shape[1]); h = max(q.shape[0], n1.shape[0] + n2.shape[0])
         base = np.zeros((h, w, 4), np.uint8)
 
@@ -175,15 +175,20 @@ class Watermark:
         qw = int(q.shape[1] * s); qm[:, :qw] = self.img[:, :qw, 3]
         self.qmask = qm
 
-    def paste(self, fr, t, x=None, y=60, alpha=0.8):
-        h, w = self.img.shape[:2]; x = W - w - 40 if x is None else x
+    def paste(self, fr, t, x=None, y=250, alpha=0.95):
+        h, w = self.img.shape[:2]; x = W - w - 60 if x is None else x
         fl = flicker(t, 2)
         if not hasattr(self, 'shadow'):
             sh = cv2.GaussianBlur(self.img[..., 3], (0, 0), 6).astype(np.float32) / 255
             self.shadow = np.clip(sh * 1.4, 0, 1)[..., None]
-        roi = fr[y:y + h, x:x + w].astype(np.float32)
-        fr[y:y + h, x:x + w] = (roi * (1 - 0.55 * alpha * self.shadow)).astype(np.uint8)
-        add_glow(fr, self.qmask, x, y, (40, 140, 255), 0.55 * fl * alpha, 14)
+        # panel gelap transparan supaya selalu terbaca
+        px, py = 18, 12
+        x0, y0, x1, y1 = x - px, y - py, x + w + px, y + h + py
+        ov = fr[y0:y1, x0:x1].copy()
+        cv2.rectangle(ov, (0, 0), (x1 - x0 - 1, y1 - y0 - 1), (12, 10, 6), -1)
+        cv2.rectangle(ov, (0, 0), (x1 - x0 - 1, y1 - y0 - 1), (48, 150, 200), 2, cv2.LINE_AA)
+        fr[y0:y1, x0:x1] = cv2.addWeighted(ov, 0.55 * alpha, fr[y0:y1, x0:x1], 1 - 0.55 * alpha, 0)
+        add_glow(fr, self.qmask, x, y, (40, 140, 255), 0.9 * fl * alpha, 18)
         over(fr, self.img, x, y, alpha * (0.82 + 0.18 * fl))
 
 
