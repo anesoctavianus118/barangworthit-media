@@ -1,3 +1,9 @@
+## 28 DES 23.45 — KAMAR 308 TAYANG (versi naskah lama + hook 1 dtk)
+- TikTok (TikTok Studio web, keranjang kuning AOKI "Senter Penjelajah Malam", label AI) — status review; IG Reel 18135780268921864 (label AI); Threads 18121252031469701; YouTube vE0OtjUNnFA.
+- Upload TikTok web: fetch dari halaman TikTok diblok CSP → file ditaruh di Downloads via device_commit_files, pemilik pilih file di dialog (panel Browser harus tampil). Produk: Add link → Products → pilih radio di tr → Next → isi nama → Add.
+- Masukan pemilik: suara terbata (jeda AI) → gaya TTS "fluent, no pauses mid-sentence"; naskah harus seram & jelas (pola lama: hook misterius → "tapi yang bikin merinding" → pertanyaan A/B); SEMUA adegan harus video bergerak, bukan foto. Naskah baru sudah di build_308.py; narasi baru narr_308_enzo_v2.wav (67 dtk, perlu rapikan jeda).
+- Kredit Flow sisa 6, isi ulang 29 Des ±16.50 WIB → klip bergerak untuk video berikutnya dibuat setelah itu.
+
 ## 🧪 KAMAR 308 = CONTOH, BUKAN UNTUK DIUPLOAD (pemilik 28 Des 00.18): video rebranding #1 hanya contoh animasi yang sudah di-upgrade. "Oke" pemilik atas gambar/videonya = setuju GAYANYA, bukan izin tayang. Jangan posting ke platform mana pun kecuali pemilik jelas menyuruh upload.
 
 ## ASET REBRANDING 28 DES MALAM (21.00+)
