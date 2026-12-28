@@ -1,3 +1,13 @@
+## 🚀 MULAI 29 DES — MODE JALAN 1 MINGGU (pemilik 29 Des 00.17: "atur saja, aku mau lihat seminggu ini")
+- Produksi & posting harian dilanjutkan (rebranding pertama sudah disetujui & tayang 28 Des). Fokus pemilik: AFFILIATE (penghasilan) + LIVE; YouTube diurus penuh oleh Lentera.
+- Tiap hari 1 video Short kualitas terbaik, tayang 19.00 WIB, SELALU ada keranjang kuning (produk etalase paling cocok; lihat affiliate_plan.md). Hari ganjil: video cerita-produk (produk jadi bagian cerita misteri); hari genap: video misteri Indonesia + produk yang nyambung.
+- Gaya WAJIB: 2.5D dark fantasy (berlapis/parallax, kabut, bara, cahaya lentera), Sang Penjaga sesuai acuan (≥3 kali muncul), siluet manusia realistis, hook 1 detik (adegan paling kuat di frame 0 + teks besar + hentakan suara), naskah bercerita & seram (pola: hook misterius → "tapi yang bikin merinding…" → fakta → pertanyaan masuk/kabur), watermark logo bergerak (tools/logo_anim.py Watermark(400), tanpa kotak) + kartu penutup EndCard.
+- Suara: Enzo (AI Studio), style "fluent, steady, brisk, NO pauses mid-sentence"; rapikan jeda >0,35 dtk. Ambil audio dengan hook AudioBufferSourceNode (bagian Neno di bawah) — JANGAN klik Download.
+- Gambar: Google Flow Nano Banana 3 (gratis) + ekstraksi screenshot; klip video Flow hanya bila kredit cukup (butuh Save pemilik). Untuk 2.5D: minta lapisan terpisah (latar kosong, subjek di latar hijau polos) lalu parallax lokal.
+- Persetujuan TETAP WAJIB: kirim video ke pemilik (SendUserFile) sebelum tayang + "Balas oke supaya tayang 19.00"; video tidak diposting tanpa "oke".
+- Posting setelah "oke": TikTok lewat TikTok Studio web (browser bawaan) agar bisa keranjang kuning: device_commit_files video ke Downloads → buka upload → pemilik memilih file (minta lewat SendUserMessage) → caption, Add link → Products, label AI, Post. IG Windsor 17841430438453584 (is_ai_generated), Threads 40872527312391500, YouTube Windsor 239137 (public, judul ≤70 + #shorts, deskripsi menyebut AI).
+- Laporan: tiap Senin + 5 Jan ringkasan views, followers, penjualan affiliate (bila terlihat), saran.
+
 ## 28 DES 23.45 — KAMAR 308 TAYANG (versi naskah lama + hook 1 dtk)
 - TikTok (TikTok Studio web, keranjang kuning AOKI "Senter Penjelajah Malam", label AI) — status review; IG Reel 18135780268921864 (label AI); Threads 18121252031469701; YouTube vE0OtjUNnFA.
 - Upload TikTok web: fetch dari halaman TikTok diblok CSP → file ditaruh di Downloads via device_commit_files, pemilik pilih file di dialog (panel Browser harus tampil). Produk: Add link → Products → pilih radio di tr → Next → isi nama → Add.
