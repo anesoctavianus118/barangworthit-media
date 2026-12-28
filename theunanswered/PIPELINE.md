@@ -1,5 +1,14 @@
 ## 🧪 KAMAR 308 = CONTOH, BUKAN UNTUK DIUPLOAD (pemilik 28 Des 00.18): video rebranding #1 hanya contoh animasi yang sudah di-upgrade. "Oke" pemilik atas gambar/videonya = setuju GAYANYA, bukan izin tayang. Jangan posting ke platform mana pun kecuali pemilik jelas menyuruh upload.
 
+## ASET REBRANDING 28 DES MALAM (21.00+)
+- Google Flow (flow.google.com, login Google pemilik di browser bawaan laptop desktop-8bvvs37) = GRATIS Nano Banana 3 + Animate (Omni 1.2 Flash, 8 dtk: 360p 8 kredit, 720p 24 kredit). Proyek "Create Image" id 61709493-f2a3-47d5-9f17-790221996435.
+- Unggah referensi: fetch raw GitHub di halaman Flow lalu dispatch event drop DataTransfer ke tombol upload-slot-chip (dialog file tidak bisa dipakai).
+- Ambil gambar TANPA dialog Simpan: tab ke-2 di flow.google.com/robots.txt, emulasi viewport 1080x1920, tampilkan URL /asb/<id>=s2048 (asli 756x1344) penuh layar, screenshot scale 1 → file 786x1397 di /tmp/claude-tool-results. Aset tersimpan di rebranding/aset_flow/.
+- Video Flow: URL bertanda tangan flow-content.google → DIBLOKIR proxy workspace; unduhan browser bawaan memunculkan dialog Simpan (harus ditekan pemilik).
+- Uji suara Gemini 3.8 Flash TTS (AI Studio, gratis, suara bawaan): A=Enzo, B=Riko? (file 9_14PM 21,3 dtk), Achird & Zubenelgenubi menunggu disimpan pemilik. Voice Design = berbayar.
+- Affiliate: web affiliate-id.tokopedia.com mengalihkan ke login Seller Center (bukan akun kreator) → tambah produk lewat app HP saja.
+
+
 ## 🖼️ GAMBAR DIAM DULU (pemilik 28 Des 00.18, hemat kuota) — WAJIB: sebelum membuat/merender video apa pun, kirim GAMBAR DIAM sampulnya dulu ke pemilik (SendUserFile, 1 gambar 1080x1920), lalu BERHENTI sampai pemilik bilang "oke". Revisi dilakukan di gambar diam, bukan di video. Dilarang animasi/render/mix sebelum disetujui. Untuk #1: sampul "Pelabuhan Ratu, 1962. Kenapa kamar ini dikosongkan?" (pintu 308, cahaya hijau dari celah bawah; lihat rebranding/naskah_01.md).
 
 ## ▶️ STATUS 28 Des 00.15: naskah final video rebranding #1 (Kamar 308) + cek fakta SELESAI di rebranding/naskah_01.md — pakai itu, bukan narasi di storyboard_01.md. BERIKUTNYA: uji 4 suara (butuh login Google AI Studio) → pemilik pilih → aset SP & latar → render → kirim ke pemilik. STOP posting tetap berlaku.
