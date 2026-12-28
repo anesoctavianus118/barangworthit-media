@@ -44,3 +44,14 @@ Selain itu setiap video misteri biasa ditambah keranjang kuning dengan produk ya
 
 ## LIVE gift — revisi pemilik 29 Des 06.25
 - Cerita SINGKAT (penonton malas dengar panjang). Mawar ≤7 dtk (1 fakta), Donat ≤15 dtk, Topi ≤20 dtk (horor + sebut nama), gift besar minimal PAUS atau GALAXY ≤40 dtk (Arsip Rahasia + nama pengirim masuk video berikutnya). Komentar biasa: sapa nama saja.
+
+## LIVE — animasi per gift (pemilik 29 Des 06.38). Makin besar gift, makin bagus animasinya. Semua klip MULAI & SELESAI di frame latar api unggun (live/live_api_unggun.jpg) supaya kembali mulus ke loop.
+| Gift | Animasi Sang Penjaga | Cerita |
+|---|---|---|
+| Komentar | (tidak ada animasi) | sapa nama |
+| Mawar | merogoh ke dalam mantel, mengeluarkan benda kecil (foto tua/kunci/jimat) | 1 fakta ≤7 dtk |
+| Donat | membuka portal kecil di telapak tangan, mengeluarkan sesuatu | ≤15 dtk |
+| Topi | teleport: hilang jadi asap & bara, muncul di sisi lain api unggun | horor + nama ≤20 dtk |
+| Money Gun | ditelan bumi, uang beterbangan, lalu naik kembali | ≤20 dtk |
+| Paus / Galaxy | masuk portal dimensi lain (live/live_portal.jpg), cerita dari sana, kembali membawa gulungan bercahaya | Arsip Rahasia ≤40 dtk + nama di video berikutnya |
+Produksi: image-to-video di Google Flow (Veo 3.1 Lite 720p, 10 kredit/klip) dari frame latar; kredit isi ulang ±16.50 WIB.
