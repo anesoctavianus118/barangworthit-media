@@ -1,0 +1,14 @@
+// daftar kalimat yang diucapkan: kunci = hash teks layar (tanpa nama), isi = ejaan untuk TTS
+global.window={};require('./overlay/config.js');const C=window.CFG,fs=require('fs');
+const S=['nol','satu','dua','tiga','empat','lima','enam','tujuh','delapan','sembilan','sepuluh','sebelas'];
+const bil=n=>n<12?S[n]:n<20?S[n-10]+' belas':n<100?S[n/10|0]+' puluh'+(n%10?' '+bil(n%10):''):n<200?'seratus'+(n%100?' '+bil(n%100):''):n<1000?S[n/100|0]+' ratus'+(n%100?' '+bil(n%100):''):n<2000?'seribu'+(n%1000?' '+bil(n%1000):''):n<1e6?bil(n/1000|0)+' ribu'+(n%1000?' '+bil(n%1000):''):String(n);
+const hash=s=>{let h=5381;for(const c of s)h=(h*33^c.codePointAt(0))>>>0;return h.toString(36)};
+const ucap=(s,g)=>(g=='topi'?s.replace(/\{nama\}, giliran/,'Kawan, giliran').replaceAll('{nama}','teman kita').replace(/(^@\w+ |[|.!?] ?)teman kita/g,'$1Teman kita'):s).replace(/^@\w+ /,'').replaceAll('\\"','"').replace(/ARSIP RAHASIA · ([^|]+)\|/,(m,a)=>'Arsip rahasia. '+a[0]+a.slice(1).toLowerCase()+'.|').replace(/\{nama\}/g,'kawan').replace(/^kawan/,'Kawan').replace(/([.!?…"|] ?)kawan/g,'$1Kawan').replace(/\|/g,' ')
+ .replace(/pukul 10\.02/,'pukul sepuluh lewat dua menit').replace(/(\d+)\.(\d{3})/g,'$1$2').replace(/ke-(\d+)/g,(m,a)=>'ke'+bil(+a)).replace(/(\d+)-an/g,(m,a)=>bil(+a)+'-an').replace(/\d+/g,a=>bil(+a)).replace(/D\.B\. Cooper/g,'Di Bi Kuper').replace(/Cooper/g,'Kuper').replace(/Wow!/g,'Wau!').replace(/STENDEC/g,'Stendek').replace(/CROATOAN|Croatoan/g,'Kroatoan').replace(/FBI/g,'Ef Bi Ai').replace(/TV/g,'televisi').replace(/A\. ?Deering/,'Dering').replace(/Deering/g,'Dering').replace(/"/g,'').replace(/  +/g,' ').trim();
+const L=[];const add=(g,s)=>L.push({g,h:hash(s),t:ucap(s,g)});
+C.SEPI.forEach(s=>add('sepi',s));C.SAPAAN.forEach(s=>add('sapa',s));Object.entries(C.KOTA).forEach(([k,v])=>add('kota','Kawan, '+v));C.PRODUK.forEach(p=>add('jual',p[1]+'. '+p[2]));
+for(const k of['mawar','donat','uang','topi','api','hati','es','parfum','corgi','portal'])C.CERITA[k].forEach(s=>add(k,s));
+const m={};L.forEach(x=>{(m[x.g]=m[x.g]||[0,0])[0]++;m[x.g][1]+=x.t.length});console.log(m,'total',L.length,L.reduce((a,x)=>a+x.t.length,0),'unik',new Set(L.map(x=>x.h)).size);fs.writeFileSync('/tmp/w/suara.json',JSON.stringify(L));
+// kelompok rekaman +-1300 huruf, urut prioritas
+const U=['sepi','sapa','kota','jual','mawar','api','hati','es','parfum','corgi','topi','uang','donat','portal'];const R=[];let c=null;const uniq=new Set;U.forEach(g=>L.filter(x=>x.g==g&&!uniq.has(x.h)&&uniq.add(x.h)).forEach(x=>{if(!c||c.n+x.t.length>1350||c.l.length>=22){c={n:0,l:[]};R.push(c)}c.l.push(x);c.n+=x.t.length}));
+fs.writeFileSync('/tmp/w/rekam.json',JSON.stringify(R));R.forEach((r,i)=>console.log(i,r.l.length,r.n,[...new Set(r.l.map(x=>x.g))].join()));console.log(L.filter(x=>x.g=='topi').map(x=>x.t).join('\n'))
