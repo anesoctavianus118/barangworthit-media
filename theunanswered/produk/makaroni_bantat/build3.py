@@ -208,7 +208,7 @@ def music(n):
         b0 = bar * BAR; c = bar % 4
         # half-time: kick di 1 & "dan" ketukan 2, snare di 3 (dihitung ketukan 120)
         for pos, g in ((0, 1.0), (1.5, 0.8), (3.25, 0.5) if bar % 2 else (2.75, 0.0)):
-            if g: put(drums, kick, b0 + pos * BEAT, g)
+            if g: put(drums, kick, b0 + pos * BEAT, g * 0.6)
         put(drums, sn, b0 + 2 * BEAT, 0.55); put(drums, snap, b0 + 2 * BEAT, 0.35)
         for q in range(8):  # hihat 8-an + roll triplet di akhir birama
             put(drums, hat, b0 + q * BEAT / 2, 0.11 if q % 2 else 0.07)
@@ -242,14 +242,15 @@ def music(n):
     for d, g in ((0.11, 0.35), (0.23, 0.25), (0.37, 0.18), (0.53, 0.12)):
         k0 = int(d * sr); reverb[k0:] += keys[:n - k0] * g
     sub = ss.lfilter(*ss.butter(2, 180 / (sr / 2)), sub)
-    mix = drums * 0.9 + (keys + reverb) * sc * 0.9 + sub * 0.7
+    mix = drums * 0.9 + (keys + reverb) * sc * 0.9 + sub * 0.35
     mix = np.tanh(mix * 1.2) / np.tanh(1.2)
     return mix / (np.abs(mix).max() + 1e-9) * 0.8
 
 
 for j, (f, c0, c1, d) in enumerate(SHOTS):
     x = clip_audio(f, c0, c1, d); s0 = int(b[j] * sr); a[s0:s0 + len(x)] += x[:n - s0] * 0.4
-a += music(n) * 1.0
+mu = music(n); mu = mu - 0.6 * ss.lfilter(*ss.butter(2, 110 / (sr / 2)), mu)  # bass dijinakkan
+a += mu * 1.0
 def sfx_text(kind, L=0.5):
     tt = np.arange(int(L * sr)) / sr; r = np.random.default_rng(len(kind))
     if kind == 'big':   # swoosh naik + hantaman rendah
