@@ -1,3 +1,5 @@
+## 🛒 PROMOSI PRODUK MULAI 29 DES 13.20 (pemilik): saat menampilkan/menawarkan produk affiliate JANGAN pakai animasi/ilustrasi produk. Pakai FOTO ASLI produk (dari halaman produk TikTok Shop/penjual) yang diedit semenarik mungkin: potong rapi, latar bersih/gradasi, bayangan & kilau, label harga/diskon besar, badge "Terlaris"/"Cek keranjang kuning", 2–3 foto detail/manfaat, teks manfaat singkat. Berlaku untuk adegan produk di video cerita DAN video jualan murni (tanpa unsur horor). Bagian cerita tetap gaya komik dark fantasy + pixel.
+
 ## 🚫 NASKAH MULAI 29 DES 13.17 (pemilik): HAPUS perkenalan "Aku Sang Penjaga…" (terdengar cringe). Langsung masuk topik; Sang Penjaga tetap narator yang menjelaskan dengan nada misterius, tapi TIDAK pernah memperkenalkan diri/menyebut namanya di narasi. (Tetap boleh tampil visual & di bubble LIVE berlabel "SANG PENJAGA".)
 
 ## 🎨 GAYA VISUAL WAJIB MULAI 29 DES 12.00 (pemilik: "realistis bikin malas nonton") — MENGGANTIKAN semua aturan "realistis" di bawah
