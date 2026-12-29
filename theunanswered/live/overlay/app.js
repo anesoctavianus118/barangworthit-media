@@ -152,7 +152,9 @@ function pesan(m){const d=m&&m.data;if(!d)return;const u=d.user||{},who=nama(d.n
  if(m.event==='gift'){const ty=d.giftType??d.giftDetails?.giftType,end=d.repeatEnd;if(ty===1&&!end)return;gift(pilih(d.giftName||d.giftDetails?.giftName,+(d.diamondCount??d.giftDetails?.diamondCount??0)),who,+d.repeatCount||1)}
  else if(m.event==='chat')sapa(id,who)}
 let hub='mencari TikFinity…';function sambung(){let w;try{w=new WebSocket(C.TIKFINITY)}catch(e){return setTimeout(sambung,3000)}w.onopen=()=>hub='TikFinity tersambung ✅';w.onmessage=e=>{try{pesan(JSON.parse(e.data))}catch(x){}};w.onclose=()=>{hub='TikFinity belum tersambung';setTimeout(sambung,3000)}}
-if(!q.has('tes'))sambung();
+const lokal=/^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+function jembatan(){const s=new EventSource('/events');s.onmessage=e=>{try{const d=JSON.parse(e.data);if(d.event==='jembatan')hub=d.ok?'TikFinity tersambung ✅':'TikFinity belum tersambung';else pesan(d)}catch(x){}};s.onerror=()=>hub='Jembatan belum jalan'}
+if(!q.has('tes'))lokal?jembatan():sambung();
 if(q.has('uji')){const d=document.createElement('div');d.id='uji';const st=document.createElement('span');d.append(st);setInterval(()=>st.textContent=hub+' ',500);Object.keys(FX).forEach(k=>{const b=document.createElement('button');b.textContent=k;b.onclick=()=>{A&&A.resume();gift(k,'Rani')};d.append(b)});[['komentar',()=>sapa(Math.random(),'Dimas')],['etalase',jual]].forEach(([n,f])=>{const b=document.createElement('button');b.textContent=n;b.onclick=f;d.append(b)});document.body.append(d)}
 window.LIVE={gift,sapa,jual,pesan,frame,get cur(){return cur},get Q(){return Q},nama,pilih};
 if(!q.has('tes')){let l=performance.now(),acc=0;const loop=n=>{const dt=Math.min(.1,(n-l)/1000);l=n;acc+=dt;if(acc>=1/31){frame(acc);acc=0}requestAnimationFrame(loop)};requestAnimationFrame(loop)}
