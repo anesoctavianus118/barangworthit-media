@@ -1,3 +1,10 @@
+## 🛒 IKLAN PRODUK SETIAP HARI (pemilik 29 Des 14.54) — WAJIB
+- Tiap hari: 1 video konten (gaya komik 2.5D + pixel, tanpa pembuka, penutup T1–T10, ±30 dtk) + 1 iklan produk affiliate.
+- Iklan produk 15–20 dtk: foto ASLI produk → shot premium (Nano Banana) → 3–4 klip Veo image-to-video (kamera selalu bergerak, latar gelap glossy, momen proses/pemakaian sebagai efek visual, bukan klaim), potong cepat ikut beat, teks kinetik ala Golda/Coca (1–2 kata besar, tanpa kotak), VO santai "ngomong ke teman", SFX sesuai produk, harga + CTA keranjang kuning. Standar & shot per produk: prompt_produk.md.
+- Giliran produk mengikuti etalase/affiliate_plan.md; jangan ulang produk yang sama dalam 5 hari.
+- Tetap kirim ke pemilik untuk "oke" sebelum tayang. Unggah TikTok dengan keranjang produk + label AI.
+- Hemat kuota: tanpa draf berulang, screenshot seperlunya.
+
 ## 🏮 PEMBUKA & PENUTUP SANG PENJAGA (pemilik 29 Des 14.31) — WAJIB
 - PEMBUKA P1–P10 DIHAPUS: video langsung hook/topik, tanpa adegan kemunculan & tanpa perkenalan.
 - PENUTUP T1–T10 TETAP DIPAKAI (daftar di brand.md poin 10: api padam, dipadamkan jari, tersedot liontin/teleport, tutup buku, berjalan menjauh, hujan, jadi patung, liontin dilempar, jadi bara/kunang-kunang, menulis '?'). ±2 dtk, gaya komik 2.5D + pixel blok 4, dibuat klip Veo/Flow dari aset Sang Penjaga; digilir, tidak sama dengan 3 video terakhir, catat di episodes/*.json "mascot.penutup".
