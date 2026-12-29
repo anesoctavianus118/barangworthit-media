@@ -1,5 +1,6 @@
 (()=>{
 const C=window.CFG,$=i=>document.getElementById(i),q=new URLSearchParams(location.search);
+if(q.has('jual'))C.JUALAN_AKTIF=true;
 const g=$('c').getContext('2d');g.imageSmoothingEnabled=false;
 const W=270,H=480,TAU=6.2832,rnd=(a,b)=>a+Math.random()*(b-a),pick=a=>a[Math.random()*a.length|0];
 const cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),ez=v=>{v=cl(v);return v*v*(3-2*v)};
