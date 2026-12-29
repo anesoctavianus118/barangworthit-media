@@ -119,15 +119,19 @@ const LAKON={
 // ---- diserang: makhluk menerjang, lentera membara besar, makhluk lari jadi bara ----
 const skala=(x,y,X,Y,z,f)=>{const o=K.cam;if(Math.abs(z-1)<.01)z=1.01;K.cam=[(X-x*z)/(1-z),(Y-y*z)/(1-z),z];f();K.cam=o};
 const MUSUH={kunti:0,bulu:1,rata:2};
+// makhluk sudah dirender jadi rangkaian gambar: mk/<tipe>.bin (dibuat dengan alat/ekspor_makhluk.js)
+const PAK=[0,1,2].map(()=>null),SIAP=new Map;let mkAkhir=null;
+const muatPak=async i=>{if(PAK[i])return;PAK[i]=[];try{const b=await(await fetch('mk/'+i+'.bin?v=1')).arrayBuffer(),d=new DataView(b),n=d.getUint32(0,true);let o=4+n*4;const L=[];for(let k=0;k<n;k++){const z=d.getUint32(4+k*4,true);L.push(new Blob([new Uint8Array(b,o,z)],{type:'image/webp'}));o+=z}PAK[i]=L}catch(e){PAK[i]=null}};
+const bingkai=(tp,i)=>{const L=PAK[tp];if(!L||!L.length)return null;for(let k=i;k<Math.min(L.length,i+9);k++){const q=tp+'_'+k;if(!SIAP.has(q)){SIAP.set(q,null);createImageBitmap(L[k],{premultiplyAlpha:'none'}).then(b=>SIAP.set(q,b))}}for(const[q,b]of SIAP){const[a,k]=q.split('_');if(b&&(+a!=tp||+k<i-2||+k>i+12)&&b!==mkAkhir){b.close&&b.close();SIAP.delete(q)}}const b=SIAP.get(tp+'_'+i)||SIAP.get(tp+'_'+(i-1));if(b)mkAkhir=b;return b?{a:1,img:b}:null};
 const mk0=(tipe,x,y,s,o={})=>Object.assign({a:1,t:T,tipe,rahang:0,raih:0,bakar:0,hidup:1,kotak:[x,y,s],putar:[0,0,0],capi:[.5,.22,.08],lam:[TG.x,TG.y-1340*TG.s],clam:[.10,.07,.05]},o);
 // daftar mata yang menatap dari hutan
 const MATA=[[64,742],[176,706],[452,735],[528,706],[668,762],[744,716],[300,722]].map((m,i)=>({x:m[0],y:m[1],o:.5+i*.37}));
-const intaian=(a,t)=>MATA.forEach((m,i)=>{const q=TG.S&&TG.S.mk;if((TG.a>.5&&Math.abs(m.x-TG.x-10)<190*TG.s+20)||(q&&Math.abs(m.x-q.kotak[0])<q.kotak[2]*1.25))return;const b=a*cl((t-m.o)/.25)*(Math.sin(t*1.9+i*2.7)>-.93?1:.05);if(b>.02)for(const k of[-1,1]){const x=m.x+k*(5+i%3)+Math.sin(t*.4+i)*2;glow(x,m.y,15,[210,225,215],.35*b);ruang(()=>{g.globalAlpha=b;g.fillStyle='#e8efe6';elp(x,m.y,2.3,1.5);g.globalAlpha=1})}});
+const intaian=(a,t)=>MATA.forEach((m,i)=>{const q=TG.S&&TG.S.mk3d;if((TG.a>.5&&Math.abs(m.x-TG.x-10)<190*TG.s+20)||(q&&Math.abs(m.x-q.kotak[0])<q.kotak[2]*1.25))return;const b=a*cl((t-m.o)/.25)*(Math.sin(t*1.9+i*2.7)>-.93?1:.05);if(b>.02)for(const k of[-1,1]){const x=m.x+k*(5+i%3)+Math.sin(t*.4+i)*2;glow(x,m.y,15,[210,225,215],.35*b);ruang(()=>{g.globalAlpha=b;g.fillStyle='#e8efe6';elp(x,m.y,2.3,1.5);g.globalAlpha=1})}});
 L_.serang=k=>({d:15.5,m(){TG.S={k,bara:0};sunyi=0;this.h=0;this.kd=-1},f(t,dt){const s=TG.S,tp=MUSUH[k],J=7.0;let gl=0,mk=null;
    // 0-3: semua mendadak sunyi, api mengecil, mata-mata terbuka
    const gp=ez(t/2.6)*(1-ez((t-10.4)/2.4));sunyi=gp;const ked=t<J?(Math.sin(t*31)*Math.sin(t*17.3)>.55?.72:1):1;
    S.wa=[lerp(1,.54,gp)*ked,lerp(1,.63,gp)*ked,lerp(1,.76,gp)*ked];S.api=[lerp(1,.42,gp),lerp(.52,.17,gp),lerp(.16,.06,gp)];S.cam=[400,740,1.0+.05*ez(t/6)];
-   if(!this.a){this.a=1;dengung(J-.35,.34);derit()}if(t<J-.4&&t>this.h){this.h=t+lerp(1.15,.42,t/J);jantung(lerp(.35,.8,t/J))}
+   if(!this.a){this.a=1;muatPak(tp);dengung(J-.35,.34);derit()}if(t<J-.4&&t>this.h){this.h=t+lerp(1.15,.42,t/J);jantung(lerp(.35,.8,t/J))}
    TG.arah=t<2?-.4:.9;TG.hdT=t>1.2&&t<J?.05+.03*Math.sin(t*9)*(t>4?1:0):0;TG.tlT=t>3&&t<J?.04:0;TG.arT=t>J&&t<10.5?-.85:-.05;
    S.front.push(()=>intaian(gp*(t<J?1:1-ez((t-J)/.6)),t-.9));
    // 3-6.6: lampu berkedip; setiap menyala dia sudah lebih dekat
@@ -143,12 +147,12 @@ L_.serang=k=>({d:15.5,m(){TG.S={k,bara:0};sunyi=0;this.h=0;this.kd=-1},f(t,dt){c
    if(s.bara>.05){S.kilat=Math.max(S.kilat,.10*Math.sin(Math.PI*cl((t-J-.6)/.6)));const q=s.bara;S.wa=S.wa.map((v,i)=>lerp(v,[1.15,1,.84][i],q*.8))}
    // 12.6: satu pasang mata masih ada
    if(t>12.4&&t<14.6)S.front.push(()=>{const b=muncul(t-12.4,2.2,.4,.12);for(const k of[-1,1]){glow(655+k*7,742,20,[255,70,40],.6*b);ruang(()=>{g.globalAlpha=b;g.fillStyle='#ffd9c0';elp(655+k*7,742,2.8,1.8);g.globalAlpha=1})}});
-   S.gelap=Math.max(S.gelap,gl);s.mk=mk;
+   S.gelap=Math.max(S.gelap,gl);s.mk3d=mk;const fi=mk?(t<6.6?Math.floor(t*9)-28:30+Math.floor((t-J)*30)):t<J&&t>6?30:0;s.mk=mk?bingkai(tp,fi):(t>1&&t<J&&bingkai(tp,fi),null);
    S.front.push(()=>{const h=kepalaDi();if(!h||s.bara<.02)return;const[x,y]=h;glow(x,y,560*s.bara,[255,140,50],.5*s.bara);glow(x,y,230*s.bara,[255,215,130],.75*s.bara);const r=(t-J-.62)/.9;if(t<J+3)for(let i=0;i<10*s.bara;i++)add({x:x+20,y:y-10+rnd(-24,24),vx:(700-x)*rnd(.9,1.9),vy:rnd(-160,190),g:-60,l:rnd(.35,.75),s:pick([2,3,4,5]),c:pick(['255,240,180','255,190,80','255,120,30'])});if(r>0&&r<1)ruang(()=>{g.globalAlpha=(1-r)*.6;g.strokeStyle='#ffd58a';g.lineWidth=16*(1-r)+2;g.beginPath();g.ellipse(x,y,r*760,r*620,0,0,TAU);g.stroke();g.globalAlpha=1})})},e(){TG.S=null;sunyi=0}});
 for(const k in MUSUH)LAKON['serang_'+k]=()=>[L_.bangun(),L_.jalan([[235,1310,.66]]),L_.serang(k),L_.diam(3.2,'selesai',-.2),L_.jalan([KURSI]),L_.duduk()];
 // sekilas: api berkedip, sesosok berdiri di dekat pohon, lalu lenyap
-SUASANA.sekilas={d:6.5,k:1,f(t){const tp=this.tp??=0,g1=ez(t/1.6)*(1-ez((t-4.9)/1.5));S.wa=[lerp(1,.5,g1),lerp(1,.58,g1),lerp(1,.68,g1)];sunyi=g1;S.api=[lerp(1,.5,g1),lerp(.52,.2,g1),.08];if(t<.1){this.p=0;dengung(4.4,.22)}
-  if((t>1.9&&t<2.05)||(t>3.1&&t<3.28)||(t>4.55&&t<4.75))S.gelap=.98;if((t>1.98&&t<3.2)||(t>3.2&&t<4.65)){const d=t>3.2,w=Math.floor(t*8);TG.mk=mk0(tp,d?585:668,d?600:655,d?150:88,{t:w/8,rahang:d?.35:.05,raih:0,putar:[-.3,.1,(d?-.45:.35)+Math.sin(w*7.7)*.06],capi:[.32,.13,.05],lam:[318,700],clam:[.2,.12,.06],hidup:.6})}if(t>4.6&&!this.p){this.p=1;tone(80,38,.5,.6);this.tp=(tp+1)%3}if(t>6)sunyi=0}};
+SUASANA.sekilas={d:6.5,k:1,f(t){const tp=this.tp??=0,g1=ez(t/1.6)*(1-ez((t-4.9)/1.5));S.wa=[lerp(1,.5,g1),lerp(1,.58,g1),lerp(1,.68,g1)];sunyi=g1;S.api=[lerp(1,.5,g1),lerp(.52,.2,g1),.08];if(t<.1){this.p=0;muatPak(tp);dengung(4.4,.22)}
+  if((t>1.9&&t<2.05)||(t>3.1&&t<3.28)||(t>4.55&&t<4.75))S.gelap=.98;if((t>1.98&&t<3.2)||(t>3.2&&t<4.65)){const d=t>3.2,w=Math.floor(t*8);TG.mk=bingkai(tp,d?12+w%8:w%8)}if(t>4.6&&!this.p){this.p=1;tone(80,38,.5,.6);this.tp=(tp+1)%3}if(t>6)sunyi=0}};
 
 /* ---------- berdiri membaca buku (b_badan.png + halaman.jpg) ---------- */
 const HAL=new Image;HAL.src=(window.IMG||{})['halaman.jpg']||'img/halaman.jpg';
@@ -458,6 +462,7 @@ function musik(){if(!C.MUSIK||mus)return;mus=new Audio(lokal?'/backsound.mp3':'.
 function jembatan(){const s=new EventSource('/events');s.onmessage=e=>{try{const d=JSON.parse(e.data);if(d.event==='jembatan')hub=d.ok?'TikFinity tersambung ✅':'TikFinity belum tersambung';else pesan(d)}catch(x){}};s.onerror=()=>hub='Jembatan belum jalan'}
 if(!q.has('tes')){lokal?jembatan():sambung();musik()}
 if(q.has('uji')){const d=document.createElement('div');d.id='uji';const st=document.createElement('span');d.append(st);setInterval(()=>st.textContent=hub+' ',500);Object.keys(FX).forEach(k=>{const b=document.createElement('button');b.textContent=k;b.onclick=()=>{A&&A.resume();gift(k,'Rani')};d.append(b)});[['komentar',()=>sapa(Math.random(),'Dimas')],['etalase',jual]].forEach(([n,f])=>{const b=document.createElement('button');b.textContent=n;b.onclick=f;d.append(b)});document.body.append(d)}
-window.LIVE={gaya:Object.fromEntries(Object.entries(GAYA).map(([k,v])=>[k,Object.keys(v)])),gift,sapa,jual,pesan,frame,get cur(){return cur},get Q(){return Q},nama,pilih,punya,sebut,lakon,siluet(k){su={k,t:0};lk=null},get lk(){return lk},get su(){return su},bicaralah,get vo(){return vo}};
+if(!q.has('tes')||q.has('pak'))setTimeout(()=>[0,1,2].reduce((p,i)=>p.then(()=>muatPak(i)),Promise.resolve()),3000);
+window.LIVE={_mk(k,t){const s=L_.serang(k);Object.assign(TG,{x:235,y:1310,s:.66,a:1});T=t;s.m();reset();s.f(t,1/30);return TG.S.mk3d},M,gaya:Object.fromEntries(Object.entries(GAYA).map(([k,v])=>[k,Object.keys(v)])),gift,sapa,jual,pesan,frame,get cur(){return cur},get Q(){return Q},nama,pilih,punya,sebut,lakon,siluet(k){su={k,t:0};lk=null;TG.S=null;BK.a=0;TG.a=0;DK.a=1},get lk(){return lk},get su(){return su},bicaralah,get vo(){return vo}};
 if(!q.has('tes')){let l=performance.now(),acc=0,hal=.02,nF=0,tF=-6;const loop=n=>{const dt=Math.min(.1,(n-l)/1000);l=n;acc+=dt;hal=lerp(hal,dt,.1);nF++;tF+=dt;if(tF>9&&!q.has('px')){const f=nF/tF;tF=nF=0;if(f<24&&PX_<3){const u=new URL(location);u.searchParams.set('px',3);location.replace(u)}}if(acc>=1/63){try{frame(acc<.05?lerp(acc,hal,.6):acc)}catch(e){console.error(e);lk=su=cur=bc=null;pudar=1;TG.S=null;sunyi=0;BK.a=0;TG.a=0;DK.a=1;DK.naik=0;lkNext=T+20}acc=0}requestAnimationFrame(loop)};requestAnimationFrame(loop)}
 })();
