@@ -93,7 +93,7 @@ function kaki(dt){if(!kakiSiap||TG.a<.02){taruh()}
  // mantel tertinggal dan berayun seperti kain
  const tj=cl(TG.vx/TG.s*.16,-42,42)+TG.pg*1.5,N=Math.max(1,Math.ceil(dt/.012)),q=dt/N;for(let n=0;n<N;n++){TG.cv+=((tj-TG.ct)*46-TG.cv*6.2)*q;TG.ct+=TG.cv*q}
  const o=i=>{const k=KK[i],[rx,ry]=R0(i);return[cl((k.x-rx)/TG.s,-170,170),cl((k.y-ry)/TG.s,-90,90),k.l,k.p]};K.kA=o(0);K.kB=o(1);K.j4=[TG.ct,TG.cr,TG.pg,TG.nk]}
-const JAUH=[900,985,.33];
+const JAUH=[835,955,.27];
 const L_={
  bangun:(d=1.7)=>({d,m(){Object.assign(TG,{x:322,y:1262,s:.62,tl:0,tn:0,j:0,cr:1,arah:0});taruh()},f(t){const u=t/d;DK.naik=ez(u/.42);DK.a=1-ez((u-.36)/.12);TG.a=ez((u-.33)/.1);TG.cr=1-ez((u-.36)/.64);TG.tl=-.10*(1-ez((u-.4)/.5));TG.arah=0}}),
  duduk:(d=1.7)=>({d,f(t){const u=1-t/d;DK.naik=ez(u/.42);DK.a=1-ez((u-.36)/.12);TG.a=ez((u-.33)/.1);TG.cr=1-ez((u-.36)/.64);TG.tl=-.10*(1-ez((u-.4)/.5));TG.arah=0},e(){DK.a=1;DK.naik=0;TG.a=0;TG.cr=0}}),
@@ -104,15 +104,15 @@ const L_={
  hilang:d=>({d,m(){TG.a=0;TG.j=0;TG.cr=0},f(){}}),
  letak:(x,y,s,j=0)=>({d:.02,f(){},m(){Object.assign(TG,{x,y,s,j,a:.03,tl:0,cr:0,tn:0});taruh()}}),
  intip:(sisi,d,kata)=>({d,kata,m(){const k=sisi=='kanan'?1:-1;this.k=k;Object.assign(TG,{x:393+k*560,y:1420,s:.84,a:1,j:0,tl:0,cr:0});taruh()},f(t){const u=muncul(t,d,1.5,.8),k=this.k;TG.tl=k*(.05+u*(.31+.02*Math.sin(t*1.7)));TG.arah=-k;TG.hdT=k*.12*u+Math.sin(t*2.1)*.05;TG.x=393+k*(620-u*80);TG.tlT=TG.tl;taruh()}})};
-const KURSI=[322,1262,.62],PULANG=[[760,1150,.5],[735,1318,.68],KURSI];
-const balik=()=>[L_.letak(...JAUH,.28),L_.jalan(PULANG,false,true),L_.duduk()];
+const KURSI=[322,1262,.62],PULANG=[[700,1085,.41],[728,1318,.68],KURSI];
+const balik=()=>[L_.letak(...JAUH,.35),L_.jalan(PULANG,false,true),L_.duduk()];
 const LAKON={
- kanan:()=>[L_.diam0(1.4,'pergi'),L_.bangun(),L_.jalan([[640,1370,.74],[1010,1500,.88]],true),L_.hilang(1.6),L_.intip('kanan',6.5,'intip'),L_.hilang(1),...balik(),L_.diam0(3,'kembali')],
- dekat:()=>[L_.bangun(),L_.jalan([[380,1650,1]]),L_.diam(6.5,'dekat',-.55),L_.jalan([[620,1950,1.3],[1250,2300,1.6]],true),L_.hilang(1.6),...balik()],
- kiri:()=>[L_.diam0(1.4,'pergi'),L_.bangun(),L_.jalan([[120,1370,.74],[-260,1490,.88]],true),L_.hilang(1.6),L_.intip('kiri',6,'intip'),L_.hilang(1.2),...balik(),L_.diam0(3,'kembali')],
+ kanan:()=>[L_.diam0(1.4,'pergi'),L_.bangun(),L_.jalan([[640,1370,.74],[1010,1500,.88]],true),L_.hilang(.7),L_.intip('kanan',6.5,'intip'),L_.hilang(.2),...balik(),L_.diam0(3,'kembali')],
+ dekat:()=>[L_.bangun(),L_.jalan([[380,1650,1]]),L_.diam(6.5,'dekat',-.55),L_.jalan([[620,1950,1.3],[1250,2300,1.6]],true),L_.hilang(.4),...balik()],
+ kiri:()=>[L_.diam0(1.4,'pergi'),L_.bangun(),L_.jalan([[120,1370,.74],[-260,1490,.88]],true),L_.hilang(.7),L_.intip('kiri',6,'intip'),L_.hilang(.2),...balik(),L_.diam0(3,'kembali')],
  patroli:()=>[L_.bangun(),L_.jalan([[640,1370,.74],[1010,1500,.88]],true),L_.hilang(1.8),L_.letak(850,900,.2,.5),L_.jalan([[560,898,.2]],false,true),L_.diam(4.5,'jauh'),L_.jalan([[680,930,.24],[800,1030,.36],[735,1318,.68],KURSI]),L_.duduk()],
  api:()=>[L_.bangun(),L_.jalan([[230,1345,.7]]),L_.diam(7,'tegak',-.4),L_.jalan([KURSI]),L_.duduk()],
- kejutan:()=>[L_.diam0(1.4,'pergi'),L_.bangun(),L_.jalan([[120,1370,.74],[-260,1490,.88]],true),L_.hilang(2.6),L_.intip('kanan',6.5,'intip'),L_.hilang(1.2),...balik(),L_.diam0(3,'kembali')]};
+ kejutan:()=>[L_.diam0(1.4,'pergi'),L_.bangun(),L_.jalan([[120,1370,.74],[-260,1490,.88]],true),L_.hilang(1.3),L_.intip('kanan',6.5,'intip'),L_.hilang(.2),...balik(),L_.diam0(3,'kembali')]};
 // ---- diserang: makhluk menerjang, lentera membara besar, makhluk lari jadi bara ----
 const skala=(x,y,X,Y,z,f)=>{const o=K.cam;if(Math.abs(z-1)<.01)z=1.01;K.cam=[(X-x*z)/(1-z),(Y-y*z)/(1-z),z];f();K.cam=o};
 const MUSUH={
@@ -123,10 +123,10 @@ const MUSUH={
 L_.serang=k=>({d:11.5,m(){TG.S={k,terjang:0,lari:0,bara:0};this.o=[TG.x,TG.y,TG.s];this.uc=0},f(t,dt){const s=TG.S;TG.arah=.75;const m=cl((t-.2)/2.4);
    s.terjang=ez((t-3.3)/.7)*(1-ez((t-4.15)/.5));s.lari=ez((t-6)/2.2);s.bara=ez((t-3.75)/.5)*(1-ez((t-8.2)/1.8));pudar=1-ez((t-6.4)/1.7);
    if(t<3.3)S.shake=2+3*m;if(!this.a&&t>.3){this.a=1;tone(70,34,2.6,.55);noise(160,60,2.4,.5,'lowpass')}if(!this.b&&t>3.2){this.b=1;noise(900,180,.9,.75);tone(150,45,1,.5)}
-   if(!this.c&&t>3.8){this.c=1;boom();noise(300,2600,1.6,.8);S.kilat=.5}
+   if(!this.c&&t>3.8){this.c=1;boom();noise(300,2600,1.6,.8)}
    TG.arT=t>2.6&&t<8.6?-.85:-.2;TG.tlT=t>3.6&&t<7?-.09:t>2?.045:0;TG.hdT=t>3.7&&t<8?-.12+Math.sin(t*23)*.012:.03;
    if(!this.uc&&t>2.3){this.uc=1;if(!cur)bicaralah(pilihKata('usir'))}
-   if(s.bara>.05){S.shake=Math.max(S.shake,7*s.bara);S.kilat=Math.max(S.kilat,.32*(1-cl((t-3.8)/.5)));S.wa=[1+.22*s.bara,1+.02*s.bara,1-.16*s.bara]}
+   if(s.bara>.05){S.shake=Math.max(S.shake,7*s.bara);S.kilat=Math.max(S.kilat,.13*Math.sin(Math.PI*cl((t-3.75)/.7)));S.wa=[1+.22*s.bara,1+.02*s.bara,1-.16*s.bara]}
    S.front.push(()=>{if(!TG.S)return;if(pudar>.02){const hd=kepalaDi(),[mx,my]=MUSUH[k](t,m);
      {const warna=(x,y,R,c,al)=>{const X=px(x)*U,Y=py(y)*U,q=R*U*K.cam[2],G=g.createRadialGradient(X,Y,0,X,Y,q);G.addColorStop(0,`rgba(${c},${al})`);G.addColorStop(.45,`rgba(${c},${al*.45})`);G.addColorStop(1,`rgba(${c},0)`);g.globalCompositeOperation='source-atop';g.fillStyle=G;g.fillRect(0,0,W,H);g.globalCompositeOperation='source-over'};warna(575,1150,430,'200,84,24',.5);if(hd&&s.bara>.05)warna(hd[0],hd[1],620,'255,140,48',.8*s.bara)}
      if(s.bara>.2){glow(mx-60,my,230,[255,130,40],.6*s.bara*pudar);for(let i=0;i<9;i++)if(pudar<.98||i<3)add({x:mx+rnd(-130,150),y:my+rnd(-120,240),vx:rnd(30,260),vy:rnd(-190,-30),l:rnd(.5,1.6),s:pick([1,2,3,4]),c:pick(['255,150,50','255,90,30','255,220,120','90,40,30'])})}}
