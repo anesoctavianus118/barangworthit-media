@@ -3,7 +3,7 @@ const fs=require('fs'),{execFileSync}=require('child_process'),{chromium}=requir
 (async()=>{const b=await chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--no-proxy-server','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});const p=await b.newPage({viewport:{width:360,height:640}});p.on('pageerror',e=>console.log(e.message));
 const mj=fs.readFileSync(D+'makhluk.js','utf8')+'\n'+fs.readFileSync(D+'../overlay/mesin.js','utf8');await p.route('**/mesin.js*',r=>r.fulfill({contentType:'text/javascript',body:mj}));
 await p.goto('http://localhost:8899/theunanswered/live/overlay/index.html?tes&px=2.2');await p.waitForTimeout(4000);const T=[];for(let w=28;w<=58;w++)T.push(Math.max(3.21,(w+.5)/9));for(let i=0;i<87;i++)T.push(7.001+i/30);
-for(const[i,k]of['kunti','bulu','rata'].entries()){const F=[];for(const t of T){const r=await p.evaluate(([k,t])=>{const m=LIVE._mk(k,t);if(!m)return null;const a=LIVE.M.ekspor(m);let s='';for(let i=0;i<a.length;i+=32768)s+=String.fromCharCode(...a.subarray(i,i+32768));return[LIVE.M.MW,LIVE.M.MH,btoa(s)]},[k,t]);if(!r){console.log('kosong',k,t);continue}F.push(r)}
+for(const[i,k]of['kunti','bulu','rata','naga','topeng'].entries()){if(process.argv[2]&&!process.argv[2].split(',').includes(String(i)))continue;const F=[];for(const t of T){const r=await p.evaluate(([k,t])=>{const m=LIVE._mk(k,t);if(!m)return null;const a=LIVE.M.ekspor(m);let s='';for(let i=0;i<a.length;i+=32768)s+=String.fromCharCode(...a.subarray(i,i+32768));return[LIVE.M.MW,LIVE.M.MH,btoa(s)]},[k,t]);if(!r){console.log('kosong',k,t);continue}F.push(r)}
  fs.writeFileSync('/tmp/mk.json',JSON.stringify(F));execFileSync('python3',['-c',`
 import json,base64,io,struct
 from PIL import Image

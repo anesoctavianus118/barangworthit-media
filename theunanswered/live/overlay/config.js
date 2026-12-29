@@ -245,6 +245,9 @@ window.CFG = {
   },
   // saat siluet muncul di kejauhan
   SILUET: {
+    kembar:["…Kamu lagi. Sudah tiga malam kamu berdiri di situ.","Kalian lihat siluet itu juga, kan? Ketik 'lihat' kalau iya."],
+    pintu:["Kalau kamu menemukan pintu di tengah hutan, kamu buka?"],
+    apibiru:["Hitung siluet di belakangku. Kalau jawabannya beda-beda, jangan dibahas.","Kalau api ini padam, jangan ada yang bergerak."],
     jangkung:["Yang tinggi itu bukan pohon. Pohon tidak melangkah.","Dia berhenti kalau dilihat. Coba tatap terus."],
     pengamat:["Jangan melambai. Dia cuma mengamati.","Dia muncul lagi di balik hutan. Matanya tidak pernah berkedip bersamaan."],
     buto:["Dalam cerita Jawa, raksasa seperti itu disebut Buto.","Tanahnya bergetar. Ada Buto yang lewat."],
