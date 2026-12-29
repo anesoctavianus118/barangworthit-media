@@ -1,5 +1,5 @@
 import cv2, numpy as np, subprocess, sys
-W,H,FPS,DUR=1080,1920,30,10.0
+W,H,FPS,DUR=1080,1920,30,30.0
 src=cv2.imread('live_api_unggun.jpg'); s=W/786
 base=cv2.resize(src,(W,int(1397*s)),interpolation=cv2.INTER_LANCZOS4)
 base=cv2.copyMakeBorder(base,0,H-base.shape[0],0,0,cv2.BORDER_REPLICATE) if base.shape[0]<H else base[:H]
@@ -69,5 +69,33 @@ for i in range(N):
         ks=int(90*s)|1; streak=cv2.blur(layer,(ks,1))
         m=np.maximum(layer,streak*0.8)[...,None]
         fr=(fr*(1-0.92*m)).astype(np.uint8)
+
+    # warga desa membawa obor berjalan di kejauhan (detik 4-26), kiri->kanan di balik pohon
+    if 4.0<=t<=26.0:
+        k=(t-4.0)/22.0
+        for j in range(4):
+            X=int(600+k*(W-600+260*s)-j*70*s); Yb=int(842*s)
+            hgt=int(58*s); bob=int(2*s*abs(np.sin(t*5.5+j)))
+            if X<620 or X>W+60: continue
+            # tubuh siluet
+            cv2.ellipse(fr,(X,Yb-hgt+int(6*s)-bob),(int(5*s),int(6*s)),0,0,360,(10,8,8),-1,cv2.LINE_AA)
+            pts=np.array([[X-int(8*s),Yb-hgt+int(13*s)-bob],[X+int(8*s),Yb-hgt+int(13*s)-bob],[X+int(9*s),Yb-int(22*s)-bob],[X+int(5*s),Yb],[X-int(5*s),Yb],[X-int(9*s),Yb-int(22*s)-bob]],np.int32)
+            cv2.fillPoly(fr,[pts],(10,8,8),cv2.LINE_AA)
+            st=np.sin(t*5.5+j)*4*s
+            cv2.line(fr,(X-int(2*s),Yb-int(6*s)),(int(X-2*s+st),Yb+int(4*s)),(10,8,8),max(2,int(3*s)))
+            cv2.line(fr,(X+int(2*s),Yb-int(6*s)),(int(X+2*s-st),Yb+int(4*s)),(10,8,8),max(2,int(3*s)))
+            # obor
+            hx,hy=X+int(10*s),Yb-hgt+int(4*s)-bob
+            cv2.line(fr,(X+int(6*s),Yb-hgt+int(22*s)-bob),(hx,hy),(20,30,40),max(2,int(2*s)))
+            fl=0.8+0.2*np.sin(t*23+j*2)
+            cv2.circle(fr,(hx,hy-int(3*s)),int(4*s*fl),(90,200,255),-1,cv2.LINE_AA)
+            cv2.circle(fr,(hx,hy-int(5*s)),int(2*s*fl),(180,240,255),-1,cv2.LINE_AA)
+            g=np.zeros((int(120*s),int(120*s)),np.float32); c=g.shape[0]//2
+            cv2.circle(g,(c,c),int(14*s),1.0,-1); g=cv2.GaussianBlur(g,(0,0),18*s/1.4)*0.55*fl
+            y0,x0=hy-c,hx-c
+            ya,yb_,xa,xb=max(0,y0),min(H,y0+g.shape[0]),max(0,x0),min(W,x0+g.shape[1])
+            if yb_>ya and xb>xa:
+                gg=g[ya-y0:yb_-y0,xa-x0:xb-x0][...,None]*np.array([60,150,255])
+                fr[ya:yb_,xa:xb]=np.clip(fr[ya:yb_,xa:xb].astype(np.float32)+gg,0,255).astype(np.uint8)
     p.stdin.write(cv2.cvtColor(fr,cv2.COLOR_BGR2RGB).tobytes())
 p.stdin.close(); p.wait()
