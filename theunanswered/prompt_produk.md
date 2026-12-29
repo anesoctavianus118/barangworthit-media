@@ -12,3 +12,14 @@ Setelah jadi: tambah teks di editor kita (harga besar, badge "Terlaris", "🛒 C
 
 ## Acuan gerak (pemilik 29 Des 14.01: video @IfalEX "Image Sequence" Golda Coffee)
 Bukan partikel tempelan: produk dibuat jadi VIDEO AI asli (Veo image-to-video dari foto iklan produk) — produk berputar pelan, cairan/isi menyembur & berputar mengelilingi produk, biji/potongan meledak slow-motion, kamera mendekat/mengitari, cahaya hangat. Satu klip 8 dtk per adegan, dirangkai cepat + VO gaya ngobrol sama teman + teks besar + CTA keranjang kuning. Cuplikan video juga bisa dipecah jadi image sequence untuk web scroll.
+
+## Acuan ke-2 (pemilik 29 Des 14.05: Shorts iklan Coca-Cola AI, 10 dtk) — "hidup", bukan gambar diam + efek
+Ciri: ±8 potongan cepat (1–1,5 dtk) dari beberapa klip video AI; makro tetesan/tekstur → produk berputar dengan cincin cipratan mengitari → close-up logo → mahkota cipratan + es slow-motion → hero shot akhir. Semua gerak asli (Veo), kamera selalu bergerak, latar gelap + pantulan lantai.
+Daftar shot Makaroni (Veo 3.1 image-to-video, 9:16, 8 dtk, ambil 1–2 dtk terbaik tiap klip):
+A. Makro makaroni pedas + serpih cabai, kamera geser pelan, uap tipis (hook).
+B. Bungkus berputar 360° di lantai hitam mengilap, cincin makaroni & cabai mengorbit.
+C. Dorong kamera ke label Ndoro Kakoeng, cahaya menyapu plastik.
+D. Ujung bungkus terbuka, makaroni meledak membentuk mahkota slow-motion.
+E. Makaroni mengalir ke mangkuk kayu, debu bumbu beterbangan.
+F. Hero 3 bungkus, sapuan cahaya emas → CTA.
+Edit: potong mengikuti beat, VO gaya teman, teks besar singkat, suara "kriuk" & whoosh.
