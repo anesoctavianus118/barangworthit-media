@@ -1,3 +1,5 @@
+## 🚫 NASKAH MULAI 29 DES 13.17 (pemilik): HAPUS perkenalan "Aku Sang Penjaga…" (terdengar cringe). Langsung masuk topik; Sang Penjaga tetap narator yang menjelaskan dengan nada misterius, tapi TIDAK pernah memperkenalkan diri/menyebut namanya di narasi. (Tetap boleh tampil visual & di bubble LIVE berlabel "SANG PENJAGA".)
+
 ## 🎨 GAYA VISUAL WAJIB MULAI 29 DES 12.00 (pemilik: "realistis bikin malas nonton") — MENGGANTIKAN semua aturan "realistis" di bawah
 - SEMUA video (misteri, cerita-produk, jualan) memakai gaya yang sama dengan LIVE: **ilustrasi komik dark fantasy 2.5D** (garis tinta tegas, cahaya magis menyala, palet teal-hitam + api amber + aksen merah) **+ sedikit pixelate** (render final: scale ke 270x480 flags=area lalu kembali 1080x1920 flags=neighbor, blok 4 px).
 - Gambar dibuat di Google Flow (Nano Banana 3) dengan gaya dasar & prompt di theunanswered/rebranding/prompt_mysticcomic.md; lampirkan sang-penjaga.png agar maskot dikenali. Acuan hasil yang disetujui: theunanswered/live/live_api_unggun.jpg & live_portal.jpg.
