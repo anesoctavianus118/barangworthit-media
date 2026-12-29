@@ -2,6 +2,7 @@
 window.CFG = {
   TIKFINITY: "ws://127.0.0.1:21213/",
   SUARA_EFEK: 0.5,            // 0 = tanpa efek suara, 1 = penuh
+  MUSIK: 0.35,                // volume backsound, 0 = mati
   SAPA_JEDA_DETIK: 3,         // jeda antar sapaan komentar
   SAPA_ULANG_MENIT: 5,        // orang yang sama disapa lagi setelah ... menit
   JUALAN_AKTIF: false,        // true = tampilkan penawaran etalase
@@ -75,6 +76,35 @@ window.CFG = {
     es: ["Dingin sekali… terima kasih, {nama}."],
     parfum: ["Wanginya mengusir yang mengintip tadi, {nama}."],
     corgi: ["Dia hanya datang kalau dipanggil {nama}."]
+  },
+  SAPAAN: ["Halo, {nama}. Api unggun ini juga milikmu.","{nama}, terima kasih sudah mampir.","Selamat datang, {nama}. Duduklah dekat api."],
+  // diucapkan saat tidak ada gift
+  SEPI: [
+    "Api ini sudah menyala sejak lama… malam ini aku menunggu ceritamu.",
+    "Tulis nama kotamu. Kalau aku punya ceritanya, kuceritakan.",
+    "Kalau bisa tanya satu misteri malam ini… apa yang kamu tanyakan?",
+    "Sebentar… sepertinya ada yang datang.",
+    "Kalian dengar itu? Bukan aku yang bersuara barusan.",
+    "Jangan lihat ke tepi hutan terlalu lama… nanti dia ikut melihatmu.",
+    "Yang baru datang, selamat datang. Follow supaya tidak tersesat.",
+    "…Kamu lagi. Sudah tiga malam kamu berdiri di situ.",
+    "Kalian lihat siluet itu juga, kan? Ketik 'lihat' kalau iya.",
+    "Dia tidak pernah mendekat… kecuali ada yang menyebut namanya.",
+    "Lentera ini bukan sekadar cahaya. Setiap nyalanya menyimpan satu cerita.",
+    "Dingin sekali malam ini… atau cuma perasaanku saja?",
+    "Mau aku buka arsip rahasia? Ada caranya di menu.",
+    "Senter yang kubawa ke tempat angker ada di keranjang kuning."
+  ],
+  // komentar yang menyebut kota ini dijawab dengan ceritanya
+  KOTA: {
+    "semarang":"kotamu punya Lawang Sewu. Ruang bawah tanahnya pernah jadi penjara.",
+    "ngawi":"kotamu punya Benteng Pendem. Sengaja dibangun lebih rendah dari tanah di sekitarnya.",
+    "banyuwangi":"kotamu punya Alas Purwo. Kata warga, jangan menoleh kalau namamu dipanggil.",
+    "pontianak":"kotamu punya legenda kuntilanak yang diusir dengan meriam.",
+    "sukabumi":"daerahmu punya kamar 308. Warga percaya itu milik Ratu Laut Selatan.",
+    "magetan":"dekat rumahmu ada Lawu. Pendaki bercerita tentang Pasar Setan.",
+    "karanganyar":"dekat rumahmu ada Lawu. Pendaki bercerita tentang Pasar Setan.",
+    "jakarta":"di Kepulauan Seribu ada Pulau Onrust, dengan legenda Maria van de Velde."
   },
   FIKSI: ["topi","uang"],
   NAMA_TERLARANG: ["anjing","anjg","bangsat","babi","kontol","memek","ngentot","jancok","goblok","tolol","pepek","fuck","bitch","nigg","porn","bokep","slot","judi","gacor"]

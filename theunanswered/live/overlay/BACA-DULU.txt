@@ -1,7 +1,7 @@
 LIVE SANG PENJAGA
-1. TikFinity: buka, login akun theunanswered.id, sambungkan (Connect) saat LIVE sudah jalan.
-2. OBS: Sources > + > Browser > centang "Local file" > pilih index.html di folder ini. Width 1080, Height 1920.
-   Centang "Control audio via OBS" supaya efek suara ikut masuk.
-3. Coba animasi tanpa LIVE: klik dua kali UJI-COBA.html.
-4. Ubah cerita, menu, produk: buka config.js pakai Notepad.
-Fitur etalase MATI. Menyalakannya: config.js > JUALAN_AKTIF: true
+1. Klik dua kali MULAI-LIVE-SangPenjaga di Desktop. Biarkan jendela hitam terbuka.
+2. Buka TikFinity dan TikTok LIVE Studio.
+3. Di LIVE Studio sumber Link: http://localhost:8765/?jual  (1080 x 1920). Tanpa etalase: http://localhost:8765/
+4. Tekan Go LIVE. Setelah LIVE, di TikFinity tekan Connect to TikTok LIVE.
+Ubah cerita, menu, produk, kalimat sepi, kota, volume musik: config.js (pakai Notepad), lalu muat ulang sumber Link.
+Tes gift tanpa LIVE: buat file tes-gift.txt di folder ini berisi nama gift, misalnya Galaxy, lalu simpan.

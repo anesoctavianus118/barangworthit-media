@@ -91,6 +91,14 @@ const FX={
   if(t>2.6)FX.portal.f(e.p||(e.p={}),t-2.6,0,d-2.6)}}
 };
 function siluet(x,y,t,r){g.save();g.globalAlpha=.95;const s=Math.sin(t*16)*4;px(x-2,y,5,6,'#040608');px(x-4,y+6,9,13,'#040608');px(x-4+s,y+19,3,12,'#040608');px(x+2-s,y+19,3,12,'#040608');px(x-7-s*.6,y+8,3,10,'#040608');px(x+6+s*.6,y+8,3,10,'#040608');g.restore()}
+/* suasana sepi: warga berobor, Banaspati, sayap di bulan, Si Penunggu Beringin */
+let su=null,suNext=14,suI=0;
+const SUASANA={
+ obor:{d:22,f(t){for(let j=0;j<4;j++){const x=206+t/22*92-j*18,b=Math.abs(Math.sin(t*5.5+j))|0,s=Math.sin(t*5.5+j)*2;if(x<206||x>W+8)continue;g.globalAlpha=cl((x-206)/14);px(x-2,269-b,4,4,'#07090b');px(x-3,273-b,6,9,'#07090b');px(x-2+s,282,2,6,'#07090b');px(x+1-s,282,2,6,'#07090b');px(x+5,266-b,1,9,'#3a2a18');px(x+4,263-b,3,3,'#ffb84a');px(x+5,262-b,1,2,'#fff0b0');g.globalAlpha=1;glow(x+5,264,15,[255,150,50],.35+.1*Math.sin(t*23+j*2))}}},
+ banaspati:{d:11,f(t){const x=-20+t/11*310,y=236+Math.sin(t*1.7)*16;glow(x,y,34,[255,90,30],.5);for(let i=0;i<3;i++)add({x:x+rnd(-4,4),y:y+rnd(-3,3),vx:rnd(-16,-6),vy:rnd(-22,-6),l:rnd(.4,.9),s:pick([2,3]),c:pick(['#ff7a28','#ffb84a','#c8321e'])});px(x-4,y-4,8,8,'#ffcf5a');px(x-3,y-2,2,2,'#3a0c06');px(x+1,y-2,2,2,'#3a0c06');px(x-2,y+2,4,1,'#3a0c06')}},
+ sayap:{d:7,f(t){const x=300-t/7*340,y=66+Math.sin(t*1.2)*6,w=Math.sin(t*5)*9;g.fillStyle='rgba(4,5,9,.94)';for(const k of[-1,1]){g.beginPath();g.moveTo(x,y);g.lineTo(x+k*14,y-6-w);g.lineTo(x+k*34,y-w*.4);g.lineTo(x+k*24,y+2);g.lineTo(x+k*13,y+3);g.closePath();g.fill()}g.fillRect(x-3,y-3|0,6,11)}},
+ beringin:{d:9,f(t){const a=ez(t/1.6)*(1-ez((t-7.2)/1.6)),k=Math.sin(t*2.1)>-.9?1:0;g.globalAlpha=a*k;px(201,176,6,4,'#8dff7a');px(219,176,6,4,'#8dff7a');px(203,177,2,3,'#0b2a10');px(221,177,2,3,'#0b2a10');g.globalAlpha=1;glow(204,178,16,[80,255,90],.4*a*k);glow(222,178,16,[80,255,90],.4*a*k)}}
+};
 const [dc,dx]=mk(W,H/2|0);
 function dunia(t){for(let j=0;j<240;j+=2)for(let i=0;i<W;i+=3){const u=(i-135)/135,v=(j*2-250)/250,r=Math.hypot(u,v)+.02,a=Math.atan2(v,u),z=Math.sin(a*4+6/r**.6-t*2)+Math.sin(a*2-9*r+t*1.4)*.7;dx.fillStyle=z>.9?'#2f8f92':z>.2?'#175463':z>-.6?'#0d2f3f':'#081a26';dx.fillRect(i,j,3,2)}g.drawImage(dc,0,0,W,480);
  for(let n=0;n<7;n++){const a=t*.25+n*.9,r=70+n*13;const x=135+Math.cos(a)*r,y=280+Math.sin(a)*r*.8;px(x-7,y-10,14,20,'#4d5a58');px(x-5,y-8,10,3,'#7d8b85');px(x-5,y-2,10,2,'#2f3937');px(x-5,y+4,10,2,'#2f3937')}}
@@ -109,7 +117,11 @@ function teks(e){let on=false;bicara*=.9;e.st.forEach(([a,b,s],i)=>{if(e.t>=a&&e
 const show=(i,v)=>$(i).classList.toggle('off',!v);
 
 /* ---------- sapaan & etalase ---------- */
-let SQ=[],seen=new Map,sNext=0,sEnd=0,T=0,jNext=C.JUALAN_TIAP_MENIT*60,jEnd=0,ji=0;
+let bc=null,bNext=8,bL=[],KQ=[];
+const kota=s=>{s=' '+String(s||'').toLowerCase().replace(/[^a-z ]/g,' ')+' ';return Object.keys(C.KOTA||{}).find(k=>s.includes(' '+k+' '))};
+function ucap(){if(!bL.length)bL=C.SEPI.filter(x=>C.JUALAN_AKTIF||!x.includes('keranjang')).sort(()=>Math.random()-.5);return bL.pop()}
+function bicaralah(t){bc={t:0,s:t,d:Math.max(4.2,t.length/15+2)}}
+let SQ=[],seen=new Map,sNext=0,T=0,jNext=C.JUALAN_TIAP_MENIT*60,jEnd=0,ji=0;
 function sapa(id,who){const n=Date.now();if(n-(seen.get(id)||0)<C.SAPA_ULANG_MENIT*6e4)return;seen.set(id,n);if(seen.size>5000)seen.delete(seen.keys().next().value);if(SQ.length<8)SQ.push(who)}
 function jual(){const p=C.PRODUK[ji++%C.PRODUK.length];$('jual').children[0].textContent=p[0];const d=$('jual').children[1].children;d[0].textContent=p[1];d[1].textContent=p[2];jEnd=T+C.JUALAN_LAMA_DETIK}
 {const m=$('menu'),h=document.createElement('h1');h.textContent='MENU GIFT';m.append(h);C.MENU.forEach(r=>{const p=document.createElement('p');r.forEach((s,i)=>{const e=document.createElement(['span','b','i'][i]);e.textContent=s;p.append(e)});m.append(p)})}
@@ -126,6 +138,8 @@ function frame(dt){T+=dt;const t=T;reset();pal='api';ft+=dt;
  [[38.5,272],[41,272],[247.6,271],[249.7,271]].forEach(([x,y],i)=>{if(Math.sin(t*.9+(i>1?2:0))>-.93)px(x,y,1,1,'#fff0c0')});
  if(t>nl){lari=0;nl=t+rnd(22,40)}if(lari>=0){lari+=dt;const x=-10+lari*230;for(let i=1;i<9;i++)px(x-i*5,275+i%3*4,5,2,`rgba(4,6,8,${.4-i*.04})`);siluet(x,262,t*1.6);if(x>300)lari=-1}
  g.drawImage(fc,(t*7)%W,0,W,60,0,250,W,60);
+ if(!su&&!cur&&t>suNext){const u=['obor','banaspati','sayap','beringin'];su={k:u[suI++%4],t:0}}
+ if(su){su.t+=dt;SUASANA[su.k].f(su.t);if(su.t>=SUASANA[su.k].d){su=null;suNext=t+rnd(18,34)}}
  if(e)FX[e.k].f(e,e.t,0,e.d);
  if(S.shake)g.translate(sx(),sx());
  if(S.sc<.8)drawSP(t);
@@ -144,17 +158,22 @@ function frame(dt){T+=dt;const t=T;reset();pal='api';ft+=dt;
  let c=false;if(e){c=teks(e);if(e.t>=e.d){cur=null;sela=T+.8;bicara=0;c=false}}
  const aman=C.JUALAN_AKTIF&&!cur&&!Q.length;if(aman&&T>=jNext){jNext=T+C.JUALAN_TIAP_MENIT*60;jual()}
  const j=T<jEnd&&!cur;show('jual',j);show('cerita',c);show('menu',!cur&&!j);
- if(!cur&&T>sNext&&SQ.length){$('sapa').textContent=`Halo, ${SQ.shift()} 🏮`;sEnd=T+2.6;sNext=T+Math.max(2.8,C.SAPA_JEDA_DETIK)}show('sapa',T<sEnd&&!cur)}
+ if(cur){bc=null;bNext=T+6}
+ else if(!bc){if(KQ.length)bicaralah(KQ.shift());else if(SQ.length&&T>sNext){bc={t:0,s:pick(C.SAPAAN).replaceAll('{nama}',SQ.shift()),d:3.2};sNext=T+Math.max(3.4,C.SAPA_JEDA_DETIK)}else if(T>bNext)bicaralah(ucap())}
+ if(bc){bc.t+=dt;const n=Math.floor(bc.t*34),v=bc.s.slice(0,n);if($('ucap').textContent!==v){$('ucap').textContent=v;bicara=1}if(bc.t>bc.d){bc=null;bNext=T+rnd(11,19)}}
+ if(!cur&&!bc)bicara*=.9;if(bc)bicara*=.96;show('sapa',!!bc&&!cur)}
 
 /* ---------- TikFinity ---------- */
 function pilih(name,koin){name=String(name||'').toLowerCase().trim();for(const[k,v]of C.GIFT)if(new RegExp('(^|[^a-z])'+k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'([^a-z]|$)').test(name))return v;for(const[m,v]of C.KOIN)if(koin>=m)return v}
 function pesan(m){const d=m&&m.data;if(!d)return;const u=d.user||{},who=nama(d.nickname||u.nickname||d.uniqueId||u.uniqueId),id=d.userId||d.uniqueId||u.userId||u.uniqueId||who;
  if(m.event==='gift'){const ty=d.giftType??d.giftDetails?.giftType,end=d.repeatEnd;if(ty===1&&!end)return;gift(pilih(d.giftName||d.giftDetails?.giftName,+(d.diamondCount??d.giftDetails?.diamondCount??0)),who,+d.repeatCount||1)}
- else if(m.event==='chat')sapa(id,who)}
+ else if(m.event==='chat'){const k=kota(d.comment),n=Date.now();if(k&&n-(kotaT[k]||0)>12e4&&KQ.length<4){kotaT[k]=n;KQ.push(`${who}, ${C.KOTA[k]}`)}else sapa(id,who);if(/\blihat\b/i.test(d.comment||'')&&lari<0)nl=T}}
+const kotaT={};
 let hub='mencari TikFinity…';function sambung(){let w;try{w=new WebSocket(C.TIKFINITY)}catch(e){return setTimeout(sambung,3000)}w.onopen=()=>hub='TikFinity tersambung ✅';w.onmessage=e=>{try{pesan(JSON.parse(e.data))}catch(x){}};w.onclose=()=>{hub='TikFinity belum tersambung';setTimeout(sambung,3000)}}
+let mus;function musik(){if(!C.MUSIK||mus)return;mus=new Audio(lokal?'/backsound.mp3':'../backsound_seram.mp3');mus.loop=true;mus.volume=C.MUSIK;mus.play().catch(()=>{mus=null;setTimeout(musik,4000)})}
 const lokal=/^(localhost|127\.0\.0\.1)$/.test(location.hostname);
 function jembatan(){const s=new EventSource('/events');s.onmessage=e=>{try{const d=JSON.parse(e.data);if(d.event==='jembatan')hub=d.ok?'TikFinity tersambung ✅':'TikFinity belum tersambung';else pesan(d)}catch(x){}};s.onerror=()=>hub='Jembatan belum jalan'}
-if(!q.has('tes'))lokal?jembatan():sambung();
+if(!q.has('tes')){lokal?jembatan():sambung();musik()}
 if(q.has('uji')){const d=document.createElement('div');d.id='uji';const st=document.createElement('span');d.append(st);setInterval(()=>st.textContent=hub+' ',500);Object.keys(FX).forEach(k=>{const b=document.createElement('button');b.textContent=k;b.onclick=()=>{A&&A.resume();gift(k,'Rani')};d.append(b)});[['komentar',()=>sapa(Math.random(),'Dimas')],['etalase',jual]].forEach(([n,f])=>{const b=document.createElement('button');b.textContent=n;b.onclick=f;d.append(b)});document.body.append(d)}
 window.LIVE={gift,sapa,jual,pesan,frame,get cur(){return cur},get Q(){return Q},nama,pilih};
 if(!q.has('tes')){let l=performance.now(),acc=0;const loop=n=>{const dt=Math.min(.1,(n-l)/1000);l=n;acc+=dt;if(acc>=1/31){frame(acc);acc=0}requestAnimationFrame(loop)};requestAnimationFrame(loop)}
