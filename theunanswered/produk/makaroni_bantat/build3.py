@@ -166,14 +166,14 @@ def music(n):
     def env(L, dec): return np.exp(-np.arange(L) / sr * dec)
     hz = lambda m: 440 * 2 ** ((m - 69) / 12)
     Lk = int(0.45 * sr)
-    kick = np.tanh(1.8 * np.sin(2 * np.pi * np.cumsum(42 + 120 * env(Lk, 30)) / sr) * env(Lk, 6))
+    kick = np.tanh(1.8 * np.sin(2 * np.pi * np.cumsum(36 + 110 * env(Lk, 30)) / sr) * env(Lk, 6))
     sn = ss.lfilter(*ss.butter(2, [400 / (sr / 2), 6000 / (sr / 2)], 'band'), rng.normal(0, 1, int(0.3 * sr))) * env(int(0.3 * sr), 14)
     sn += 0.5 * np.sin(2 * np.pi * 190 * np.arange(len(sn)) / sr) * env(len(sn), 30)
     snap = ss.lfilter(*ss.butter(2, 2500 / (sr / 2), 'high'), rng.normal(0, 1, int(0.08 * sr))) * env(int(0.08 * sr), 45)
     hat = ss.lfilter(*ss.butter(2, 8000 / (sr / 2), 'high'), rng.normal(0, 1, int(0.04 * sr))) * env(int(0.04 * sr), 110)
     BAR = 4 * BEAT; nbar = int(TOT / BAR) + 1
     chords = [[57, 60, 64, 67, 71], [53, 57, 60, 64, 67], [50, 53, 57, 60, 64], [52, 56, 59, 62, 65]]  # Am9 Fmaj9 Dm9 E7(b9)
-    roots = [33, 29, 26, 28]
+    roots = [28, 24, 26, 23]  # E1 C1 D1 B0 — lebih dalam
     def rhodes(f, L):
         tt = np.arange(int(L * sr)) / sr
         w = np.sin(2 * np.pi * f * tt + 0.8 * np.sin(2 * np.pi * f * tt) * np.exp(-tt * 3)) + 0.2 * np.sin(2 * np.pi * 2 * f * tt)
@@ -193,7 +193,7 @@ def music(n):
         f0, f1 = hz(roots[c]), hz(roots[(c + 1) % 4])
         f = np.where(tt < BAR - BEAT * 0.5, f0, f0 + (f1 - f0) * np.clip((tt - (BAR - BEAT * 0.5)) / (BEAT * 0.5), 0, 1))
         f = f * (1 + 0.5 * np.exp(-tt * 35))
-        b808 = np.tanh(2.6 * np.sin(2 * np.pi * np.cumsum(f) / sr)) * np.exp(-tt * 0.7) * np.minimum(1, tt * 200)
+        b808 = np.tanh(2.0 * np.sin(2 * np.pi * np.cumsum(f) / sr)) * np.exp(-tt * 0.4) * np.minimum(1, tt * 200)
         put(sub, b808, b0, 0.75)
         put(sub, b808[:int(BEAT * 0.9 * sr)] * np.exp(-np.arange(int(BEAT * 0.9 * sr)) / sr * 3), b0 + 1.5 * BEAT, 0.5)
     # melodi lembut (bell) di atas akord
@@ -209,14 +209,14 @@ def music(n):
         rv = ss.lfilter(*ss.butter(2, [300 / (sr / 2), 7000 / (sr / 2)], 'band'), rng.normal(0, 1, L)) * (tt / tt[-1]) ** 3
         put(drums, rv, c - BEAT * 2, 0.22)
         Lb = int(1.6 * sr); tb = np.arange(Lb) / sr
-        put(sub, np.tanh(3 * np.sin(2 * np.pi * np.cumsum(hz(33) * (1 + 1.2 * np.exp(-tb * 12))) / sr)) * np.exp(-tb * 1.4), c, 0.9)
+        put(sub, np.tanh(3 * np.sin(2 * np.pi * np.cumsum(hz(28) * (1 + 1.2 * np.exp(-tb * 12))) / sr)) * np.exp(-tb * 1.4), c, 0.9)
     sc = 1 - 0.5 * np.exp(-((t % (BAR / 2)) / BEAT) * 6)  # sidechain halus
     keys = ss.lfilter(*ss.butter(2, 5000 / (sr / 2)), keys)
     reverb = np.zeros(n)
     for d, g in ((0.11, 0.35), (0.23, 0.25), (0.37, 0.18), (0.53, 0.12)):
         k0 = int(d * sr); reverb[k0:] += keys[:n - k0] * g
-    sub = ss.lfilter(*ss.butter(2, 180 / (sr / 2)), sub)
-    mix = drums * 0.85 + (keys + reverb) * sc * 0.9 + sub * 1.35
+    sub = ss.lfilter(*ss.butter(2, 140 / (sr / 2)), sub)
+    mix = drums * 0.8 + (keys + reverb) * sc * 0.9 + sub * 1.75
     mix = np.tanh(mix * 1.2) / np.tanh(1.2)
     return mix / (np.abs(mix).max() + 1e-9) * 0.8
 
