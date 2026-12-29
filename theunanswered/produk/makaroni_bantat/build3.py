@@ -235,20 +235,20 @@ def music(n):
         rv = ss.lfilter(*ss.butter(2, [300 / (sr / 2), 7000 / (sr / 2)], 'band'), rng.normal(0, 1, L)) * (tt / tt[-1]) ** 3
         put(drums, rv, c - BEAT * 2, 0.22)
         Lb = int(1.6 * sr); tb = np.arange(Lb) / sr
-        put(sub, np.tanh(3 * np.sin(2 * np.pi * np.cumsum(hz(33) * (1 + 1.2 * np.exp(-tb * 12))) / sr)) * np.exp(-tb * 1.4), c, 0.9)
+        put(sub, np.tanh(3 * np.sin(2 * np.pi * np.cumsum(hz(33) * (1 + 1.2 * np.exp(-tb * 12))) / sr)) * np.exp(-tb * 1.4), c, 0.5)
     sc = 1 - 0.5 * np.exp(-((t % (BAR / 2)) / BEAT) * 6)  # sidechain halus
     keys = ss.lfilter(*ss.butter(2, 5000 / (sr / 2)), keys)
     reverb = np.zeros(n)
     for d, g in ((0.11, 0.35), (0.23, 0.25), (0.37, 0.18), (0.53, 0.12)):
         k0 = int(d * sr); reverb[k0:] += keys[:n - k0] * g
     sub = ss.lfilter(*ss.butter(2, 180 / (sr / 2)), sub)
-    mix = drums * 0.85 + (keys + reverb) * sc * 0.9 + sub * 1.35
+    mix = drums * 0.9 + (keys + reverb) * sc * 0.9 + sub * 0.7
     mix = np.tanh(mix * 1.2) / np.tanh(1.2)
     return mix / (np.abs(mix).max() + 1e-9) * 0.8
 
 
 for j, (f, c0, c1, d) in enumerate(SHOTS):
-    x = clip_audio(f, c0, c1, d); s0 = int(b[j] * sr); a[s0:s0 + len(x)] += x[:n - s0] * 0.25
+    x = clip_audio(f, c0, c1, d); s0 = int(b[j] * sr); a[s0:s0 + len(x)] += x[:n - s0] * 0.4
 a += music(n) * 1.0
 def sfx_text(kind, L=0.5):
     tt = np.arange(int(L * sr)) / sr; r = np.random.default_rng(len(kind))
@@ -276,7 +276,7 @@ if vo.ndim > 1: vo = vo.mean(1)
 vo = ss.resample_poly(vo, sr, vr)
 st0 = int(0.2 * sr); vo = vo[:n - st0]
 env = np.zeros(n); env[st0:st0 + len(vo)] = np.abs(vo); env = np.convolve(env, np.ones(4410) / 4410, 'same')
-a = a / (np.abs(a).max() + 1e-9) * 0.62 * (1 - 0.4 * np.clip(env * 12, 0, 1))
+a = a / (np.abs(a).max() + 1e-9) * 0.48 * (1 - 0.45 * np.clip(env * 12, 0, 1))
 a += sfx / (np.abs(sfx).max() + 1e-9) * 0.42
 a[st0:st0 + len(vo)] += vo / np.abs(vo).max() * 0.95
 a = a / np.abs(a).max() * 0.9; wavfile.write('/tmp/mk3_a.wav', sr, (a * 32767).astype(np.int16))
