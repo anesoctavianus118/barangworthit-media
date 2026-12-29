@@ -156,65 +156,69 @@ def clip_audio(f, c0, c1, d):
 
 
 def music(n):
-    """Lagu orisinal gaya DJ remix jedag-jedug 120 bpm (A minor): kick tebal + sub 808 meluncur,
-    sidechain memompa, clap 2&4, hihat, vocal-chop sintetis 'hey', hook pluck, riser + drop di tiap potongan."""
-    t = np.arange(n) / sr; drums = np.zeros(n); synth = np.zeros(n); sub = np.zeros(n); rng = np.random.default_rng(5)
+    """Lagu orisinal R&B / trap-soul (grid 120 bpm, rasa half-time 60): kick & snare half-time, hihat roll,
+    808 panjang & dalam dengan glide, akord Rhodes Am9-Fmaj9-Dm9-E7, melodi lembut, drop bass di tiap potongan."""
+    t = np.arange(n) / sr; drums = np.zeros(n); keys = np.zeros(n); sub = np.zeros(n); rng = np.random.default_rng(7)
     def put(buf, x, at, g=1.0):
         s0 = int(at * sr)
         if s0 >= n or s0 < 0: return
         L = min(len(x), n - s0); buf[s0:s0 + L] += x[:L] * g
     def env(L, dec): return np.exp(-np.arange(L) / sr * dec)
-    Lk = int(0.4 * sr)
-    kick = np.tanh(2.2 * np.sin(2 * np.pi * np.cumsum(48 + 160 * env(Lk, 32)) / sr) * env(Lk, 7))
-    kick[:300] += rng.normal(0, 0.5, 300) * env(300, 300)
-    clap = sum(np.roll(ss.lfilter(*ss.butter(2, [900 / (sr / 2), 7000 / (sr / 2)], 'band'), rng.normal(0, 1, int(0.22 * sr))) * env(int(0.22 * sr), 20), d) for d in (0, 300, 650))
-    hat = ss.lfilter(*ss.butter(2, 7500 / (sr / 2), 'high'), rng.normal(0, 1, int(0.05 * sr))) * env(int(0.05 * sr), 90)
-    ohat = ss.lfilter(*ss.butter(2, 6000 / (sr / 2), 'high'), rng.normal(0, 1, int(0.18 * sr))) * env(int(0.18 * sr), 22)
     hz = lambda m: 440 * 2 ** ((m - 69) / 12)
-    nb = int(TOT / BEAT) + 1
-    for k in range(nb):
-        tb = k * BEAT
-        put(drums, kick, tb, 1.0)
-        if k % 2 == 1: put(drums, clap, tb, 0.5)
-        put(drums, ohat, tb + BEAT / 2, 0.14)
-        for q in range(4): put(drums, hat, tb + q * BEAT / 4, 0.1 if q % 2 else 0.05)
-        if k % 4 == 3: put(drums, kick, tb + BEAT * 0.75, 0.7)  # kick ganda khas jedag-jedug
-    # sub 808 meluncur mengikuti kick
-    roots = [33, 33, 31, 29]
-    for k in range(nb):
-        r = roots[(k // 4) % 4]; L = int(BEAT * 0.95 * sr); tt = np.arange(L) / sr
-        f = hz(r) * (1 + 0.6 * np.exp(-tt * 40))
-        put(sub, np.tanh(1.8 * np.sin(2 * np.pi * np.cumsum(f) / sr)) * np.exp(-tt * 2.5), k * BEAT, 0.6)
-    # sidechain memompa: synth & sub turun tiap kick
-    pump = 1 - 0.8 * np.exp(-((t % BEAT) / BEAT) * 7)
-    def pl(f, L, dec=6):
+    Lk = int(0.45 * sr)
+    kick = np.tanh(1.8 * np.sin(2 * np.pi * np.cumsum(42 + 120 * env(Lk, 30)) / sr) * env(Lk, 6))
+    sn = ss.lfilter(*ss.butter(2, [400 / (sr / 2), 6000 / (sr / 2)], 'band'), rng.normal(0, 1, int(0.3 * sr))) * env(int(0.3 * sr), 14)
+    sn += 0.5 * np.sin(2 * np.pi * 190 * np.arange(len(sn)) / sr) * env(len(sn), 30)
+    snap = ss.lfilter(*ss.butter(2, 2500 / (sr / 2), 'high'), rng.normal(0, 1, int(0.08 * sr))) * env(int(0.08 * sr), 45)
+    hat = ss.lfilter(*ss.butter(2, 8000 / (sr / 2), 'high'), rng.normal(0, 1, int(0.04 * sr))) * env(int(0.04 * sr), 110)
+    BAR = 4 * BEAT; nbar = int(TOT / BAR) + 1
+    chords = [[57, 60, 64, 67, 71], [53, 57, 60, 64, 67], [50, 53, 57, 60, 64], [52, 56, 59, 62, 65]]  # Am9 Fmaj9 Dm9 E7(b9)
+    roots = [33, 29, 26, 28]
+    def rhodes(f, L):
         tt = np.arange(int(L * sr)) / sr
-        w = sum(np.sign(np.sin(2 * np.pi * f * d * tt)) * 0.25 for d in (1, 1.007, 0.993)) + 0.4 * np.sin(2 * np.pi * f * 2 * tt)
-        return ss.lfilter(*ss.butter(2, 3500 / (sr / 2)), w) * np.exp(-tt * dec) * np.minimum(1, tt * 300)
-    hook = [(0, 69), (0.5, 72), (0.75, 74), (1.5, 76), (2.0, 74), (2.5, 72), (3.0, 76), (3.5, 79),
-            (4.0, 81), (4.5, 79), (4.75, 76), (5.5, 74), (6.0, 76), (6.5, 72), (7.0, 74), (7.5, 69)]
-    for rep in range(int(TOT / (8 * BEAT)) + 1):
-        for pos, m in hook:
-            at = rep * 8 * BEAT + pos * BEAT
-            if at < END: put(synth, pl(hz(m), BEAT * 0.45, 9), at, 0.2)
-    # vocal-chop 'hey' sintetis (formant) di ketukan 4 tiap 2 birama
-    def hey(L=0.22):
-        tt = np.arange(int(L * sr)) / sr; src = ss.sawtooth(2 * np.pi * (220 + 60 * np.exp(-tt * 20)) * tt)
-        v = sum(ss.lfilter(*ss.butter(2, [fc * 0.85 / (sr / 2), fc * 1.15 / (sr / 2)], 'band'), src) for fc in (700, 1800, 2600))
-        return v * np.minimum(1, tt * 200) * np.exp(-tt * 9)
-    for k in range(7, nb, 8):
-        if k * BEAT < END: put(synth, hey(), k * BEAT, 0.5)
+        w = np.sin(2 * np.pi * f * tt + 0.8 * np.sin(2 * np.pi * f * tt) * np.exp(-tt * 3)) + 0.2 * np.sin(2 * np.pi * 2 * f * tt)
+        return w * np.exp(-tt * 1.6) * np.minimum(1, tt * 120) * (1 + 0.15 * np.sin(2 * np.pi * 5 * tt))
+    for bar in range(nbar):
+        b0 = bar * BAR; c = bar % 4
+        # half-time: kick di 1 & "dan" ketukan 2, snare di 3 (dihitung ketukan 120)
+        for pos, g in ((0, 1.0), (1.5, 0.8), (3.25, 0.5) if bar % 2 else (2.75, 0.0)):
+            if g: put(drums, kick, b0 + pos * BEAT, g)
+        put(drums, sn, b0 + 2 * BEAT, 0.55); put(drums, snap, b0 + 2 * BEAT, 0.35)
+        for q in range(8):  # hihat 8-an + roll triplet di akhir birama
+            put(drums, hat, b0 + q * BEAT / 2, 0.11 if q % 2 else 0.07)
+        if bar % 2 == 1:
+            for q in range(6): put(drums, hat, b0 + 3 * BEAT + q * BEAT / 6, 0.06 + q * 0.012)
+        for m in chords[c]: put(keys, rhodes(hz(m), BAR * 1.05), b0, 0.09)
+        # 808 panjang & dalam, glide ke root berikutnya di ujung birama
+        L = int(BAR * sr); tt = np.arange(L) / sr
+        f0, f1 = hz(roots[c]), hz(roots[(c + 1) % 4])
+        f = np.where(tt < BAR - BEAT * 0.5, f0, f0 + (f1 - f0) * np.clip((tt - (BAR - BEAT * 0.5)) / (BEAT * 0.5), 0, 1))
+        f = f * (1 + 0.5 * np.exp(-tt * 35))
+        b808 = np.tanh(2.6 * np.sin(2 * np.pi * np.cumsum(f) / sr)) * np.exp(-tt * 0.7) * np.minimum(1, tt * 200)
+        put(sub, b808, b0, 0.75)
+        put(sub, b808[:int(BEAT * 0.9 * sr)] * np.exp(-np.arange(int(BEAT * 0.9 * sr)) / sr * 3), b0 + 1.5 * BEAT, 0.5)
+    # melodi lembut (bell) di atas akord
+    mel = [(0.5, 76), (1.0, 79), (1.5, 81), (2.5, 79), (3.0, 76), (4.5, 77), (5.0, 76), (5.5, 72), (6.5, 74),
+           (8.5, 74), (9.0, 77), (9.5, 81), (10.5, 79), (12.5, 76), (13.0, 80), (13.5, 83)]
+    for rep in range(int(TOT / (16 * BEAT)) + 1):
+        for pos, m in mel:
+            at = rep * 16 * BEAT + pos * BEAT
+            if at < END: put(keys, rhodes(hz(m), BEAT * 1.5) * env(int(BEAT * 1.5 * sr), 3), at, 0.11)
     cuts = list(np.cumsum([s[3] for s in SHOTS]))
-    for c in cuts:  # riser naik 2 ketukan, lalu drop + boom sub
+    for c in cuts:  # tarikan reverse + drop 808 berat di tiap potongan
         L = int(BEAT * 2 * sr); tt = np.arange(L) / sr
-        rs = ss.lfilter(*ss.butter(2, [600 / (sr / 2), 9000 / (sr / 2)], 'band'), rng.normal(0, 1, L)) * (tt / tt[-1]) ** 2
-        rs += 0.3 * np.sin(2 * np.pi * np.cumsum(200 + 1400 * (tt / tt[-1]) ** 2) / sr) * (tt / tt[-1])
-        put(synth, rs, c - BEAT * 2, 0.3)
-        Lb = int(1.2 * sr); tb = np.arange(Lb) / sr
-        put(drums, np.tanh(2 * np.sin(2 * np.pi * np.cumsum(30 + 90 * np.exp(-tb * 10)) / sr)) * np.exp(-tb * 2.2), c, 0.8)
-    for q in range(8): put(drums, clap, END - BEAT * 2 + q * BEAT / 4, 0.12 + q * 0.05)
-    mix = drums * 0.9 + (synth * 0.8 + sub * 1.1) * pump
-    mix = np.tanh(mix * 1.3) / np.tanh(1.3)  # saturasi ringan supaya tebal
+        rv = ss.lfilter(*ss.butter(2, [300 / (sr / 2), 7000 / (sr / 2)], 'band'), rng.normal(0, 1, L)) * (tt / tt[-1]) ** 3
+        put(keys, rv, c - BEAT * 2, 0.22)
+        Lb = int(1.6 * sr); tb = np.arange(Lb) / sr
+        put(sub, np.tanh(3 * np.sin(2 * np.pi * np.cumsum(hz(33) * (1 + 1.2 * np.exp(-tb * 12))) / sr)) * np.exp(-tb * 1.4), c, 0.9)
+    sc = 1 - 0.5 * np.exp(-((t % (BAR / 2)) / BEAT) * 6)  # sidechain halus
+    keys = ss.lfilter(*ss.butter(2, 5000 / (sr / 2)), keys)
+    reverb = np.zeros(n)
+    for d, g in ((0.11, 0.35), (0.23, 0.25), (0.37, 0.18), (0.53, 0.12)):
+        k0 = int(d * sr); reverb[k0:] += keys[:n - k0] * g
+    sub = ss.lfilter(*ss.butter(2, 180 / (sr / 2)), sub)
+    mix = drums * 0.85 + (keys + reverb) * sc * 0.9 + sub * 1.35
+    mix = np.tanh(mix * 1.2) / np.tanh(1.2)
     return mix / (np.abs(mix).max() + 1e-9) * 0.8
 
 
