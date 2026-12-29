@@ -11,10 +11,10 @@ FA = glob.glob('/usr/share/fonts/**/Anton*.ttf', recursive=True)[0]
 FM = '/usr/share/fonts/truetype/google-fonts/ofl/montserrat/Montserrat[wght].ttf'
 
 # urutan shot: (file, mulai_klip, akhir_klip, durasi_tayang)
-SHOTS = [('veo/orbit.mp4', 0.3, 6.3, 4.0), ('veo/minyak.mp4', 0.3, 8.0, 6.0), ('veo/mangkuk.mp4', 1.5, 8.0, 4.0)]  # potongan tepat di birama (120 bpm)
-SHOTS = [s for s in SHOTS if os.path.exists(s[0])]
-if len(SHOTS) == 2:  # tanpa orbit: mangkuk jadi hook, minyak, lalu mangkuk lagi
-    SHOTS = [('veo/mangkuk.mp4', 3.0, 8.0, 3.6), ('veo/minyak.mp4', 0.3, 8.0, 5.4), ('veo/mangkuk.mp4', 0.0, 6.0, 5.0)]
+# potongan tepat di birama (120 bpm): hook putar -> minyak -> mangkuk -> varian rasa (di atas 3 bungkus)
+HOOK = ('veo/putar.mp4', 0.0, 4.4, 4.0) if os.path.exists('veo/putar.mp4') else ('veo/orbit.mp4', 0.3, 6.3, 4.0)
+SHOTS = [HOOK, ('veo/minyak.mp4', 0.3, 8.0, 6.0), ('veo/mangkuk.mp4', 1.5, 8.0, 4.0), ('veo/orbit.mp4', 3.0, 8.0, 3.0)]
+VARIAN = ['ORIGINAL', 'PEDAS', 'DAUN JERUK', 'BALADO', 'JAGUNG MANIS', 'JAGUNG BAKAR']
 END = sum(s[3] for s in SHOTS); TOT = END + 2.5
 BPM = 120; BEAT = 60 / BPM
 
@@ -76,7 +76,8 @@ def ease(x): x = min(1, max(0, x)); return x * x * (3 - 2 * x)
 class Kinetic:
     """Kata besar: blur->tajam, tracking menyempit, sapuan cahaya, ikut kamera, bayangan lembut."""
 
-    def __init__(self, word, size, t0, t1, y, color=(255, 236, 200), font=FA, sweep=True, kind=None, behind=None):
+    def __init__(self, word, size, t0, t1, y, color=(255, 236, 200), font=FA, sweep=True, kind=None, behind=None, tin=0.4, tout=0.22):
+        self.tin, self.tout = tin, tout
         self.letters = [glyph(c, size, font, color) for c in word]
         self.kind = kind or ('sup' if font == FM else 'big'); self.word = word
         self.behind = (self.kind == 'big') if behind is None else behind
@@ -84,7 +85,7 @@ class Kinetic:
         self.t0, self.t1, self.y, self.sweep = t0, t1, y, sweep
 
     def draw(self, fr, t):
-        u = (t - self.t0) / 0.4; out = (self.t1 - t) / 0.22
+        u = (t - self.t0) / self.tin; out = (self.t1 - t) / self.tout
         if u <= 0 or out <= 0: return
         a = ease(u) * ease(out); sp = 50 * (1 - ease(u)) + self.base
         ex = 1 - ease(out)  # keluar: membesar + blur, seperti terbang ke kamera
@@ -126,7 +127,11 @@ for s in SHOTS: b.append(b[-1] + s[3])
 TX = [Kinetic('KRIUK!', 230, 0.15, b[1] - 0.1, 230), SUP('PEDASNYA BIKIN NAGIH', 0.6, b[1] - 0.1, 520),
       Kinetic('RENYAH', 210, b[1] + 0.15, b[2] - 0.1, 230), SUP('MAKARONI BANTAT', b[1] + 0.5, b[2] - 0.1, 500),
       Kinetic('SEKILO', 220, b[2] + 0.15, b[3] - 0.1, 230), SUP('PUAS BUAT RAME-RAME', b[2] + 0.5, b[3] - 0.1, 510),
-      Kinetic('Rp37.900', 170, b[2] + 1.6, b[3] - 0.1, 1460, (255, 205, 60), kind='price', behind=False)]
+      Kinetic('Rp37.900', 170, b[2] + 1.6, b[3] - 0.1, 1460, (255, 205, 60), kind='price', behind=False),
+      SUP('PILIH RASAMU', b[3] + 0.05, b[4] - 0.05, 560)]
+for i, v in enumerate(VARIAN):  # satu rasa per ketukan
+    TX.append(Kinetic(v, 150, b[3] + i * BEAT, b[3] + (i + 1) * BEAT, 700, (255, 205, 60) if i % 2 else (255, 240, 215),
+                      sweep=False, behind=False, tin=0.12, tout=0.08, kind='var'))
 CTA = [Kinetic('CEK', 200, END + 0.05, TOT + 1, 560), Kinetic('KERANJANG', 175, END + 0.25, TOT + 1, 790, (255, 205, 60)),
        SUP('KUNING DI BAWAH', END + 0.55, TOT + 1, 1040), Kinetic('Rp37.900', 150, END + 0.8, TOT + 1, 1240, kind='price')]
 WM = Watermark(360)
@@ -252,6 +257,8 @@ def sfx_text(kind, L=0.5):
         sw = nz * np.clip(tt / 0.18, 0, 1) ** 2 * np.exp(-np.clip(tt - 0.18, 0, None) * 25) * 0.5
         th = np.sin(2 * np.pi * np.cumsum(60 + 140 * np.exp(-np.clip(tt - 0.2, 0, None) * 25)) / sr) * np.exp(-np.clip(tt - 0.2, 0, None) * 12) * (tt > 0.2)
         return sw + th * 0.8, 0.2
+    if kind == 'var':   # pop pendek
+        return np.sin(2 * np.pi * np.cumsum(900 - 500 * tt / L) / sr) * np.exp(-tt * 35) * 0.6, 0.0
     if kind == 'sup':   # klik halus
         return np.sin(2 * np.pi * 1800 * tt) * np.exp(-tt * 60) * 0.35 + r.normal(0, 1, len(tt)) * np.exp(-tt * 150) * 0.15, 0.0
     # price: "ka-ching"

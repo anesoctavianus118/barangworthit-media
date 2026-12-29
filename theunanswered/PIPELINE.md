@@ -1,3 +1,7 @@
+## 🧾 INFO PRODUK WAJIB DI TIAP IKLAN (pemilik 29 Des 21.17)
+- Video iklan wajib menyebut VARIAN (rasa/warna/ukuran) — segmen "PILIH RASAMU" teks kinetik cepat ikut beat sebelum CTA.
+- Caption tiap posting produk wajib berisi penjelasan: nama produk, varian, isi/berat, keunggulan (tanpa klaim berlebihan), harga, ajakan klik keranjang kuning, + 3–5 hashtag. Cek varian dari halaman produk keranjang sebelum menulis.
+
 ## 🛒 IKLAN PRODUK SETIAP HARI (pemilik 29 Des 14.54) — WAJIB
 - Tiap hari: 1 video konten (gaya komik 2.5D + pixel, tanpa pembuka, penutup T1–T10, ±30 dtk) + 1 iklan produk affiliate.
 - Iklan produk 15–20 dtk: foto ASLI produk → shot premium (Nano Banana) → 3–4 klip Veo image-to-video (kamera selalu bergerak, latar gelap glossy, momen proses/pemakaian sebagai efek visual, bukan klaim), potong cepat ikut beat, teks kinetik ala Golda/Coca (1–2 kata besar, tanpa kotak), VO santai "ngomong ke teman", SFX sesuai produk, harga + CTA keranjang kuning. Standar & shot per produk: prompt_produk.md.
