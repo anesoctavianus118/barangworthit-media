@@ -275,7 +275,7 @@ function frame(dt){T+=dt;const t=T;reset();
  // kamera & sendi memakai pegas supaya tidak pernah patah-patah
  const kc=S.snap?1:1-Math.exp(-dt*2.2);camN=camN.map((v,i)=>lerp(v,S.cam[i],kc));
  S.kk1+=Math.sin(t*.8)*.05;S.kk2+=Math.sin(t*1.7+1)*.07+Math.max(0,Math.sin(t*.37)-.6)*Math.sin(t*7)*.22;
- [S.lean,S.head,S.arm,S.turn,S.putar,S.kk1,S.kk2].forEach((v,i)=>{const w=[5.5,7,8,6,6,11,11][i];PV[i]+=((v-PS[i])*w*w-PV[i]*w*1.7)*dt;PS[i]+=PV[i]*dt});
+ [S.lean,S.head,S.arm,S.turn,S.putar,S.kk1,S.kk2].forEach((v,i)=>{const w=[5.5,7,8,6,6,11,11][i],N=Math.max(1,Math.ceil(dt/.02)),h=dt/N;for(let j=0;j<N;j++){PV[i]+=((v-PS[i])*w*w-PV[i]*w*1.7)*h;PS[i]+=PV[i]*h}});
  warnaApi=warnaApi.map((v,i)=>lerp(v,S.api[i],1-Math.exp(-dt*6)));guncang=lerp(guncang,S.shake,.3);
  const jx=Math.sin(t*61)*guncang,jy=Math.cos(t*53)*guncang;
  mulut(dt);K.t=t;K.bic=lerp(K.bic,bicara,.5);K.cam=[camN[0]+jx,camN[1]+jy,camN[2],guncang*.0012*Math.sin(t*47)];K.camB=S.camB?[...S.camB,0]:null;K.par=[Math.sin(t*.19)*20+jx*2,Math.sin(t*.23)*7+jy*2];K.pose=PS.slice(0,4);K.liar=[PS[4],S.sedot,PS[5],PS[6]];K.tub=[S.x,S.y,S.sc,S.flip];K.ch=[S.diss,S.a,S.clip,0];

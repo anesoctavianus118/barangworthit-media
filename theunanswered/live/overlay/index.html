@@ -30,6 +30,6 @@ canvas{position:absolute;inset:0;width:1080px;height:1920px;image-rendering:pixe
 (()=>{const ok=!!document.createElement('canvas').getContext('webgl2');if(!ok){document.getElementById('gl').remove();const c=document.getElementById('c');c.width=270;c.height=480}
 // jendela melebar (LIVE Studio): gambar dilebarkan penuh; di sana dipilih "Stretch to screen" sehingga bentuknya kembali normal
 const lebar=()=>{const k=Math.min(innerWidth/1080,innerHeight/1920);document.getElementById('s').style.scale=Math.max(1,innerWidth/(1080*k))+' 1'};lebar();addEventListener('resize',lebar);
-const mulai=()=>{document.documentElement.style.background=document.body.style.background='';document.getElementById('s').style.visibility='';const s=document.createElement('script');s.src=ok?'app.js':'app_lama.js';document.body.appendChild(s)};
+const mulai=()=>{document.documentElement.style.background=document.body.style.background='';document.getElementById('s').style.visibility='';const s=document.createElement('script');s.src=(ok?'app.js':'app_lama.js')+(location.protocol=='https:'?'?v=4':'');document.body.appendChild(s)};
 mulai()})();
 </script></body></html>
