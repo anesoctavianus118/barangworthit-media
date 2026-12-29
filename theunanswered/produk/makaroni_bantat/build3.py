@@ -76,15 +76,18 @@ def ease(x): x = min(1, max(0, x)); return x * x * (3 - 2 * x)
 class Kinetic:
     """Kata besar: blur->tajam, tracking menyempit, sapuan cahaya, ikut kamera, bayangan lembut."""
 
-    def __init__(self, word, size, t0, t1, y, color=(255, 236, 200), font=FA, sweep=True):
+    def __init__(self, word, size, t0, t1, y, color=(255, 236, 200), font=FA, sweep=True, kind=None, behind=None):
         self.letters = [glyph(c, size, font, color) for c in word]
+        self.kind = kind or ('sup' if font == FM else 'big'); self.word = word
+        self.behind = (self.kind == 'big') if behind is None else behind
         self.base = -32 if font == FM else -38
         self.t0, self.t1, self.y, self.sweep = t0, t1, y, sweep
 
     def draw(self, fr, t):
-        u = (t - self.t0) / 0.45; out = (self.t1 - t) / 0.25
+        u = (t - self.t0) / 0.4; out = (self.t1 - t) / 0.22
         if u <= 0 or out <= 0: return
         a = ease(u) * ease(out); sp = 50 * (1 - ease(u)) + self.base
+        ex = 1 - ease(out)  # keluar: membesar + blur, seperti terbang ke kamera
         ws = [g.shape[1] for g in self.letters]; tot = sum(ws) + sp * (len(ws) - 1)
         lay = np.zeros((self.letters[0].shape[0] + 40, int(tot) + 80, 4), np.uint8); x = 40
         for g in self.letters:
@@ -92,7 +95,9 @@ class Kinetic:
             reg[...] = np.maximum(reg, g); x += w + sp
         if lay.shape[1] > W - 60:
             sc = (W - 60) / lay.shape[1]; lay = cv2.resize(lay, None, fx=sc, fy=sc, interpolation=cv2.INTER_AREA)
-        bl = 18 * (1 - ease(u))
+        bl = 18 * (1 - ease(u)) + 14 * ex
+        zs = 1 + 0.35 * (1 - ease(u)) ** 2 + 0.25 * ex
+        if abs(zs - 1) > 0.01: lay = cv2.resize(lay, None, fx=zs, fy=zs, interpolation=cv2.INTER_LINEAR)
         if bl > 0.5: lay = cv2.GaussianBlur(lay, (0, 0), bl)
         if self.sweep:  # kilau cahaya melintas setelah huruf rapat
             v = (t - self.t0 - 0.5) / 0.6
@@ -101,7 +106,15 @@ class Kinetic:
                 band = np.exp(-((np.arange(lay.shape[1]) - cx) / 45) ** 2)[None, :, None]
                 lay[..., :3] = np.clip(lay[..., :3] + band * 120 * (lay[..., 3:4] / 255), 0, 255).astype(np.uint8)
         drift = 14 * math.sin((t - self.t0) * 1.6)
-        x0 = (W - lay.shape[1]) / 2 + drift; y0 = self.y - 6 * (t - self.t0)
+        x0 = (W - lay.shape[1]) / 2 + drift; y0 = self.y - 6 * (t - self.t0) - (lay.shape[0] - self.letters[0].shape[0] - 40) / 2
+        h_, w_ = lay.shape[:2]; xi, yi = int(max(0, x0)), int(max(0, y0))
+        reg = fr[yi:yi + h_, xi:xi + w_]
+        if reg.shape[0] == h_ and reg.shape[1] == w_:
+            wrap = cv2.GaussianBlur(reg, (0, 0), 25).astype(np.float32)
+            edge = (cv2.GaussianBlur(lay[..., 3], (0, 0), 3).astype(np.float32) / 255)[..., None]
+            core = (cv2.erode(lay[..., 3], np.ones((7, 7))).astype(np.float32) / 255)[..., None]
+            rim = np.clip(edge - core, 0, 1) * 0.9 + 0.18
+            lay[..., :3] = np.clip(lay[..., :3] * (1 - rim * 0.5) + wrap * rim * 0.5 * 1.6, 0, 255).astype(np.uint8)
         sh = lay.copy(); sh[..., :3] = 0; sh[..., 3] = (cv2.GaussianBlur(lay[..., 3], (0, 0), 14) * 0.85).astype(np.uint8)
         over(fr, sh, x0 + 6, y0 + 10, a)
         over(fr, lay, x0, y0, a)
@@ -113,9 +126,9 @@ for s in SHOTS: b.append(b[-1] + s[3])
 TX = [Kinetic('KRIUK!', 230, 0.15, b[1] - 0.1, 230), SUP('PEDASNYA BIKIN NAGIH', 0.6, b[1] - 0.1, 520),
       Kinetic('RENYAH', 210, b[1] + 0.15, b[2] - 0.1, 230), SUP('MAKARONI BANTAT', b[1] + 0.5, b[2] - 0.1, 500),
       Kinetic('SEKILO', 220, b[2] + 0.15, b[3] - 0.1, 230), SUP('PUAS BUAT RAME-RAME', b[2] + 0.5, b[3] - 0.1, 510),
-      Kinetic('Rp37.900', 170, b[2] + 1.6, b[3] - 0.1, 1460, (255, 205, 60))]
+      Kinetic('Rp37.900', 170, b[2] + 1.6, b[3] - 0.1, 1460, (255, 205, 60), kind='price', behind=False)]
 CTA = [Kinetic('CEK', 200, END + 0.05, TOT + 1, 560), Kinetic('KERANJANG', 175, END + 0.25, TOT + 1, 790, (255, 205, 60)),
-       SUP('KUNING DI BAWAH', END + 0.55, TOT + 1, 1040), Kinetic('Rp37.900', 150, END + 0.8, TOT + 1, 1240)]
+       SUP('KUNING DI BAWAH', END + 0.55, TOT + 1, 1040), Kinetic('Rp37.900', 150, END + 0.8, TOT + 1, 1240, kind='price')]
 WM = Watermark(360)
 
 p = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-',
@@ -133,7 +146,15 @@ for i in range(int(TOT * FPS)):
             fr = cv2.warpAffine(fr, M, (W, H), borderMode=cv2.BORDER_REFLECT)
             fr = cv2.addWeighted(fr, 1, np.full_like(fr, 255), 0.35 * al, 0)
         last = fr.copy()
-        for tx in TX: tx.draw(fr, t)
+        base = fr.copy()
+        for tx in TX:
+            if tx.behind: tx.draw(fr, t)
+        hsv = cv2.cvtColor(base, cv2.COLOR_BGR2HSV)
+        fg = ((hsv[..., 1] > 120) & (hsv[..., 2] > 140)).astype(np.float32)
+        fg = cv2.GaussianBlur(cv2.morphologyEx(fg, cv2.MORPH_OPEN, np.ones((3, 3))), (0, 0), 2.0)[..., None] * 0.6
+        fr = (fr * (1 - fg) + base * fg).astype(np.uint8)
+        for tx in TX:
+            if not tx.behind: tx.draw(fr, t)
     else:
         tt = t - END; dm = ease(tt / 0.3) * 0.62
         fr = cv2.addWeighted(cv2.GaussianBlur(last, (0, 0), 1 + 8 * ease(tt / 0.4)), 1 - dm, np.zeros_like(last), dm, 0)
@@ -166,14 +187,14 @@ def music(n):
     def env(L, dec): return np.exp(-np.arange(L) / sr * dec)
     hz = lambda m: 440 * 2 ** ((m - 69) / 12)
     Lk = int(0.45 * sr)
-    kick = np.tanh(1.8 * np.sin(2 * np.pi * np.cumsum(36 + 110 * env(Lk, 30)) / sr) * env(Lk, 6))
+    kick = np.tanh(1.8 * np.sin(2 * np.pi * np.cumsum(42 + 120 * env(Lk, 30)) / sr) * env(Lk, 6))
     sn = ss.lfilter(*ss.butter(2, [400 / (sr / 2), 6000 / (sr / 2)], 'band'), rng.normal(0, 1, int(0.3 * sr))) * env(int(0.3 * sr), 14)
     sn += 0.5 * np.sin(2 * np.pi * 190 * np.arange(len(sn)) / sr) * env(len(sn), 30)
     snap = ss.lfilter(*ss.butter(2, 2500 / (sr / 2), 'high'), rng.normal(0, 1, int(0.08 * sr))) * env(int(0.08 * sr), 45)
     hat = ss.lfilter(*ss.butter(2, 8000 / (sr / 2), 'high'), rng.normal(0, 1, int(0.04 * sr))) * env(int(0.04 * sr), 110)
     BAR = 4 * BEAT; nbar = int(TOT / BAR) + 1
     chords = [[57, 60, 64, 67, 71], [53, 57, 60, 64, 67], [50, 53, 57, 60, 64], [52, 56, 59, 62, 65]]  # Am9 Fmaj9 Dm9 E7(b9)
-    roots = [28, 24, 26, 23]  # E1 C1 D1 B0 — lebih dalam
+    roots = [33, 29, 26, 28]
     def rhodes(f, L):
         tt = np.arange(int(L * sr)) / sr
         w = np.sin(2 * np.pi * f * tt + 0.8 * np.sin(2 * np.pi * f * tt) * np.exp(-tt * 3)) + 0.2 * np.sin(2 * np.pi * 2 * f * tt)
@@ -193,7 +214,7 @@ def music(n):
         f0, f1 = hz(roots[c]), hz(roots[(c + 1) % 4])
         f = np.where(tt < BAR - BEAT * 0.5, f0, f0 + (f1 - f0) * np.clip((tt - (BAR - BEAT * 0.5)) / (BEAT * 0.5), 0, 1))
         f = f * (1 + 0.5 * np.exp(-tt * 35))
-        b808 = np.tanh(2.0 * np.sin(2 * np.pi * np.cumsum(f) / sr)) * np.exp(-tt * 0.4) * np.minimum(1, tt * 200)
+        b808 = np.tanh(2.6 * np.sin(2 * np.pi * np.cumsum(f) / sr)) * np.exp(-tt * 0.7) * np.minimum(1, tt * 200)
         put(sub, b808, b0, 0.75)
         put(sub, b808[:int(BEAT * 0.9 * sr)] * np.exp(-np.arange(int(BEAT * 0.9 * sr)) / sr * 3), b0 + 1.5 * BEAT, 0.5)
     # melodi lembut (bell) di atas akord
@@ -209,14 +230,14 @@ def music(n):
         rv = ss.lfilter(*ss.butter(2, [300 / (sr / 2), 7000 / (sr / 2)], 'band'), rng.normal(0, 1, L)) * (tt / tt[-1]) ** 3
         put(drums, rv, c - BEAT * 2, 0.22)
         Lb = int(1.6 * sr); tb = np.arange(Lb) / sr
-        put(sub, np.tanh(3 * np.sin(2 * np.pi * np.cumsum(hz(28) * (1 + 1.2 * np.exp(-tb * 12))) / sr)) * np.exp(-tb * 1.4), c, 0.9)
+        put(sub, np.tanh(3 * np.sin(2 * np.pi * np.cumsum(hz(33) * (1 + 1.2 * np.exp(-tb * 12))) / sr)) * np.exp(-tb * 1.4), c, 0.9)
     sc = 1 - 0.5 * np.exp(-((t % (BAR / 2)) / BEAT) * 6)  # sidechain halus
     keys = ss.lfilter(*ss.butter(2, 5000 / (sr / 2)), keys)
     reverb = np.zeros(n)
     for d, g in ((0.11, 0.35), (0.23, 0.25), (0.37, 0.18), (0.53, 0.12)):
         k0 = int(d * sr); reverb[k0:] += keys[:n - k0] * g
-    sub = ss.lfilter(*ss.butter(2, 140 / (sr / 2)), sub)
-    mix = drums * 0.8 + (keys + reverb) * sc * 0.9 + sub * 1.75
+    sub = ss.lfilter(*ss.butter(2, 180 / (sr / 2)), sub)
+    mix = drums * 0.85 + (keys + reverb) * sc * 0.9 + sub * 1.35
     mix = np.tanh(mix * 1.2) / np.tanh(1.2)
     return mix / (np.abs(mix).max() + 1e-9) * 0.8
 
@@ -224,12 +245,32 @@ def music(n):
 for j, (f, c0, c1, d) in enumerate(SHOTS):
     x = clip_audio(f, c0, c1, d); s0 = int(b[j] * sr); a[s0:s0 + len(x)] += x[:n - s0] * 0.25
 a += music(n) * 1.0
+def sfx_text(kind, L=0.5):
+    tt = np.arange(int(L * sr)) / sr; r = np.random.default_rng(len(kind))
+    if kind == 'big':   # swoosh naik + hantaman rendah
+        nz = ss.lfilter(*ss.butter(2, [400 / (sr / 2), 6000 / (sr / 2)], 'band'), r.normal(0, 1, len(tt)))
+        sw = nz * np.clip(tt / 0.18, 0, 1) ** 2 * np.exp(-np.clip(tt - 0.18, 0, None) * 25) * 0.5
+        th = np.sin(2 * np.pi * np.cumsum(60 + 140 * np.exp(-np.clip(tt - 0.2, 0, None) * 25)) / sr) * np.exp(-np.clip(tt - 0.2, 0, None) * 12) * (tt > 0.2)
+        return sw + th * 0.8, 0.2
+    if kind == 'sup':   # klik halus
+        return np.sin(2 * np.pi * 1800 * tt) * np.exp(-tt * 60) * 0.35 + r.normal(0, 1, len(tt)) * np.exp(-tt * 150) * 0.15, 0.0
+    # price: "ka-ching"
+    ch = sum(np.sin(2 * np.pi * f * tt) * np.exp(-tt * 6) for f in (2093, 2637, 3136)) / 3
+    return (ch * (tt > 0.06) + r.normal(0, 1, len(tt)) * np.exp(-tt * 80) * 0.3) * 0.6, 0.0
+
+
+sfx = np.zeros(n)
+for tx in TX + CTA:
+    x, lead = sfx_text(tx.kind); s0 = int(max(0, tx.t0 + 0.05 - lead) * sr)
+    if s0 < n: L = min(len(x), n - s0); sfx[s0:s0 + L] += x[:L]
+
 vr, vo = wavfile.read('vo.wav'); vo = vo.astype(np.float32) / 32768
 if vo.ndim > 1: vo = vo.mean(1)
 vo = ss.resample_poly(vo, sr, vr)
 st0 = int(0.2 * sr); vo = vo[:n - st0]
 env = np.zeros(n); env[st0:st0 + len(vo)] = np.abs(vo); env = np.convolve(env, np.ones(4410) / 4410, 'same')
 a = a / (np.abs(a).max() + 1e-9) * 0.62 * (1 - 0.4 * np.clip(env * 12, 0, 1))
+a += sfx / (np.abs(sfx).max() + 1e-9) * 0.42
 a[st0:st0 + len(vo)] += vo / np.abs(vo).max() * 0.95
 a = a / np.abs(a).max() * 0.9; wavfile.write('/tmp/mk3_a.wav', sr, (a * 32767).astype(np.int16))
 subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', '/tmp/mk3_v.mp4', '-i', '/tmp/mk3_a.wav', '-af', 'loudnorm=I=-14:TP=-1.5',
