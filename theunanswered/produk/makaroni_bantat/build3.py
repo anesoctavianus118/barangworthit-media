@@ -188,7 +188,6 @@ def music(n):
             put(drums, hat, b0 + q * BEAT / 2, 0.11 if q % 2 else 0.07)
         if bar % 2 == 1:
             for q in range(6): put(drums, hat, b0 + 3 * BEAT + q * BEAT / 6, 0.06 + q * 0.012)
-        for m in chords[c]: put(keys, rhodes(hz(m), BAR * 1.05), b0, 0.09)
         # 808 panjang & dalam, glide ke root berikutnya di ujung birama
         L = int(BAR * sr); tt = np.arange(L) / sr
         f0, f1 = hz(roots[c]), hz(roots[(c + 1) % 4])
@@ -203,12 +202,12 @@ def music(n):
     for rep in range(int(TOT / (16 * BEAT)) + 1):
         for pos, m in mel:
             at = rep * 16 * BEAT + pos * BEAT
-            if at < END: put(keys, rhodes(hz(m), BEAT * 1.5) * env(int(BEAT * 1.5 * sr), 3), at, 0.11)
+            pass  # tanpa melodi (permintaan pemilik)
     cuts = list(np.cumsum([s[3] for s in SHOTS]))
     for c in cuts:  # tarikan reverse + drop 808 berat di tiap potongan
         L = int(BEAT * 2 * sr); tt = np.arange(L) / sr
         rv = ss.lfilter(*ss.butter(2, [300 / (sr / 2), 7000 / (sr / 2)], 'band'), rng.normal(0, 1, L)) * (tt / tt[-1]) ** 3
-        put(keys, rv, c - BEAT * 2, 0.22)
+        put(drums, rv, c - BEAT * 2, 0.22)
         Lb = int(1.6 * sr); tb = np.arange(Lb) / sr
         put(sub, np.tanh(3 * np.sin(2 * np.pi * np.cumsum(hz(33) * (1 + 1.2 * np.exp(-tb * 12))) / sr)) * np.exp(-tb * 1.4), c, 0.9)
     sc = 1 - 0.5 * np.exp(-((t % (BAR / 2)) / BEAT) * 6)  # sidechain halus
