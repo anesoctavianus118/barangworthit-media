@@ -5,9 +5,9 @@ window.CFG = {
   SUARA_EFEK: 0.5,            // 0 = tanpa efek suara, 1 = penuh
   VOLUME_SUARA: 1,            // suara Sang Penjaga, 0 = mati
   MUSIK: 0.35,                // volume backsound, 0 = mati
-  SAPA_JEDA_DETIK: 3,         // jeda antar sapaan komentar
+  SAPA_JEDA_DETIK: 2,         // jeda antar sapaan komentar
   SAPA_ULANG_MENIT: 5,        // orang yang sama disapa lagi setelah ... menit
-  JUALAN_AKTIF: true,         // true = tampilkan penawaran etalase
+  JUALAN_AKTIF: false,        // true = tampilkan penawaran etalase (dimatikan 29 Des: LIVE belanja dengan suara AI rawan dibatasi)
   JUALAN_TIAP_MENIT: 10,
   JUALAN_LAMA_DETIK: 20,
   PRODUK: [
@@ -212,6 +212,71 @@ window.CFG = {
     "Mau aku buka arsip rahasia? Ada caranya di menu.",
     "Senter yang kubawa ke tempat angker ada di keranjang kuning."
   ],
+  // ---- bagian baru 29 Des malam ----
+  // nama depan yang bisa diucapkan suaranya; nama akun dicocokkan ke daftar ini
+  NAMA_SUARA: "Adi Aditya Agung Agus Ahmad Aini Aisyah Aji Akbar Alex Ali Alya Amanda Amel Amin Ana Andi Andika Andre Anggi Anggun Anisa Anton Ardi Arif Aris Arya Asep Astrid Ayu Azis Bagas Bagus Bambang Bayu Bella Bima Budi Bunga Cahya Candra Cici Cinta Citra Dani Daffa David Deden Dedi Della Deni Desi Dewi Dian Didik Dika Dimas Dina Dinda Dito Doni Dwi Edi Eka Eko Elsa Endang Erik Evan Fajar Farah Farhan Fatimah Febri Feri Fikri Firman Fitri Galang Galih Gilang Gita Hadi Hana Hani Hari Hasan Hendra Hendri Heru Ilham Imam Indah Indra Intan Iqbal Ira Irfan Irma Irwan Iwan Jaka Jessica Joko Joni Kevin Kiki Kurnia Laila Lala Lestari Lia Lina Linda Lisa Lukman Lulu Mala Maman Maria Maya Mega Melati Mila Mira Mega Nadia Nanda Nando Naufal Nia Niko Nina Nita Nova Novi Nur Oki Pandu Prima Putra Putri Raffi Rafi Rahma Rahmat Raka Rangga Rani Ratna Reni Reza Rian Riana Rico Rika Riko Rina Rini Rio Risa Riska Rizal Rizki Robi Roni Rudi Sandi Santi Sari Satria Septi Sinta Siska Siti Slamet Sri Surya Tania Tari Tasya Tika Tina Tini Toni Tono Tri Udin Umar Vina Wahyu Wati Wawan Widi Wira Wulan Yanti Yanto Yoga Yogi Yudi Yuli Yuni Yusuf Zahra Zaki".split(" "),
+  // diucapkan setelah nama orangnya
+  SAPA_NAMA: ["Duduklah dekat api. Malam ini panjang.","Aku sudah menunggumu dari tadi.","Akhirnya kamu datang juga.","Kamu datang sendirian, atau ada yang ikut di belakangmu?","Pilih tempat dudukmu. Jangan yang paling ujung.","Senang kamu mampir. Ceritakan kotamu.","Apinya langsung membesar waktu kamu masuk.","Pelan-pelan jalannya. Yang di hutan tidak suka suara keras.","Kamu lewat jalan yang mana tadi? Semoga bukan yang gelap.","Selamat datang di api unggun ini.","Aku ingat namamu. Dari mana, ya?","Hangatkan dulu tanganmu.","Kamu orang yang berani. Kebanyakan cuma lewat.","Tulis satu hal yang paling kamu takuti."],
+  PANGGIL: ["Kamu memanggilnya. Sekarang dia datang."],
+  SEBUT: ["Kamu masih di sana?","Menurutmu siluet tadi mau ke mana?","Jangan tidur dulu. Ceritanya belum selesai.","Kamu diam saja. Ada yang berdiri di belakangmu?","Menurutmu, mana yang lebih seram: hutan, laut, atau rumah kosong?","Giliranmu. Ceritakan satu kejadian aneh."],
+  // komentar yang mengandung kata ini dijawab langsung (kata dipisah "|")
+  JAWAB: [
+    ["halo|hai|hallo|assalamualaikum|permisi", ["Salam juga. Silakan mendekat ke api.","Hai. Suaramu terdengar sampai ke tepi hutan."]],
+    ["takut|serem|seram|merinding|ngeri", ["Takut itu wajar. Artinya kamu masih waspada.","Kalau merinding, jangan lihat ke belakang dulu."]],
+    ["siapa kamu|siapa kau|kamu siapa|ini siapa", ["Aku hanya menjaga api ini. Dan pertanyaan yang belum terjawab.","Pertanyaan bagus. Aku juga masih mencari jawabannya."]],
+    ["hantu|setan|jin|kunti|pocong", ["Jangan sebut keras-keras. Nanti dia kira dipanggil.","Kamu pernah melihatnya? Ceritakan di sini."]],
+    ["bohong|hoax|hoaks|gak percaya|ga percaya|tidak percaya", ["Tidak percaya itu bagus. Dari situ penyelidikan dimulai.","Boleh ragu. Fakta kuceritakan sebagai fakta, legenda sebagai legenda."]],
+    ["cerita|ceritain|ceritakan", ["Sebut nama kotamu. Siapa tahu aku punya ceritanya.","Cerita dibuka lewat menu di atas. Atau tulis nama kotamu."]],
+    ["kepala|lampu|lentera", ["Lentera ini tidak pernah kumatikan. Aku tidak mau tahu akibatnya.","Kepalaku? Tenang, ini tidak panas. Cuma hangat."]],
+    ["ngantuk|tidur|mimpi", ["Tidurlah. Kalau nanti bermimpi tentang api unggun, itu aku.","Sebelum tidur, periksa kolong tempat tidurmu. Bercanda. Mungkin."]],
+    ["keren|bagus|mantap|suka", ["Terima kasih. Apinya ikut senang.","Kamu baik sekali. Duduk lebih dekat."]],
+    ["dimana|di mana|lokasi", ["Tempat ini tidak ada di peta. Tapi kamu sudah menemukannya.","Di tepi hutan. Hutan yang mana, itu rahasia."]]
+  ],
+  // saat dia berdiri, pergi, mengintip, kembali
+  LAKON: {
+    pergi:["Sebentar. Aku mendengar sesuatu di sana.","Jaga apiku. Aku tidak lama.","Ada langkah kaki tadi. Biar kuperiksa.","Kakiku pegal. Aku mau berkeliling dulu."],
+    intip:["Kalian masih di sana, kan?","Jangan berisik. Dia belum melihatku.","Dari sini kalian kelihatan jelas.","Siapa yang tadi menyentuh apiku?","Hitung sampai tiga. Aku kembali."],
+    kembali:["Tidak ada siapa-siapa. Itu yang membuatku khawatir.","Aku cuma menemukan jejak. Menuju ke sini.","Sudah kuperiksa. Dia pergi. Untuk sekarang.","Terima kasih sudah menjaga apiku."],
+    usir:["Mundur! Api ini bukan untukmu.","Jangan sentuh mereka!","Kembali ke tempatmu!","Sudah kubilang, jangan mendekat!"],
+    selesai:["Sudah kuperiksa. Dia pergi. Untuk sekarang.","Sudah aman. Dia tidak suka cahaya.","Lenteraku agak panas. Tapi kalian selamat.","Dia akan kembali. Tapi bukan malam ini."],
+    dekat:["Mendekatlah. Yang ini cuma untuk kalian.","Aku mau memastikan kalian masih bernapas.","Lihat baik-baik. Ada sesuatu di dalam lentera ini.","Kalau layar kalian mendadak gelap, itu bukan ulahku."],
+    jauh:["Kalian lihat cahayaku dari sana?","Kabutnya tebal sekali di sebelah sini.","Dari jauh, api kalian kelihatan kecil sekali."],
+    tegak:["Berdiri di sini lebih hangat.","Malam begini, dulu orang bercerita sampai pagi.","Pohon itu lebih tua dari semua cerita yang kutahu.","Kalau api ini padam, jangan ada yang bergerak."]
+  },
+  // saat siluet muncul di kejauhan
+  SILUET: {
+    jangkung:["Yang tinggi itu bukan pohon. Pohon tidak melangkah.","Dia berhenti kalau dilihat. Coba tatap terus."],
+    pengamat:["Jangan melambai. Dia cuma mengamati.","Dia muncul lagi di balik hutan. Matanya tidak pernah berkedip bersamaan."],
+    buto:["Dalam cerita Jawa, raksasa seperti itu disebut Buto.","Tanahnya bergetar. Ada Buto yang lewat."],
+    naga:["Lihat ke langit. Orang dulu menyebutnya Naga.","Dalam banyak cerita Nusantara, naga itu penjaga. Semoga yang ini juga."],
+    garuda:["Bayangan sebesar itu… dalam cerita lama namanya Garuda.","Merunduk. Garuda sedang melintas."],
+    kunti:["Kalau tawanya terdengar jauh, konon dia justru dekat.","Ada kain putih di dekat pohon. Padahal tidak ada angin."],
+    genderuwo:["Di balik pohon itu, ada yang lebih besar dari pohonnya.","Kata orang tua, Genderuwo suka menunggu di pohon besar."],
+    kereta:["Dengar suara kudanya? Kereta itu tidak pernah berhenti di sini.","Kereta kencana. Jangan ikut naik kalau ditawari."]
+  },
+  SEPI_BARU: [
+    "Ketik monster, kalau kalian berani memanggilnya.",
+    "Satu pertanyaan malam ini: lebih baik tahu jawabannya, atau tetap penasaran?",
+    "Kalau kamu bisa kembali ke satu tahun, tahun berapa? Tulis.",
+    "Ada yang pernah tersesat di gunung? Bagaimana kamu pulang?",
+    "Tulis angka satu sampai sepuluh. Seberapa berani kamu malam ini?",
+    "Kata orang, anjing melolong karena melihat yang tidak kita lihat. Kamu percaya?",
+    "Suara apa yang paling mengganggumu di malam hari?",
+    "Aku mengumpulkan pertanyaan, bukan jawaban. Punya satu untukku?",
+    "Di rumahmu, ruangan mana yang paling jarang dimasuki?",
+    "Bayanganku tadi bergerak lebih dulu. Mungkin cuma apinya.",
+    "Rumah tua, sekolah kosong, atau rumah sakit lama? Pilih satu.",
+    "Kalau ada yang mengetuk jam tiga pagi, kamu buka atau diam?",
+    "Ada yang menghitung bintang? Tadi jumlahnya berkurang satu.",
+    "Cerita seram dari nenekmu dulu apa? Aku mau dengar.",
+    "Kayu ini hampir habis. Untung ceritanya belum.",
+    "Kabutnya naik lagi. Biasanya sesudah ini ada yang lewat.",
+    "Naskah Voynich sudah berabad-abad tidak terbaca. Kamu mau coba?",
+    "Mesin Antikythera umurnya sekitar dua ribu tahun. Siapa yang mengajari pembuatnya?",
+    "Sinyal Wow! terdengar sekali di tahun 1977. Menurutmu, siapa yang mengirim?",
+    "Danau, gunung, atau laut? Semua punya penunggu versi masing-masing.",
+    "Kalau kamu menemukan pintu di tengah hutan, kamu buka?"
+  ],
   // komentar yang menyebut kota ini dijawab dengan ceritanya
   KOTA: {
     "semarang":"kotamu punya Lawang Sewu. Ruang bawah tanahnya pernah jadi penjara.",
@@ -221,8 +286,25 @@ window.CFG = {
     "sukabumi":"daerahmu punya kamar 308. Warga percaya itu milik Ratu Laut Selatan.",
     "magetan":"dekat rumahmu ada Lawu. Pendaki bercerita tentang Pasar Setan.",
     "karanganyar":"dekat rumahmu ada Lawu. Pendaki bercerita tentang Pasar Setan.",
-    "jakarta":"di Kepulauan Seribu ada Pulau Onrust, dengan legenda Maria van de Velde."
+    "jakarta":"di Kepulauan Seribu ada Pulau Onrust, dengan legenda Maria van de Velde.",
+    "surabaya":"kotamu punya Hotel Majapahit. Tahun 1945, bendera di atas gedung itu dirobek.",
+    "makassar":"kotamu punya Benteng Rotterdam. Pangeran Diponegoro pernah ditahan di sana.",
+    "bandung":"kotamu punya Gua Jepang dan Gua Belanda di Dago. Lorongnya gelap sekali.",
+    "bukittinggi":"kotamu punya Lobang Jepang. Terowongannya sekitar 1.470 meter.",
+    "yogyakarta":"kotamu punya Sumur Gumuling, bangunan bawah tanah di kompleks Taman Sari.",
+    "jogja":"kotamu punya Sumur Gumuling, bangunan bawah tanah di kompleks Taman Sari.",
+    "bali":"di pulaumu ada Desa Trunyan. Di sana ada pemakaman tanpa penguburan, di bawah pohon tua.",
+    "manado":"di daerahmu ada waruga. Kubur batu kuno yang bentuknya seperti rumah kecil.",
+    "toraja":"daerahmu punya tau-tau. Patung kayu yang menjaga makam di tebing.",
+    "cirebon":"kotamu punya Gua Sunyaragi. Dulu keluarga keraton menyepi di sana.",
+    "cianjur":"daerahmu punya Gunung Padang. Umur situs batunya masih diperdebatkan.",
+    "bogor":"daerahmu pernah dicatat punya 322 hari guntur dalam setahun.",
+    "palembang":"kotamu dikaitkan dengan Sriwijaya. Letak pusat kerajaannya masih diperdebatkan.",
+    "medan":"tidak jauh darimu ada Danau Toba. Bekas letusan raksasa sekitar 74.000 tahun lalu.",
+    "lampung":"dari perairanmu, Anak Krakatau berdiri di bekas letusan tahun 1883."
   },
   FIKSI: ["topi","uang"],
   NAMA_TERLARANG: ["anjing","anjg","bangsat","babi","kontol","memek","ngentot","jancok","goblok","tolol","pepek","fuck","bitch","nigg","porn","bokep","slot","judi","gacor"]
 };
+
+{const c=window.CFG;c.NAMA_SUARA=[...new Set(c.NAMA_SUARA)];c.SEPI=c.SEPI.concat(c.SEPI_BARU)}
