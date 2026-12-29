@@ -49,7 +49,7 @@ Total tambahan durasi ±5–7 dtk (bagian tengah boleh tumpang-tindih dengan nar
    Varian: sesekali bisa dibalik di AWAL video — ia MUNCUL dari liontin yang jatuh di lokasi cerita (tiba dari masa lain), cocok untuk cerita sejarah ("ia datang ke tahun 1908…").
    Rotasi penutup: api padam (tiupan/hujan/redup/dipadamkan jari) ↔ tersedot liontin; jangan sama 2 video berturut-turut.
 
-10. PUSTAKA PEMBUKA & PENUTUP (digilir; catat di episodes/*.json "mascot.pembuka"/"mascot.penutup"; tidak boleh sama dengan 3 video terakhir). Hook narasi tetap di detik 0.
+10. PUSTAKA PEMBUKA & PENUTUP — [29 Des: PEMBUKA DIHAPUS, hanya PENUTUP T1–T10 yang dipakai] (digilir; catat di episodes/*.json "mascot.pembuka"/"mascot.penutup"; tidak boleh sama dengan 3 video terakhir). Hook narasi tetap di detik 0.
 PEMBUKA (±1–1,5 dtk):
  P1 Korek dinyalakan — percik korek di kaca lentera, api hidup, ia "bangun".
  P2 Tiba dari liontin — liontin jatuh di lokasi, pusaran terbalik, ia keluar dari dalamnya (cocok cerita sejarah, tampil tahun di layar).

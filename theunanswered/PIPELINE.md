@@ -1,3 +1,8 @@
+## 🏮 PEMBUKA & PENUTUP SANG PENJAGA (pemilik 29 Des 14.31) — WAJIB
+- PEMBUKA P1–P10 DIHAPUS: video langsung hook/topik, tanpa adegan kemunculan & tanpa perkenalan.
+- PENUTUP T1–T10 TETAP DIPAKAI (daftar di brand.md poin 10: api padam, dipadamkan jari, tersedot liontin/teleport, tutup buku, berjalan menjauh, hujan, jadi patung, liontin dilempar, jadi bara/kunang-kunang, menulis '?'). ±2 dtk, gaya komik 2.5D + pixel blok 4, dibuat klip Veo/Flow dari aset Sang Penjaga; digilir, tidak sama dengan 3 video terakhir, catat di episodes/*.json "mascot.penutup".
+- Urutan akhir video: animasi penutup Sang Penjaga (lentera menghilang) → EndCard gaya awal ('?' api + huruf + garis merah, tools/logo_anim.py). Watermark = logo lentera (Watermark(400), tengah atas).
+
 ## 🛒 PROMOSI PRODUK MULAI 29 DES 13.20 (pemilik): saat menampilkan/menawarkan produk affiliate JANGAN pakai animasi/ilustrasi produk. Pakai FOTO ASLI produk (dari halaman produk TikTok Shop/penjual) yang diedit semenarik mungkin: potong rapi, latar bersih/gradasi, bayangan & kilau, label harga/diskon besar, badge "Terlaris"/"Cek keranjang kuning", 2–3 foto detail/manfaat, teks manfaat singkat. Berlaku untuk adegan produk di video cerita DAN video jualan murni (tanpa unsur horor). Bagian cerita tetap gaya komik dark fantasy + pixel. Cara membuat foto produk menarik: theunanswered/prompt_produk.md (foto asli jadi subjek Flow + adegan iklan dinamis).
 
 ## 🚫 NASKAH MULAI 29 DES 13.17 (pemilik): HAPUS perkenalan "Aku Sang Penjaga…" (terdengar cringe). Langsung masuk topik; Sang Penjaga tetap narator yang menjelaskan dengan nada misterius, tapi TIDAK pernah memperkenalkan diri/menyebut namanya di narasi. (Tetap boleh tampil visual & di bubble LIVE berlabel "SANG PENJAGA".)
