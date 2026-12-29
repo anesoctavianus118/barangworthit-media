@@ -28,5 +28,7 @@ canvas{position:absolute;inset:0;width:1080px;height:1920px;image-rendering:pixe
 <script src="config.js"></script><script src="mesin.js"></script><script>
 // kalau WebGL2 tidak ada, pakai versi lama supaya layar tidak pernah kosong
 (()=>{const ok=!!document.createElement('canvas').getContext('webgl2');if(!ok){document.getElementById('gl').remove();const c=document.getElementById('c');c.width=270;c.height=480}
-const s=document.createElement('script');s.src=ok?'app.js':'app_lama.js';document.body.appendChild(s)})();
+const mulai=()=>{document.documentElement.style.background=document.body.style.background='';document.getElementById('s').style.visibility='';const s=document.createElement('script');s.src=ok?'app.js':'app_lama.js';document.body.appendChild(s)};
+// sumber Link yang melebar (salinan kecil di LIVE Studio) dibuat kosong, tembus pandang, tanpa suara
+if(innerWidth>innerHeight&&!/[?&](uji|tes)/.test(location.search)){document.documentElement.style.background=document.body.style.background='transparent';document.getElementById('s').style.visibility='hidden';const f=()=>{if(innerWidth<=innerHeight){removeEventListener('resize',f);mulai()}};addEventListener('resize',f)}else mulai()})();
 </script></body></html>
