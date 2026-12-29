@@ -11,11 +11,12 @@ FA = glob.glob('/usr/share/fonts/**/Anton*.ttf', recursive=True)[0]
 FM = '/usr/share/fonts/truetype/google-fonts/ofl/montserrat/Montserrat[wght].ttf'
 
 # urutan shot: (file, mulai_klip, akhir_klip, durasi_tayang)
-SHOTS = [('veo/orbit.mp4', 0.0, 6.0, 4.2), ('veo/minyak.mp4', 0.3, 8.0, 4.8), ('veo/mangkuk.mp4', 0.0, 8.0, 5.0)]
+SHOTS = [('veo/orbit.mp4', 0.3, 6.3, 4.0), ('veo/minyak.mp4', 0.3, 8.0, 6.0), ('veo/mangkuk.mp4', 1.5, 8.0, 4.0)]  # potongan tepat di birama (120 bpm)
 SHOTS = [s for s in SHOTS if os.path.exists(s[0])]
 if len(SHOTS) == 2:  # tanpa orbit: mangkuk jadi hook, minyak, lalu mangkuk lagi
     SHOTS = [('veo/mangkuk.mp4', 3.0, 8.0, 3.6), ('veo/minyak.mp4', 0.3, 8.0, 5.4), ('veo/mangkuk.mp4', 0.0, 6.0, 5.0)]
-END = sum(s[3] for s in SHOTS); TOT = END + 2.6
+END = sum(s[3] for s in SHOTS); TOT = END + 2.5
+BPM = 120; BEAT = 60 / BPM
 
 
 def load(f):
@@ -124,7 +125,8 @@ for i in range(int(TOT * FPS)):
     t = i / FPS
     if t < END:
         k = max(j for j in range(len(SHOTS)) if b[j] <= t); f, c0, c1, d = SHOTS[k]; u = (t - b[k]) / d
-        fr = grade(grab(f, c0 + (c1 - c0) * u, 1.0 + 0.06 * u))
+        ph = (t % BEAT) / BEAT; pulse = 0.018 * math.exp(-ph * 6)
+        fr = grade(grab(f, c0 + (c1 - c0) * u, 1.0 + 0.06 * u + pulse))
         tk = t - b[k]
         if k > 0 and tk < 0.18:  # potongan cepat: flash putih + zoom-punch
             al = 1 - tk / 0.18; M = cv2.getRotationMatrix2D((W / 2, H / 2), 0, 1 + 0.12 * al)
@@ -153,20 +155,59 @@ def clip_audio(f, c0, c1, d):
     return ss.resample(x, int(d * sr)) if len(x) else np.zeros(int(d * sr))
 
 
+def music(n):
+    """Lagu orisinal 120 bpm, A minor: kick 4/4, clap 2&4, hihat 16-an, bass sinkop, hook pluck catchy,
+    riser + impact di tiap potongan, snare roll sebelum CTA."""
+    t = np.arange(n) / sr; out = np.zeros(n); rng = np.random.default_rng(5)
+    def put(x, at, g=1.0):
+        s0 = int(at * sr)
+        if s0 >= n: return
+        L = min(len(x), n - s0); out[s0:s0 + L] += x[:L] * g
+    def env(L, dec): return np.exp(-np.arange(L) / sr * dec)
+    kick = (lambda L: np.sin(2 * np.pi * np.cumsum(45 + 110 * env(L, 28)) / sr) * env(L, 9))(int(0.35 * sr))
+    clap = ss.lfilter(*ss.butter(2, [900 / (sr / 2), 6000 / (sr / 2)], 'band'), rng.normal(0, 1, int(0.2 * sr))) * env(int(0.2 * sr), 22)
+    hat = ss.lfilter(*ss.butter(2, 7000 / (sr / 2), 'high'), rng.normal(0, 1, int(0.05 * sr))) * env(int(0.05 * sr), 90)
+    nb = int(TOT / BEAT) + 1
+    for k in range(nb):
+        tb = k * BEAT
+        if tb >= TOT: break
+        put(kick, tb, 0.9)
+        if k % 2 == 1: put(clap, tb, 0.45)
+        for q in range(4): put(hat, tb + q * BEAT / 4, 0.16 if q % 2 else 0.09)
+    def note(f, L, dec=6, kind='pluck'):
+        tt = np.arange(int(L * sr)) / sr
+        if kind == 'bass': w = np.sign(np.sin(2 * np.pi * f * tt)) * 0.5 + np.sin(2 * np.pi * f * tt)
+        else: w = sum(np.sin(2 * np.pi * f * h * tt) / h for h in (1, 2, 3)) + 0.3 * np.sin(2 * np.pi * f * 1.005 * tt)
+        return w * np.exp(-tt * dec) * np.minimum(1, tt * 400)
+    hz = lambda m: 440 * 2 ** ((m - 69) / 12)
+    # bass (A1 G1 F1 G1) pola sinkop per birama
+    roots = [33, 33, 31, 29]
+    for bar in range(int(TOT / (4 * BEAT)) + 1):
+        r = roots[bar % 4]
+        for pos in (0, 0.75, 1.5, 2.5, 3.0, 3.5):
+            put(ss.lfilter(*ss.butter(2, 400 / (sr / 2)), note(hz(r + (12 if pos in (1.5, 3.5) else 0)), BEAT * 0.45, 9, 'bass')), bar * 4 * BEAT + pos * BEAT, 0.22)
+    # hook pluck 2 birama (A minor pentatonik) — mulai detik 0, berulang
+    hook = [(0, 76), (0.5, 79), (1.0, 81), (1.5, 79), (2.0, 76), (2.75, 74), (3.0, 76), (3.5, 72),
+            (4.0, 76), (4.5, 79), (5.0, 81), (5.5, 84), (6.0, 81), (6.5, 79), (7.0, 76), (7.5, 79)]
+    for rep in range(int(TOT / (8 * BEAT)) + 1):
+        for pos, m in hook:
+            at = rep * 8 * BEAT + pos * BEAT
+            if at < END: put(note(hz(m), BEAT * 0.9, 7), at, 0.13)
+    # riser sebelum tiap potongan + impact di potongan
+    cuts = list(np.cumsum([s[3] for s in SHOTS]))
+    for c in cuts:
+        L = int(BEAT * 2 * sr); tt = np.arange(L) / sr
+        rs = ss.lfilter(*ss.butter(2, [800 / (sr / 2), 8000 / (sr / 2)], 'band'), rng.normal(0, 1, L)) * (tt / tt[-1]) ** 2
+        put(rs, c - BEAT * 2, 0.22)
+        put(kick * 1.0 + 0.4 * np.sin(2 * np.pi * 38 * np.arange(len(kick)) / sr) * env(len(kick), 4), c, 0.9)
+    for q in range(8): put(clap, END - BEAT * 2 + q * BEAT / 4, 0.12 + q * 0.04)  # snare roll -> CTA
+    out = ss.lfilter(*ss.butter(1, 18000 / (sr / 2)), out)
+    return out / (np.abs(out).max() + 1e-9) * 0.7
+
+
 for j, (f, c0, c1, d) in enumerate(SHOTS):
-    x = clip_audio(f, c0, c1, d); s0 = int(b[j] * sr); a[s0:s0 + len(x)] += x[:n - s0] * 0.55
-beat = 60 / 124; tt = np.arange(n) / sr
-for kb in range(int(TOT / beat)):
-    s = int(kb * beat * sr); L = int(0.22 * sr)
-    if s + L > n: break
-    e = np.exp(-np.arange(L) / sr * 18); a[s:s + L] += 0.5 * np.sin(2 * np.pi * (52 + 70 * np.exp(-np.arange(L) / sr * 30)) * np.arange(L) / sr) * e
-    hh = int((kb * beat + beat / 2) * sr)
-    if hh + 1800 < n: a[hh:hh + 1800] += np.random.default_rng(kb).normal(0, 1, 1800) * np.exp(-np.arange(1800) / 260) * 0.07
-for tb in b[1:]:  # whoosh di tiap potongan
-    s = int(max(0, tb - 0.18) * sr); L = int(0.3 * sr)
-    if s + L < n:
-        nz = np.random.default_rng(int(tb * 10)).normal(0, 1, L); nz = ss.lfilter(*ss.butter(2, [600 / (sr / 2), 5000 / (sr / 2)], 'band'), nz)
-        a[s:s + L] += nz * np.sin(np.linspace(0, np.pi, L)) * 0.25
+    x = clip_audio(f, c0, c1, d); s0 = int(b[j] * sr); a[s0:s0 + len(x)] += x[:n - s0] * 0.35
+a += music(n) * 1.0
 vr, vo = wavfile.read('vo.wav'); vo = vo.astype(np.float32) / 32768
 if vo.ndim > 1: vo = vo.mean(1)
 vo = ss.resample_poly(vo, sr, vr)
