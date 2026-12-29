@@ -77,3 +77,7 @@ Daftar dicek ulang setelah 2–3 LIVE pertama: gift yang benar-benar sering masu
 - Untuk chat utama: overlay LIVE yang dipakai = theunanswered/live/overlay/ (app.js, config.js). Gabungkan kalimat_idle & bubble chat ke situ; jangan bikin overlay kedua. LIVE Studio membaca versi GitHub Pages, jadi cukup push (aktif ±2–3 mnt). Tes tombol: tambah ?uji.
 - Salinan C:\Users\ANES\LIVE-SangPenjaga di PC rumah hanya untuk uji coba dan bisa tertinggal dari repo.
 - Belum selesai: login TikTok (QR) di TikFinity, tempel sumber Link di LIVE Studio, bukti status "TikFinity tersambung", tes gift asli. Pemilik condong ke opsi B (etalase nyala, ?jual).
+### Gerakan kecil saat diam (pemilik 08.33): tiap pose ada gerakan, termasuk saat duduk.
+Duduk: buka jam saku & lihat jam · aduk api pakai tongkat · rapikan syal · menoleh ke siluet · buka buku "?" lalu tutup · gosok tangan di dekat api · ketuk-ketuk jari di lutut · kepala lentera miring, api membesar sebentar.
+Berdiri/jalan: tangan di belakang punggung · angkat tangan menunjuk hutan · berhenti & menunduk melihat tanah · menepuk debu mantel.
+Produksi: klip pendek (Flow image-to-video dari frame duduk/berdiri; mulai & akhir di pose yang sama) → diputar acak bersama kalimat idle + bubble. Mulai dari 4 gerakan duduk, tambah bertahap sesuai kredit.
