@@ -6,7 +6,7 @@ const cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),ez=v=>{v=cl(v);return v*v*(3-2*v
 const fit=()=>{const k=Math.min(innerWidth/1080,innerHeight/1920);$('s').style.transform=`scale(${k})`};fit();addEventListener('resize',fit);
 const M=Mesin($('gl'),C.PIKSEL||3),W=M.W,H=M.H,cv=$('c');$('gl').addEventListener('webglcontextlost',()=>setTimeout(()=>location.reload(),1500));cv.width=W;cv.height=H;const g=cv.getContext('2d');g.imageSmoothingEnabled=false;
 const U=W/786;                                  // satuan gambar: piksel ilustrasi (786 x 1397)
-const BAY=new Image;BAY.src='img/bayangan.png';
+const BAY=new Image;BAY.src=(window.IMG||{})['bayangan.png']||'img/bayangan.png';
 
 /* ---------- suara (sintesis, tanpa file) ---------- */
 let A,vol;try{A=new AudioContext;vol=A.createGain();vol.gain.value=C.SUARA_EFEK;vol.connect(A.destination)}catch(e){}
