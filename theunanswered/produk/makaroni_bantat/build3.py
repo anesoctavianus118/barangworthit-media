@@ -156,64 +156,77 @@ def clip_audio(f, c0, c1, d):
 
 
 def music(n):
-    """Lagu orisinal 120 bpm, A minor: kick 4/4, clap 2&4, hihat 16-an, bass sinkop, hook pluck catchy,
-    riser + impact di tiap potongan, snare roll sebelum CTA."""
-    t = np.arange(n) / sr; out = np.zeros(n); rng = np.random.default_rng(5)
-    def put(x, at, g=1.0):
+    """Lagu orisinal gaya DJ remix jedag-jedug 120 bpm (A minor): kick tebal + sub 808 meluncur,
+    sidechain memompa, clap 2&4, hihat, vocal-chop sintetis 'hey', hook pluck, riser + drop di tiap potongan."""
+    t = np.arange(n) / sr; drums = np.zeros(n); synth = np.zeros(n); sub = np.zeros(n); rng = np.random.default_rng(5)
+    def put(buf, x, at, g=1.0):
         s0 = int(at * sr)
-        if s0 >= n: return
-        L = min(len(x), n - s0); out[s0:s0 + L] += x[:L] * g
+        if s0 >= n or s0 < 0: return
+        L = min(len(x), n - s0); buf[s0:s0 + L] += x[:L] * g
     def env(L, dec): return np.exp(-np.arange(L) / sr * dec)
-    kick = (lambda L: np.sin(2 * np.pi * np.cumsum(45 + 110 * env(L, 28)) / sr) * env(L, 9))(int(0.35 * sr))
-    clap = ss.lfilter(*ss.butter(2, [900 / (sr / 2), 6000 / (sr / 2)], 'band'), rng.normal(0, 1, int(0.2 * sr))) * env(int(0.2 * sr), 22)
-    hat = ss.lfilter(*ss.butter(2, 7000 / (sr / 2), 'high'), rng.normal(0, 1, int(0.05 * sr))) * env(int(0.05 * sr), 90)
+    Lk = int(0.4 * sr)
+    kick = np.tanh(2.2 * np.sin(2 * np.pi * np.cumsum(48 + 160 * env(Lk, 32)) / sr) * env(Lk, 7))
+    kick[:300] += rng.normal(0, 0.5, 300) * env(300, 300)
+    clap = sum(np.roll(ss.lfilter(*ss.butter(2, [900 / (sr / 2), 7000 / (sr / 2)], 'band'), rng.normal(0, 1, int(0.22 * sr))) * env(int(0.22 * sr), 20), d) for d in (0, 300, 650))
+    hat = ss.lfilter(*ss.butter(2, 7500 / (sr / 2), 'high'), rng.normal(0, 1, int(0.05 * sr))) * env(int(0.05 * sr), 90)
+    ohat = ss.lfilter(*ss.butter(2, 6000 / (sr / 2), 'high'), rng.normal(0, 1, int(0.18 * sr))) * env(int(0.18 * sr), 22)
+    hz = lambda m: 440 * 2 ** ((m - 69) / 12)
     nb = int(TOT / BEAT) + 1
     for k in range(nb):
         tb = k * BEAT
-        if tb >= TOT: break
-        put(kick, tb, 0.9)
-        if k % 2 == 1: put(clap, tb, 0.45)
-        for q in range(4): put(hat, tb + q * BEAT / 4, 0.16 if q % 2 else 0.09)
-    def note(f, L, dec=6, kind='pluck'):
-        tt = np.arange(int(L * sr)) / sr
-        if kind == 'bass': w = np.sign(np.sin(2 * np.pi * f * tt)) * 0.5 + np.sin(2 * np.pi * f * tt)
-        else: w = sum(np.sin(2 * np.pi * f * h * tt) / h for h in (1, 2, 3)) + 0.3 * np.sin(2 * np.pi * f * 1.005 * tt)
-        return w * np.exp(-tt * dec) * np.minimum(1, tt * 400)
-    hz = lambda m: 440 * 2 ** ((m - 69) / 12)
-    # bass (A1 G1 F1 G1) pola sinkop per birama
+        put(drums, kick, tb, 1.0)
+        if k % 2 == 1: put(drums, clap, tb, 0.5)
+        put(drums, ohat, tb + BEAT / 2, 0.14)
+        for q in range(4): put(drums, hat, tb + q * BEAT / 4, 0.1 if q % 2 else 0.05)
+        if k % 4 == 3: put(drums, kick, tb + BEAT * 0.75, 0.7)  # kick ganda khas jedag-jedug
+    # sub 808 meluncur mengikuti kick
     roots = [33, 33, 31, 29]
-    for bar in range(int(TOT / (4 * BEAT)) + 1):
-        r = roots[bar % 4]
-        for pos in (0, 0.75, 1.5, 2.5, 3.0, 3.5):
-            put(ss.lfilter(*ss.butter(2, 400 / (sr / 2)), note(hz(r + (12 if pos in (1.5, 3.5) else 0)), BEAT * 0.45, 9, 'bass')), bar * 4 * BEAT + pos * BEAT, 0.22)
-    # hook pluck 2 birama (A minor pentatonik) — mulai detik 0, berulang
-    hook = [(0, 76), (0.5, 79), (1.0, 81), (1.5, 79), (2.0, 76), (2.75, 74), (3.0, 76), (3.5, 72),
-            (4.0, 76), (4.5, 79), (5.0, 81), (5.5, 84), (6.0, 81), (6.5, 79), (7.0, 76), (7.5, 79)]
+    for k in range(nb):
+        r = roots[(k // 4) % 4]; L = int(BEAT * 0.95 * sr); tt = np.arange(L) / sr
+        f = hz(r) * (1 + 0.6 * np.exp(-tt * 40))
+        put(sub, np.tanh(1.8 * np.sin(2 * np.pi * np.cumsum(f) / sr)) * np.exp(-tt * 2.5), k * BEAT, 0.6)
+    # sidechain memompa: synth & sub turun tiap kick
+    pump = 1 - 0.8 * np.exp(-((t % BEAT) / BEAT) * 7)
+    def pl(f, L, dec=6):
+        tt = np.arange(int(L * sr)) / sr
+        w = sum(np.sign(np.sin(2 * np.pi * f * d * tt)) * 0.25 for d in (1, 1.007, 0.993)) + 0.4 * np.sin(2 * np.pi * f * 2 * tt)
+        return ss.lfilter(*ss.butter(2, 3500 / (sr / 2)), w) * np.exp(-tt * dec) * np.minimum(1, tt * 300)
+    hook = [(0, 69), (0.5, 72), (0.75, 74), (1.5, 76), (2.0, 74), (2.5, 72), (3.0, 76), (3.5, 79),
+            (4.0, 81), (4.5, 79), (4.75, 76), (5.5, 74), (6.0, 76), (6.5, 72), (7.0, 74), (7.5, 69)]
     for rep in range(int(TOT / (8 * BEAT)) + 1):
         for pos, m in hook:
             at = rep * 8 * BEAT + pos * BEAT
-            if at < END: put(note(hz(m), BEAT * 0.9, 7), at, 0.13)
-    # riser sebelum tiap potongan + impact di potongan
+            if at < END: put(synth, pl(hz(m), BEAT * 0.45, 9), at, 0.2)
+    # vocal-chop 'hey' sintetis (formant) di ketukan 4 tiap 2 birama
+    def hey(L=0.22):
+        tt = np.arange(int(L * sr)) / sr; src = ss.sawtooth(2 * np.pi * (220 + 60 * np.exp(-tt * 20)) * tt)
+        v = sum(ss.lfilter(*ss.butter(2, [fc * 0.85 / (sr / 2), fc * 1.15 / (sr / 2)], 'band'), src) for fc in (700, 1800, 2600))
+        return v * np.minimum(1, tt * 200) * np.exp(-tt * 9)
+    for k in range(7, nb, 8):
+        if k * BEAT < END: put(synth, hey(), k * BEAT, 0.5)
     cuts = list(np.cumsum([s[3] for s in SHOTS]))
-    for c in cuts:
+    for c in cuts:  # riser naik 2 ketukan, lalu drop + boom sub
         L = int(BEAT * 2 * sr); tt = np.arange(L) / sr
-        rs = ss.lfilter(*ss.butter(2, [800 / (sr / 2), 8000 / (sr / 2)], 'band'), rng.normal(0, 1, L)) * (tt / tt[-1]) ** 2
-        put(rs, c - BEAT * 2, 0.22)
-        put(kick * 1.0 + 0.4 * np.sin(2 * np.pi * 38 * np.arange(len(kick)) / sr) * env(len(kick), 4), c, 0.9)
-    for q in range(8): put(clap, END - BEAT * 2 + q * BEAT / 4, 0.12 + q * 0.04)  # snare roll -> CTA
-    out = ss.lfilter(*ss.butter(1, 18000 / (sr / 2)), out)
-    return out / (np.abs(out).max() + 1e-9) * 0.7
+        rs = ss.lfilter(*ss.butter(2, [600 / (sr / 2), 9000 / (sr / 2)], 'band'), rng.normal(0, 1, L)) * (tt / tt[-1]) ** 2
+        rs += 0.3 * np.sin(2 * np.pi * np.cumsum(200 + 1400 * (tt / tt[-1]) ** 2) / sr) * (tt / tt[-1])
+        put(synth, rs, c - BEAT * 2, 0.3)
+        Lb = int(1.2 * sr); tb = np.arange(Lb) / sr
+        put(drums, np.tanh(2 * np.sin(2 * np.pi * np.cumsum(30 + 90 * np.exp(-tb * 10)) / sr)) * np.exp(-tb * 2.2), c, 0.8)
+    for q in range(8): put(drums, clap, END - BEAT * 2 + q * BEAT / 4, 0.12 + q * 0.05)
+    mix = drums * 0.9 + (synth * 0.8 + sub * 1.1) * pump
+    mix = np.tanh(mix * 1.3) / np.tanh(1.3)  # saturasi ringan supaya tebal
+    return mix / (np.abs(mix).max() + 1e-9) * 0.8
 
 
 for j, (f, c0, c1, d) in enumerate(SHOTS):
-    x = clip_audio(f, c0, c1, d); s0 = int(b[j] * sr); a[s0:s0 + len(x)] += x[:n - s0] * 0.35
+    x = clip_audio(f, c0, c1, d); s0 = int(b[j] * sr); a[s0:s0 + len(x)] += x[:n - s0] * 0.25
 a += music(n) * 1.0
 vr, vo = wavfile.read('vo.wav'); vo = vo.astype(np.float32) / 32768
 if vo.ndim > 1: vo = vo.mean(1)
 vo = ss.resample_poly(vo, sr, vr)
 st0 = int(0.2 * sr); vo = vo[:n - st0]
 env = np.zeros(n); env[st0:st0 + len(vo)] = np.abs(vo); env = np.convolve(env, np.ones(4410) / 4410, 'same')
-a = a / (np.abs(a).max() + 1e-9) * 0.5 * (1 - 0.55 * np.clip(env * 12, 0, 1))
+a = a / (np.abs(a).max() + 1e-9) * 0.62 * (1 - 0.4 * np.clip(env * 12, 0, 1))
 a[st0:st0 + len(vo)] += vo / np.abs(vo).max() * 0.95
 a = a / np.abs(a).max() * 0.9; wavfile.write('/tmp/mk3_a.wav', sr, (a * 32767).astype(np.int16))
 subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', '/tmp/mk3_v.mp4', '-i', '/tmp/mk3_a.wav', '-af', 'loudnorm=I=-14:TP=-1.5',
