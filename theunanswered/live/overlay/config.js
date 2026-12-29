@@ -1,6 +1,7 @@
 // ===== PENGATURAN LIVE SANG PENJAGA — boleh diubah pakai Notepad, simpan, lalu refresh sumber di OBS =====
 window.CFG = {
   TIKFINITY: "ws://127.0.0.1:21213/",
+  PIKSEL: 3,                  // besar kotak piksel: 2 = halus, 3 = sedang, 4 = kasar
   SUARA_EFEK: 0.5,            // 0 = tanpa efek suara, 1 = penuh
   MUSIK: 0.35,                // volume backsound, 0 = mati
   SAPA_JEDA_DETIK: 3,         // jeda antar sapaan komentar
