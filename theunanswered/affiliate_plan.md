@@ -72,3 +72,8 @@ Daftar dicek ulang setelah 2–3 LIVE pertama: gift yang benar-benar sering masu
 - Cerita masih TEKS (belum ada suara). Etalase MATI (JUALAN_AKTIF: false): aturan LIVE belanja TikTok Shop (terbit di US Academy) melarang suara AI/rekaman dan karakter animasi >50% layar; berlakunya di Indonesia belum dipastikan. Menunggu keputusan pemilik.
 - 29 Des 08.20: LIVE Studio 1.43.0 & TikFinity 1.8.3 terpasang. LIVE Studio berjalan sebagai administrator → Claude tidak bisa mengklik/melihatnya, pemilik yang menempel sumber Link: https://anesoctavianus118.github.io/barangworthit-media/theunanswered/live/overlay/index.html (tambah ?uji untuk panel tes). TikFinity masih perlu login TikTok (QR); sambungan ke port 21213 belum terbukti.
 - 08.22: etalase dinyalakan lewat alamat: tambah ?jual (atau ?uji&jual). Tanpa itu etalase mati.
+### PEMBAGIAN CHAT (pemilik 29 Des 08.27)
+- Chat UTAMA (fokus pemilik): semua produksi, konsep & perubahan LIVE. Chat "THE UNANSWERED FOR HOME PC": hanya dipakai saat akan LIVE (tersambung ke PC rumah desktop-84h1ne6), tidak mengubah bahan sendiri.
+- Untuk chat utama: overlay LIVE yang dipakai = theunanswered/live/overlay/ (app.js, config.js). Gabungkan kalimat_idle & bubble chat ke situ; jangan bikin overlay kedua. LIVE Studio membaca versi GitHub Pages, jadi cukup push (aktif ±2–3 mnt). Tes tombol: tambah ?uji.
+- Salinan C:\Users\ANES\LIVE-SangPenjaga di PC rumah hanya untuk uji coba dan bisa tertinggal dari repo.
+- Belum selesai: login TikTok (QR) di TikFinity, tempel sumber Link di LIVE Studio, bukti status "TikFinity tersambung", tes gift asli. Pemilik condong ke opsi B (etalase nyala, ?jual).
