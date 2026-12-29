@@ -9,3 +9,6 @@ Struktur prompt (isi sesuai produk):
 - Lighting: dramatic rim lighting and golden highlights, glint on edges, deep umber shadows.
 - Style: hyper-realistic cinematic product advertising, ultra-sharp focus on the product, elegant bokeh falloff, 8k. No extra text.
 Setelah jadi: tambah teks di editor kita (harga besar, badge "Terlaris", "🛒 Cek keranjang kuning", 2–3 manfaat singkat).
+
+## Acuan gerak (pemilik 29 Des 14.01: video @IfalEX "Image Sequence" Golda Coffee)
+Bukan partikel tempelan: produk dibuat jadi VIDEO AI asli (Veo image-to-video dari foto iklan produk) — produk berputar pelan, cairan/isi menyembur & berputar mengelilingi produk, biji/potongan meledak slow-motion, kamera mendekat/mengitari, cahaya hangat. Satu klip 8 dtk per adegan, dirangkai cepat + VO gaya ngobrol sama teman + teks besar + CTA keranjang kuning. Cuplikan video juga bisa dipecah jadi image sequence untuk web scroll.
