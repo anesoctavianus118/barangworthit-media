@@ -15,3 +15,4 @@
 - 2026-12-24 · Asal nama Pontianak & legenda kuntilanak/meriam (Kalbar, 1771) — legenda Indonesia (24-2, 2.5D)
 - 2026-12-25 · Peristiwa Tunguska, Siberia (1908) — ledakan tanpa kawah, misteri dunia (25-1, 2.5D)
 - 2026-12-26 · Benteng Pendem (Benteng Van den Bosch), Ngawi — legenda Indonesia (26-1, 2.5D, Sang Penjaga pertama)
+- 2026-12-29 · Cerita-produk: lampu sensor gerak menyala sendiri jam 2 pagi (fiksi Sang Penjaga, keranjang kuning Lampu Sensor Gerak)

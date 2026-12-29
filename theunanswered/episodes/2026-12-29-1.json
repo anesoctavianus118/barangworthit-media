@@ -1,0 +1,33 @@
+{
+  "judul": "Jam 2 Pagi, Lampu Ini Menyala Sendiri… Padahal Rumah Kosong",
+  "topik": "Cerita-produk (hari ganjil): Sang Penjaga & lampu sensor gerak di lorong rumah tua — fiksi, dengan fakta sensor PIR",
+  "segmen": "Cerita Sang Penjaga (affiliate)",
+  "format": "cerita-produk 38 dtk, 2.5D dark fantasy (Flow Nano Banana 2.1 + parallax lokal), Sang Penjaga 5 adegan",
+  "mesin": "2.5D",
+  "suara": "Enzo (AI Studio Gemini 3.8 Flash TTS), jeda dirapikan maks 0,16 dtk, atempo 1.10",
+  "durasi_dtk": 38.5,
+  "loudness": "-14.7 LUFS, TP -1.4",
+  "produk_keranjang": "Lampu Sensor Gerak (etalase)",
+  "ringkasan": "Jam 2 pagi lampu sensor gerak di lorong rumah tua menyala tiga kali padahal tak ada siapa-siapa — Sang Penjaga lalu memasang lampu itu di setiap lorong yang ia jaga.",
+  "cek_fakta": {
+    "klaim_diperiksa": 8,
+    "diperbaiki": 2,
+    "catatan": "Subagent independen 29 Des: baris 2 ('cuma' -> 'dirancang') & 3 (PIR = perubahan panas inframerah, 'kebanyakan') dilunakkan; tidak ada SALAH. Cerita diberi label fiksi di caption.",
+    "sumber": [
+      "https://en.wikipedia.org/wiki/Passive_infrared_sensor",
+      "https://learn.adafruit.com/pir-passive-infrared-proximity-motion-sensor/how-pirs-work",
+      "https://my.rs-online.com/web/content/discovery/ideas-and-advice/pir-sensors-guide",
+      "https://www.vivint.com/resources/article/motion-detector-false-alarm"
+    ]
+  },
+  "qa": "Subagent QA independen: 1 WAJIB (sampul detik 0 terlalu lebar) diperbaiki; saran (kartu akhir bersih, hook lampu berkedip 0–1 dtk, sampul tanpa subtitle) diterapkan; render ulang.",
+  "caption_tiktok": "Jam 2 pagi lampu lorong ini nyala sendiri… padahal rumahnya kosong 👀 Kamu cek, atau pura-pura tidur?\n\nCerita fiksi Sang Penjaga. Di dunia nyata sensor gerak (PIR) bisa terpicu hewan, hembusan udara hangat, atau perubahan suhu. Lampu sensor geraknya ada di keranjang kuning 🛒\n\n#lampusensor #misteri #ceritahoror #rumahtua #theunanswered",
+  "caption_instagram": "Jam 2 pagi, lampu lorong ini menyala sendiri… padahal rumahnya kosong. 👀\n\nSang Penjaga melihatnya menyala tiga kali. Setiap kali menoleh, tidak ada siapa-siapa.\n\nKamu tim cek, atau tim pura-pura tidur? Tulis di komentar 👇 Simpan & kirim ke teman yang rumahnya punya lorong gelap.\n\n(Cerita fiksi. Di dunia nyata sensor PIR bisa terpicu hewan peliharaan, udara hangat, atau perubahan suhu.)\nTonton juga di YouTube @theunansweredid\n\n#misteri #ceritahoror #rumahtua #lampusensor #horor #kisahseram #misteriindonesia #theunanswered",
+  "judul_youtube": "Lampu Menyala Sendiri Jam 2 Pagi, Padahal Rumah Kosong #shorts",
+  "deskripsi_youtube": "Jam 2 pagi, lampu sensor gerak di lorong rumah tua menyala tiga kali… padahal tidak ada siapa-siapa. Cerita fiksi Sang Penjaga; visual & suara narator dibuat dengan bantuan AI.\nFakta: kebanyakan lampu sensor gerak memakai sensor PIR yang menangkap perubahan panas inframerah dari benda hangat yang bergerak. Sumber: Wikipedia (Passive infrared sensor), Adafruit.\n#shorts #misteri #ceritahoror #theunanswered\nIkuti juga: TikTok · Instagram · Threads @theunanswered.id",
+  "teks_threads": "Bayangin: jam 2 pagi, lampu sensor gerak di lorong rumah tiba-tiba nyala. Rumah kosong. Nyala lagi. Lalu sekali lagi. 👀\n\nSang Penjaga cuma bilang satu hal: lampu itu dirancang menyala kalau ada gerakan.\n\nKalau itu terjadi di rumahmu malam ini — kamu cek, atau pura-pura tidur?\n\n(cerita fiksi) Video lengkapnya di TikTok/IG @theunanswered.id & YouTube @theunansweredid",
+  "kredit_audio": "sfx_lib: dentum_jauh, malam_desa, langkah_dalam, tangga_derit, pintu_derit_buka, lonceng_pukul, api_whoosh (lihat sfx_lib/index.json) + efek sintesis horror_sfx",
+  "file": "theunanswered/videos/2026-12-29/theunanswered-2026-12-29-1.mp4",
+  "jadwal": "2026-12-29 19:00 WIB",
+  "status": "menunggu oke pemilik"
+}
