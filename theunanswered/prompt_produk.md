@@ -35,3 +35,9 @@ Daftar beat per produk (A hook makro · B produk berputar + elemen mengorbit · 
 - Jas hujan ponco: D = hujan deras menghantam kain, butiran air memantul & meluncur (tahan air); E = siluet pengendara motor tetap kering di bawah hujan malam.
 - Lampu sensor gerak / HINAR lampu dinding: D = bayangan tangan lewat, lampu menyala otomatis dalam kegelapan; E = lorong rumah berubah hangat terang.
 - Senter kepala AOKI: D = sorot cahaya tajam menembus kabut hutan malam; E = siluet penjelajah berjalan dengan cahaya di kepala.
+
+## TEKS IKLAN (pemilik 29 Des 14.11): JANGAN seperti PPT (kotak, badge bulat, teks muncul begitu saja). Ikuti acuan Golda/Coca:
+- Kata besar 1–2 kata (mis. "PEDAS", "KRIUK", "NAGIH"), font tebal ramping, putih/emas, kadang DI BELAKANG produk (produk menutupi sebagian huruf → kedalaman).
+- Muncul dengan gerak sesuai video: blur→tajam + jarak huruf merapat, ikut arah gerak kamera/partikel, tersapu cahaya (light sweep), pecah/terbang bersama remah, berkedip ikut beat; hilang dengan motion blur.
+- Kalimat kecil pendukung tipis di bawahnya (fade + geser), maksimal 4 kata.
+- Harga & CTA tanpa kotak: angka besar dengan kilau, panah/garis gerak tipis; tetap terbaca di HP.
