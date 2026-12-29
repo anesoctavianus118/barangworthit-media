@@ -1,7 +1,7 @@
 // ===== PENGATURAN LIVE SANG PENJAGA — boleh diubah pakai Notepad, simpan, lalu refresh sumber di OBS =====
 window.CFG = {
   TIKFINITY: "ws://127.0.0.1:21213/",
-  PIKSEL: 3,                  // besar kotak piksel: 2 = halus, 3 = sedang, 4 = kasar
+  PIKSEL: 1.8,                // kehalusan gambar: 1.5 = paling halus, 3 = kotak-kotak (otomatis turun ke 3 kalau PC berat)
   SUARA_EFEK: 0.5,            // 0 = tanpa efek suara, 1 = penuh
   VOLUME_SUARA: 1,            // suara Sang Penjaga, 0 = mati
   MUSIK: 0.35,                // volume backsound, 0 = mati

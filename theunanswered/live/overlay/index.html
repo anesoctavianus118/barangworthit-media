@@ -4,7 +4,7 @@
 *{box-sizing:border-box;margin:0}
 html,body{background:#05080d;overflow:hidden}
 #s{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:hidden;font-family:M,sans-serif;color:#f3e9d2;transform-origin:0 0}
-canvas{position:absolute;inset:0;width:1080px;height:1920px;image-rendering:pixelated}
+canvas{position:absolute;inset:0;width:1080px;height:1920px}
 .box{position:absolute;background:rgba(6,10,16,.84);border:4px solid #c9a961;box-shadow:0 0 0 4px #05080d,0 0 0 8px rgba(201,169,97,.35);transition:opacity .4s}
 .off{opacity:0}
 #menu{left:100px;top:226px;width:660px;padding:24px 30px}
@@ -25,11 +25,11 @@ canvas{position:absolute;inset:0;width:1080px;height:1920px;image-rendering:pixe
 <div id="cerita" class="box off"><div id="fiksi">CERITA FIKSI</div><div id="siapa"></div><div id="teks"></div></div>
 <div id="sapa" class="box off"><em>SANG PENJAGA</em><span id="ucap"></span></div>
 <div id="jual" class="box off"><b></b><div><h2></h2><p></p><p>Ada di keranjang kuning.</p></div></div></div>
-<script src="config.js?v=5"></script><script src="suara.js?v=5" onerror="0"></script><script src="mesin.js?v=5"></script><script>
+<script src="config.js?v=6"></script><script src="suara.js?v=6" onerror="0"></script><script src="mesin.js?v=6"></script><script>
 // kalau WebGL2 tidak ada, pakai versi lama supaya layar tidak pernah kosong
 (()=>{const ok=!!document.createElement('canvas').getContext('webgl2');if(!ok){document.getElementById('gl').remove();const c=document.getElementById('c');c.width=270;c.height=480}
 // jendela melebar (LIVE Studio): gambar dilebarkan penuh; di sana dipilih "Stretch to screen" sehingga bentuknya kembali normal
 const lebar=()=>{const k=Math.min(innerWidth/1080,innerHeight/1920);document.getElementById('s').style.scale=Math.max(1,innerWidth/(1080*k))+' 1'};lebar();addEventListener('resize',lebar);
-const mulai=()=>{document.documentElement.style.background=document.body.style.background='';document.getElementById('s').style.visibility='';const s=document.createElement('script');s.src=(ok?'app.js':'app_lama.js')+(location.protocol=='https:'?'?v=5':'');document.body.appendChild(s)};
+const mulai=()=>{document.documentElement.style.background=document.body.style.background='';document.getElementById('s').style.visibility='';const s=document.createElement('script');s.src=(ok?'app.js':'app_lama.js')+(location.protocol=='https:'?'?v=6':'');document.body.appendChild(s)};
 mulai()})();
 </script></body></html>
