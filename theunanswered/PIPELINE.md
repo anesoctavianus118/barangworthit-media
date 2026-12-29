@@ -1,3 +1,9 @@
+## 🎨 GAYA VISUAL WAJIB MULAI 29 DES 12.00 (pemilik: "realistis bikin malas nonton") — MENGGANTIKAN semua aturan "realistis" di bawah
+- SEMUA video (misteri, cerita-produk, jualan) memakai gaya yang sama dengan LIVE: **ilustrasi komik dark fantasy 2.5D** (garis tinta tegas, cahaya magis menyala, palet teal-hitam + api amber + aksen merah) **+ sedikit pixelate** (render final: scale ke 270x480 flags=area lalu kembali 1080x1920 flags=neighbor, blok 4 px).
+- Gambar dibuat di Google Flow (Nano Banana 3) dengan gaya dasar & prompt di theunanswered/rebranding/prompt_mysticcomic.md; lampirkan sang-penjaga.png agar maskot dikenali. Acuan hasil yang disetujui: theunanswered/live/live_api_unggun.jpg & live_portal.jpg.
+- Manusia tetap siluet hitam tanpa wajah. DILARANG foto realistis / grade foto realistis sebagai visual utama (foto arsip hanya sebagai "foto bukti" berbingkai kertas tua).
+- Animasi: lapisan berlapis (kabut, bara, cahaya api berdenyut, kamera pelan) seperti live/anim.py; klip Flow video bila kredit ada.
+
 ## 🚀 MULAI 29 DES — MODE JALAN 1 MINGGU (pemilik 29 Des 00.17: "atur saja, aku mau lihat seminggu ini")
 - Produksi & posting harian dilanjutkan (rebranding pertama sudah disetujui & tayang 28 Des). Fokus pemilik: AFFILIATE (penghasilan) + LIVE; YouTube diurus penuh oleh Lentera.
 - Tiap hari 1 video Short kualitas terbaik, tayang 19.00 WIB, SELALU ada keranjang kuning (produk etalase paling cocok; lihat affiliate_plan.md). Hari ganjil: video cerita-produk (produk jadi bagian cerita misteri); hari genap: video misteri Indonesia + produk yang nyambung.
