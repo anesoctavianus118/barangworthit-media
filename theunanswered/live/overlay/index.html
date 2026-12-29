@@ -1,0 +1,30 @@
+<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><title>Sang Penjaga LIVE</title>
+<style>
+@font-face{font-family:M;src:url(Montserrat.ttf);font-weight:100 900}
+*{box-sizing:border-box;margin:0}
+html,body{background:#05080d;overflow:hidden}
+#s{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:hidden;font-family:M,sans-serif;color:#f3e9d2;transform-origin:0 0}
+canvas{position:absolute;inset:0;width:1080px;height:1920px;image-rendering:pixelated}
+.box{position:absolute;background:rgba(6,10,16,.84);border:4px solid #c9a961;box-shadow:0 0 0 4px #05080d,0 0 0 8px rgba(201,169,97,.35);transition:opacity .4s}
+.off{opacity:0}
+#menu{left:48px;top:236px;width:560px;padding:24px 28px}
+#menu h1{font-size:33px;font-weight:900;color:#f2c230;margin-bottom:12px}
+#menu p{display:flex;gap:14px;font-size:29px;line-height:46px;font-weight:800;white-space:nowrap}
+#menu p span{width:38px;text-align:center}#menu p i{font-style:normal;font-weight:600;color:#b9c4c9;margin-left:auto}
+#cerita{left:48px;top:236px;width:984px;min-height:300px;padding:34px 42px 40px}
+#siapa{font-size:31px;font-weight:800;color:#f2c230;margin-bottom:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#teks{font-size:49px;line-height:64px;font-weight:800;min-height:192px}
+#cerita.awal{min-height:0;padding-bottom:18px}#cerita.awal #teks{min-height:0}
+#fiksi{position:absolute;right:24px;top:-24px;background:#8f1d22;padding:4px 16px;font-size:24px;font-weight:800}
+#sapa{left:600px;top:800px;max-width:432px;padding:16px 24px;font-size:34px;line-height:42px;font-weight:800;overflow-wrap:anywhere}
+#jual{left:48px;top:236px;width:984px;padding:32px 40px;display:flex;gap:32px;align-items:center}
+#jual b{font-size:120px}#jual h2{font-size:50px;font-weight:900;color:#f2c230}#jual p{font-size:36px;line-height:46px;font-weight:700}
+#ai{position:absolute;left:48px;top:196px;font-size:22px;font-weight:700;opacity:.65}
+#uji{position:fixed;left:0;bottom:0;z-index:9;background:#111c;padding:8px;font:16px sans-serif}#uji button{font-size:16px;padding:6px 10px;margin:3px}
+</style></head><body><div id="s"><canvas id="c" width="270" height="480"></canvas>
+<div id="ai">Karakter animasi · dibuat dengan AI</div>
+<div id="menu" class="box"></div>
+<div id="cerita" class="box off"><div id="fiksi">CERITA FIKSI</div><div id="siapa"></div><div id="teks"></div></div>
+<div id="sapa" class="box off"></div>
+<div id="jual" class="box off"><b></b><div><h2></h2><p></p><p>Ada di keranjang kuning.</p></div></div></div>
+<script src="config.js"></script><script src="app.js"></script></body></html>

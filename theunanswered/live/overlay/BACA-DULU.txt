@@ -1,0 +1,7 @@
+LIVE SANG PENJAGA
+1. TikFinity: buka, login akun theunanswered.id, sambungkan (Connect) saat LIVE sudah jalan.
+2. OBS: Sources > + > Browser > centang "Local file" > pilih index.html di folder ini. Width 1080, Height 1920.
+   Centang "Control audio via OBS" supaya efek suara ikut masuk.
+3. Coba animasi tanpa LIVE: klik dua kali UJI-COBA.html.
+4. Ubah cerita, menu, produk: buka config.js pakai Notepad.
+Fitur etalase MATI. Menyalakannya: config.js > JUALAN_AKTIF: true

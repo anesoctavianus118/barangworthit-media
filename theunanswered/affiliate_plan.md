@@ -65,3 +65,8 @@ Produksi: image-to-video di Google Flow (Veo 3.1 Lite 720p, 10 kredit/klip) dari
 | Corgi | anjing bayangan kecil berlari dan duduk di samping Sang Penjaga |
 | Singa / Universe | setara Galaxy: langit terbelah, versi paling megah |
 Daftar dicek ulang setelah 2–3 LIVE pertama: gift yang benar-benar sering masuk ditambah animasinya.
+
+## STATUS SETUP LIVE (29 Des pagi)
+- Overlay jadi: theunanswered/live/overlay/ (index.html = sumber OBS 1080x1920, config.js = semua teks/gift/produk, UJI-COBA.html = tombol tes). Semua animasi gift digambar langsung (tanpa kredit Flow), membaca gift & komentar dari TikFinity ws://127.0.0.1:21213. cut.py = pembuat latar & sprite.
+- Terpasang di komputer desktop-84h1ne6: C:\Users\ANES\LIVE-SangPenjaga.
+- Cerita masih TEKS (belum ada suara). Etalase MATI (JUALAN_AKTIF: false): aturan LIVE belanja TikTok Shop (terbit di US Academy) melarang suara AI/rekaman dan karakter animasi >50% layar; berlakunya di Indonesia belum dipastikan. Menunggu keputusan pemilik.
