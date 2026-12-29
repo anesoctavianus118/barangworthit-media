@@ -103,58 +103,61 @@ def _logo_img():
 
 
 class EndCard:
-    """Kartu penutup logo resmi (teks_lentera): panggung gelap, lampu sorot menyala dari atas,
-    lentera berkedip, tulisan muncul blur-ke-tajam, kilau cahaya melintas, bara melayang."""
+    """Kartu penutup: '?' menyala seperti api, tulisan muncul huruf demi huruf, garis merah tergambar."""
 
-    def __init__(self, cta="IKUTI UNTUK MISTERI BERIKUTNYA"):
-        im = cv2.resize(_logo_img(), (W, H), interpolation=cv2.INTER_CUBIC)
-        s = W / 786.0
-        self.img = im.astype(np.float32)
+    def __init__(self, cta="Ikuti, Penjaga Lentera"):
+        self.q = glyph('?', font(F, 520, True), GOLD)
+        self.the = [glyph(c, font(F, 92), CREAM, 10) for c in 'THE']
+        self.un = [glyph(c, font(F, 94), CREAM, 6) for c in 'UNANSWERED']
+        self.tag = glyph('Misteri & Legenda', font(FI, 50), TEAL)
+        self.cta = glyph(cta, font(F, 58, True), GOLD)
+        self.emb = Embers()
         yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
-        self.ty0, self.ty1 = int(640 * s), int(800 * s)          # pita tulisan + tagline
-        self.lx, self.ly = int(393 * s), int(590 * s)           # pusat lentera
-        band = np.zeros((H, W), np.float32); band[self.ty0:self.ty1] = 1
-        self.band = cv2.GaussianBlur(band, (0, 0), 6)[..., None]
-        cone = np.clip(1 - np.abs(xx - W / 2) / (90 + yy * 0.22), 0, 1) * np.clip(1 - yy / (H * 0.62), 0, 1)
-        self.cone = cv2.GaussianBlur(cone, (0, 0), 25)[..., None]
-        lr = np.hypot(xx - self.lx, yy - self.ly)
-        self.lglow = np.exp(-(lr / 60) ** 2)[..., None]
-        self.blur = cv2.GaussianBlur(self.img, (0, 0), 14)
-        lum = cv2.cvtColor(im, cv2.COLOR_BGR2GRAY).astype(np.float32)
-        tm = cv2.GaussianBlur(np.clip((lum - 55) / 90, 0, 1), (0, 0), 1.5)[..., None] * self.band
-        self.tm = tm
-        self.bgimg = self.img * (1 - tm) + np.array([24, 22, 22], np.float32) * tm
-        self.xx = xx
-        self.cta = glyph(cta, font(FM, 34, True), (200, 205, 210), 8)
-        self.emb = Embers(45, 7, (int(150 * s), int(450 * s), int(640 * s), int(900 * s)))
+        self.vig = (1 - 0.6 * np.clip(((xx - W / 2) / (W * 0.75)) ** 2 + ((yy - H / 2) / (H * 0.6)) ** 2, 0, 1))[..., None]
+        r = np.random.default_rng(9)
+        fog = cv2.GaussianBlur(r.random((H // 16, W // 8)).astype(np.float32), (0, 0), 3)
+        fog = (fog - fog.min()) / (fog.max() - fog.min())
+        self.fog = (cv2.resize(fog, (W * 2, H)) ** 2 * 50).astype(np.uint8)
 
-    def frame(self, t, under=None, dim=0.92):
-        fl = flicker(t)
-        spot = ease(t / 0.5)                                    # lampu sorot nyala
-        lamp = ease((t - 0.25) / 0.35) * fl                     # lentera menyala
-        txt = ease((t - 0.55) / 0.6)                            # tulisan blur -> tajam
-        bg_l = 0.10 + 0.90 * spot
-        img = self.img
-        tx = cv2.addWeighted(self.blur, 1 - txt, self.img, txt, 0)
-        tmb = cv2.GaussianBlur(self.tm, (0, 0), 1 + 10 * (1 - txt))[..., None] if txt < 1 else self.tm
-        base = self.bgimg * bg_l * (1 - tmb) + tx * tmb * txt
-        base = base * (1 - self.lglow * (1 - lamp)) if t < 1.2 else base
-        base += self.cone * spot * 18
-        # kilau cahaya melintas di tulisan
-        sp = (t - 1.25) / 0.7
-        if 0 < sp < 1:
-            sx = -200 + (W + 400) * sp
-            sweep = np.exp(-((self.xx - sx - (self.xx * 0) ) / 70) ** 2)[..., None] * self.band
-            base += sweep * 120 * (img / 255.0)
-        base += self.lglow * np.array([40, 120, 255], np.float32) * 0.35 * lamp
-        if under is not None:
-            a = ease(t / 0.35) * dim
-            base = under.astype(np.float32) * (1 - a) + base * a
-        fr = np.clip(base, 0, 255).astype(np.uint8)
-        self.emb.draw(fr, t, ease((t - 0.4) / 0.6) * 0.6)
+    def _row(self, letters, spacing):
+        ws = [g.shape[1] for g in letters]; tot = sum(ws) + spacing * (len(ws) - 1)
+        xs, x = [], (W - tot) / 2
+        for w in ws: xs.append(x); x += w + spacing
+        return xs
+
+    def frame(self, t, under=None, dim=0.88):
+        if under is None:
+            fr = np.full((H, W, 3), BG, np.uint8)
+        else:
+            a = ease(t / 0.4) * dim
+            fr = cv2.addWeighted(under, 1 - a, np.full_like(under, BG), a, 0)
+        off = int(t * 25) % W
+        f1 = self.fog[:, off:off + W]; fr = cv2.add(fr, cv2.merge([f1 // 2, f1 // 2, f1 // 3]))
+        # "?" menyala
+        qa = ease(t / 0.35); fl = flicker(t)
+        qh, qw = self.q.shape[:2]; qx, qy = (W - qw) / 2, 330
+        if qa > 0:
+            add_glow(fr, self.q[..., 3], qx, qy, (30, 120, 255), 1.6 * qa * fl, 110)
+            add_glow(fr, self.q[..., 3], qx, qy, (70, 200, 255), 0.9 * qa * fl, 26)
+            over(fr, self.q, qx + 3 * np.sin(t * 9) * (1 - qa), qy, qa)
+        # THE
+        xs = self._row(self.the, 34)
+        for i, (g, x) in enumerate(zip(self.the, xs)):
+            a = ease((t - 0.35 - i * 0.06) / 0.25); over(fr, g, x, 1000 + 20 * (1 - a), a)
+        xs = self._row(self.un, 4)
+        for i, (g, x) in enumerate(zip(self.un, xs)):
+            a = ease((t - 0.55 - i * 0.045) / 0.25); over(fr, g, x, 1110 + 20 * (1 - a), a)
+        # garis merah
+        lp = ease((t - 1.05) / 0.45)
+        if lp > 0:
+            x0, x1 = 150, 150 + int((W - 300) * lp)
+            cv2.line(fr, (x0, 1278), (x1, 1278), RED, 6, cv2.LINE_AA)
+            add_glow(fr, np.full((6, max(1, x1 - x0)), 255, np.uint8), x0, 1275, (40, 40, 200), 0.5, 12)
+        ta = ease((t - 1.35) / 0.4); over(fr, self.tag, (W - self.tag.shape[1]) / 2, 1300, ta)
         ca = ease((t - 1.7) / 0.4) * (0.85 + 0.15 * fl)
-        over(fr, self.cta, (W - self.cta.shape[1]) / 2, 1500, ca)
-        return fr
+        over(fr, self.cta, (W - self.cta.shape[1]) / 2, 1460, ca)
+        self.emb.draw(fr, t, ease(t / 0.6) * 0.8)
+        return (fr.astype(np.float32) * self.vig).astype(np.uint8)
 
 
 class Watermark:
