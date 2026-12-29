@@ -6,7 +6,7 @@ window.CFG = {
   MUSIK: 0.35,                // volume backsound, 0 = mati
   SAPA_JEDA_DETIK: 3,         // jeda antar sapaan komentar
   SAPA_ULANG_MENIT: 5,        // orang yang sama disapa lagi setelah ... menit
-  JUALAN_AKTIF: false,        // true = tampilkan penawaran etalase
+  JUALAN_AKTIF: true,         // true = tampilkan penawaran etalase
   JUALAN_TIAP_MENIT: 10,
   JUALAN_LAMA_DETIK: 20,
   PRODUK: [
