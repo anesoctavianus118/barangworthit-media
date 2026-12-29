@@ -81,3 +81,4 @@ Daftar dicek ulang setelah 2–3 LIVE pertama: gift yang benar-benar sering masu
 Duduk: buka jam saku & lihat jam · aduk api pakai tongkat · rapikan syal · menoleh ke siluet · buka buku "?" lalu tutup · gosok tangan di dekat api · ketuk-ketuk jari di lutut · kepala lentera miring, api membesar sebentar.
 Berdiri/jalan: tangan di belakang punggung · angkat tangan menunjuk hutan · berhenti & menunduk melihat tanah · menepuk debu mantel.
 Produksi: klip pendek (Flow image-to-video dari frame duduk/berdiri; mulai & akhir di pose yang sama) → diputar acak bersama kalimat idle + bubble. Mulai dari 4 gerakan duduk, tambah bertahap sesuai kredit.
+- 29 Des 09.00 (atas permintaan pemilik di chat PC rumah): teks overlay dibesarkan untuk penonton HP; semua panel berada ≥97 px dari tepi supaya aman di HP layar panjang. Etalase dipakai (?jual). Akses LIVE Studio 14 hari aktif sejak 29 Des, diperpanjang bila tidak dicabut.

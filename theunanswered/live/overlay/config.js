@@ -31,7 +31,7 @@ window.CFG = {
   ],
   // gift yang tidak ada di daftar: dipilih dari jumlah koin
   KOIN: [[10000,"semesta"],[1000,"portal"],[500,"uang"],[99,"topi"],[30,"donat"],[5,"mawar"],[0,"api"]],
-  MENU: [["🌹","Mawar","1 fakta"],["🍩","Donat","cerita"],["🎩","Topi","horor + namamu"],["💸","Money Gun","ditelan bumi"],["🐋","Paus / Galaxy","Arsip Rahasia"],["🦁","Singa","langit terbelah"],["✨","Parfum, Es, Corgi","kejutan"]],
+  MENU: [["🌹","Mawar","1 fakta"],["🍩","Donat","cerita"],["🎩","Topi","horor namamu"],["💸","Money Gun","ditelan bumi"],["🐋","Paus / Galaxy","arsip"],["🦁","Singa","langit terbelah"],["✨","Parfum, Es, Corgi","kejutan"]],
   // "|" = ganti halaman teks. {nama} = nama pengirim.
   CERITA: {
     mawar: [
