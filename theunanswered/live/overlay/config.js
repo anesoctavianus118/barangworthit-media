@@ -43,9 +43,12 @@ AJAKAN: { j: "KETIK DI KOMENTAR", b: [["🏮","CARI","kamu masuk"],["👆","TAP-
   // ---- pengelana (ketik CARI) ----  p = peluang (%), s = poin, c = warna
   MINI_GAME_TIAP_DETIK: 75,
   // alat: e = tenaga. Alat bagus = lebih cepat + bonus poin; peluang benda tetap sama.
-ALAT: [{n:"SENDOK",i:"🥄",e:0,cepat:1,poin:0},{n:"SPATULA",i:"🍳",e:1000,cepat:.85,poin:1},{n:"SEKOP",i:"⚒️",e:5000,cepat:.72,poin:2},{n:"CANGKUL",i:"⛏️",e:10000,cepat:.6,poin:3},{n:"BOR API",i:"🌋",e:25000,cepat:.45,poin:5}],
+  ALAT: [{n:"SENDOK",i:"🥄",e:0,cepat:1,poin:0,c:"200,190,170"},{n:"SPATULA",i:"🍳",e:1000,cepat:.9,poin:1,c:"215,205,190"},{n:"SEKOP",i:"⚒️",e:5000,cepat:.82,poin:2,c:"200,160,110"},{n:"CANGKUL",i:"🪓",e:10000,cepat:.74,poin:3,c:"230,190,110"},{n:"BELIUNG",i:"⛏️",e:20000,cepat:.67,poin:4,c:"255,230,150"},{n:"MAGNET",i:"🧲",e:35000,cepat:.6,poin:5,c:"255,110,90"},{n:"DETEKTOR",i:"📡",e:55000,cepat:.54,poin:6,c:"110,230,255"},{n:"BOR API",i:"🌋",e:80000,cepat:.48,poin:8,c:"255,140,50"},{n:"PALU PETIR",i:"🔨",e:120000,cepat:.42,poin:10,c:"150,210,255"},{n:"TONGKAT NAGA",i:"🐉",e:200000,cepat:.35,poin:15,c:"120,255,150"}],
   TENAGA: { cari: 25, menit: 100, tebak: 100, koin: 20 },   // tap = 1
-  PULIH_HARI: 3, PULIH_KOIN: [0, 30, 60, 90, 150],   // alat minggu lalu kembali: 3 hari datang, atau 1/2/3/5 Donat (30 koin)
+  PULIH_HARI: 3, PULIH_KOIN: [0,30,60,90,120,150,180,210,240,300],   // alat minggu lalu kembali: 3 hari datang, atau 1/2/3/5 Donat (30 koin)
+  JAMINAN: 30,          // tiap 30 kali cari tanpa SSR ke atas: dijamin SSR ke atas (gratis, untuk semua)
+  PAUS_KOIN: 2000,      // satu gift sebesar ini = BERKAH PAUS sehari + pesta satu ruangan
+  PAUS: {n:"BERKAH PAUS",api:7,besar:1.3,sayap:1.05,c:"90,235,235"},
   JUARA: [{n:"JUARA 1",api:4,besar:1.3,sayap:1.25,c:"255,120,220"},{n:"JUARA 2",api:5,besar:1.2,sayap:1,c:"215,230,255"},{n:"JUARA 3",api:6,besar:1.14,sayap:.85,c:"235,150,95"}],
   GILA_DETIK: 30,   // setelah makhluk diusir: pencarian x2
   GILA: ["Dia pergi. Kabutnya terbuka. Cari sekarang.","Kalian selamat. Cepat, cari sebelum kabutnya menutup lagi."],
@@ -53,21 +56,7 @@ ALAT: [{n:"SENDOK",i:"🥄",e:0,cepat:1,poin:0},{n:"SPATULA",i:"🍳",e:1000,cep
   LEVEL: [{n:"BARA",i:"🔥",koin:1,poin:40,api:0,besar:1.04,c:"255,140,50"},{n:"API BIRU",i:"💙",koin:30,poin:120,api:1,besar:1.10,c:"90,180,255"},{n:"API UNGU",i:"💜",koin:100,poin:0,api:2,besar:1.17,c:"200,110,255"},{n:"API EMAS",i:"💛",koin:500,poin:0,api:3,besar:1.26,c:"255,205,80"}],
   PULANG_DETIK: 240,
 TINGKAT: [{j:"KOSONG",p:20,s:0,c:"150,150,150"},{j:"R",p:45,s:1,c:"190,215,225"},{j:"SR",p:21,s:4,c:"80,190,255"},{j:"SSR",p:9,s:10,c:"190,110,255"},{j:"SSSR",p:3.5,s:25,c:"255,150,50"},{j:"SSSSR",p:1.2,s:80,c:"255,70,70"},{j:"SSSSSR",p:.3,s:300,c:"255,205,70"}],
-  TEMUAN: [   // urutan harus sama dengan img/benda.webp
-    {n:"Ranting Basah",t:0,k:"Cuma ranting."},
-    {n:"Koin Kuno",t:1,k:"Tanggalnya belum terjadi."},
-    {n:"Kunci Berkarat",t:1,k:"Pintunya belum pernah ditemukan."},
-    {n:"Guci Retak",t:2,k:"Isinya kosong. Tapi berat."},
-    {n:"Keris Tanpa Nama",t:3,k:"Keris itu masih hangat, seperti baru dilepas."},
-    {n:"Topeng Retak",t:3,k:"Topeng itu tersenyum lebih lebar dari tadi."},
-    {n:"Cermin Kabut",t:2,k:"Bayangannya terlambat satu detik."},
-    {n:"Lonceng Tua",t:1,k:"Berbunyi sebelum disentuh."},
-    {n:"Kitab Terkunci",t:2,k:"Halaman terakhirnya masih basah."},
-    {n:"Batu Bulan",t:4,k:"Batu itu bersinar hanya kalau tidak dilihat."},
-    {n:"Sisik Naga",t:4,k:"Sisik itu baru lepas. Pemiliknya pasti masih dekat."},
-    {n:"Mahkota Tenggelam",t:5,k:"Mahkota itu tidak ada di kitab mana pun."},
-    {n:"Mata Penjaga",t:6,k:"Jangan berkedip. Dia sedang melihatmu balik."}
-  ],
+  TEMUAN: [],   // diisi benda.js (112 benda, dibuat alat/ekspor_benda.js)
   MENU: [["🌹","Mawar","1 fakta"],["🍩","Donat","cerita"],["🎩","Topi","horor namamu"],["💸","Money Gun","kejadian aneh"],["🐋","Paus / Galaxy","arsip"],["🦁","Singa","langit mengamuk"],["✨","Parfum, Es, Corgi","kejutan"]],
   // "|" = ganti halaman teks. {nama} = nama pengirim.
   // awalan "@gaya " = teks itu selalu tampil dengan gaya animasi tersebut (daftar gaya: GAYA di app.js).
