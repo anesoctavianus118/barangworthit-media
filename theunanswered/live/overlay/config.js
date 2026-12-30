@@ -46,7 +46,7 @@ window.CFG = {
   MAKHLUK_DATANG: { kunti: "Kalian memilih Kuntilanak. Jangan tertawa.", bulu: "Kalian memilih Genderuwo. Tanahnya sudah bergetar.", rata: "Kalian memilih yang tidak punya wajah.", naga: "Kalian memilih Naga. Merunduk.", topeng: "Kalian memilih Topeng itu. Semoga tidak menyesal." },
   IKUT: ["Terima kasih sudah ikut menjaga api.", "Sekarang kamu bagian dari penjaga api ini."],
   BAGI: ["Kamu memanggil yang lain ke sini. Terima kasih.", "Makin banyak yang duduk di sini, makin besar apinya."],
-AJAKAN: { j: "KETIK DI KOMENTAR", b: [["🏮","CARI","masuk & cari"],["👋","HALO","kamu disapa"],["🗺️","NAMA KOTAMU","cek ceritanya"]], c: "Sekali saja. Karaktermu mencari sendiri." },
+AJAKAN: { j: "KETIK DI KOMENTAR", b: [["🏮","CARI","masuk & cari"],["👋","HALO","kamu disapa"],["🗺️","NAMA KOTAMU","ceritanya"]], c: "Sekali saja. Karaktermu mencari sendiri." },
   // ---- pengelana (ketik CARI) ----  p = peluang (%), s = poin, c = warna
   MINI_GAME_TIAP_DETIK: 75,
   // alat: e = tenaga. Alat bagus = lebih cepat + bonus poin; peluang benda tetap sama.
