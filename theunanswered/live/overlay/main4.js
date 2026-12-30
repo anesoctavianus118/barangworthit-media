@@ -1,5 +1,5 @@
 // LIVE raid malam: penonton jadi pemburu, melawan bos bersama. Data pemain (poin, alat, koleksi) sama dengan versi lama.
-import {dunia,pemain,tinggi,util} from './arena.js?v=41';import {efek} from './efek.js?v=41';import {bos,NAMA,WB} from './bos.js?v=41';
+import {dunia,pemain,tinggi,util} from './arena.js?v=42';import {efek} from './efek.js?v=42';import {bos,NAMA,WB} from './bos.js?v=42';
 const C=window.CFG,$=i=>document.getElementById(i),q=new URLSearchParams(location.search),TES=q.has('tes'),{rnd,cl,lerp,ez,TAU}=util,pick=a=>a[Math.random()*a.length|0];
 const fit=()=>{const k=Math.min(innerWidth/1080,innerHeight/1920),x=Math.max(1,innerWidth/(1080*k));$('s').style.transform=`scale(${k*x},${k})`};fit();addEventListener('resize',fit);
 let T=0;
@@ -102,6 +102,7 @@ function label(o){const P=o.P,s=pola[2],hs=o.st==='hasil'&&o.tt,h=[2.34,2.36,2.7
  if(o.lwt!==t){o.lwt=t;o.lw=e.offsetWidth;o.lh=e.offsetHeight}const lw=o.lw*k/2;e.style.transform=`translate(${(cl(x,150+lw,930-lw)-o.lw/2).toFixed(1)}px,${(y-o.lh).toFixed(1)}px) scale(${k.toFixed(3)})`;{const q=e.children[2],a=o.bb>T;if(a!==o.ba){o.ba=a;q.className=a?'ada':''}}e.style.zIndex=Math.round(50+o.z*10)+(o.bb>T?200:0);e.style.opacity=o.kc*(o.st==='pulang'?0:1)}
 /* ---- tebasan, angka serangan ---- */
 const TB=[...Array(26)].map(()=>{const m=new D.T.Mesh(new D.T.RingGeometry(.42,.62,22,1,.35,Math.PI-.7),new D.T.MeshBasicMaterial({color:'#fff',transparent:true,depthWrite:false,blending:D.T.AdditiveBlending,side:D.T.DoubleSide,toneMapped:false,fog:false}));m.visible=false;m.renderOrder=6;D.S.add(m);return{m,t:9}}),DG=[...Array(22)].map(()=>{const e=document.createElement('div');e.className='dg';$('orang').append(e);return{e,t:9}});let dgI=0;
+try{TB.forEach(p=>{p.m.visible=true;p.m.position.set(0,1,0);p.m.frustumCulled=false});D.gambar()}catch(e){}TB.forEach(p=>p.m.visible=false);
 const WL=['#9fd8ff','#7dffb0','#7de3ff','#ffd25e','#ff9a3d','#ff5a7a','#c77dff','#5affea','#fff07a','#ff4df0'];
 function angka(n,w,b){const d=DG[dgI++%DG.length],[x,y]=D.proyeksi(rnd(-1.7,1.7),BS.kepala*rnd(.45,.9),-7.6);d.t=0;d.x=cl(x,190,850);d.y=Math.max(y,600);d.b=b;d.e.textContent=n.toLocaleString('id')+(b>1.4?'!':'');d.e.style.color=w}
 function tebas(o,k){const s=pola[2],n=k>1?5:1;for(let i=0;i<n;i++){const p=TB.find(p=>p.t>1&&!p.tg);if(!p)break;p.tg=1;(TES?f=>f():f=>setTimeout(f,i*70))(()=>{p.t=0;p.tg=0;p.a=[o.x,tinggi(o.x,o.z)+1.35*s+(k>1?1.5*s:0),o.z-.4];p.b=[rnd(-1.2,1.2),BS.kepala*rnd(.45,.85),-7.7];p.r=rnd(-.9,.9)+(i%2?1.2:0);p.k=(k>1?2.6:1)*(1+o.al*.05);p.o=o;p.d=k;p.n=n;p.m.material.color.set(WL[o.al]);p.m.visible=true})}noise(1400,4200,.14,k>1?.14:.045);if(k>1)SU.nd(98,.0,.5,.35,{ke:40})}
