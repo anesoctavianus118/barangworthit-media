@@ -1,0 +1,30 @@
+<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><title>Sang Penjaga LIVE 3D</title>
+<style>
+@font-face{font-family:M;src:url(Montserrat.ttf);font-weight:100 900}
+*{box-sizing:border-box;margin:0}
+html,body{background:#5a4fc4;overflow:hidden;height:100%}
+#s{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:hidden;font-family:M,sans-serif;color:#fff;transform-origin:0 0}
+#gl{position:absolute;inset:0;width:1080px;height:1920px}
+.k{position:absolute;background:rgba(38,22,78,.80);border:3px solid rgba(255,255,255,.28);border-radius:24px;transition:opacity .35s,transform .35s}
+.off{opacity:0!important}
+#ajak{left:150px;top:200px;width:780px;height:104px;text-align:center;background:linear-gradient(180deg,#ff8a3d,#f0483e);border:5px solid #fff;border-radius:52px;box-shadow:0 10px 0 rgba(70,20,60,.45)}
+#ajak b{display:block;font-size:46px;line-height:52px;margin-top:5px;font-weight:900;letter-spacing:.5px}#ajak b em{font-style:normal;color:#3a1548;background:#ffe14d;border-radius:14px;padding:0 16px}
+#ajak i{display:block;font-style:normal;font-size:25px;line-height:32px;font-weight:700}
+.pp{top:324px;width:381px;height:168px;padding:10px 18px}#top{left:150px}#baru{left:549px}
+.pp h1{font-size:24px;line-height:32px;font-weight:900;color:#ffd84d;margin-bottom:2px}
+.pp p{display:flex;gap:9px;font-size:26px;line-height:37px;font-weight:800;white-space:nowrap}.pp p b{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;font-weight:800}.pp p span{color:var(--w,#ffd84d);font-weight:900;overflow:hidden;text-overflow:ellipsis;flex:0 1 auto}
+.pp p.kini{animation:msk .45s}@keyframes msk{from{transform:translateX(40px);opacity:0}}
+#kartu{left:150px;top:318px;width:780px;height:262px;display:flex;align-items:center;gap:20px;padding:16px 22px 16px 16px;border:6px solid var(--w);background:linear-gradient(120deg,#2a1758,#47278c);box-shadow:0 0 46px var(--w);transform-origin:50% 0}
+#kartu.off{transform:scale(.75)}#kg{flex:none;width:214px;height:214px;border-radius:18px;background:radial-gradient(circle,var(--w),#2a1758 78%)}#kg:before{content:'';display:block;width:214px;height:214px;background:url(img/benda3.webp) var(--x) var(--y)/2354px auto}
+#kartu div+div{flex:1;min-width:0;text-align:center}#kj{font-size:28px;line-height:34px;font-weight:900;color:var(--w);letter-spacing:3px}#kn{font-size:43px;line-height:48px;font-weight:900}#ko{font-size:32px;line-height:42px;font-weight:800;color:#ffe9b8;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#kp{font-size:25px;line-height:34px;font-weight:700;color:#d8ccff}#kb{font-size:26px;line-height:34px;font-weight:900;color:#ffe14d}
+#ucap{position:absolute;left:130px;width:820px;top:590px;text-align:center;font-size:50px;line-height:62px;font-weight:900;z-index:6;transition:opacity .25s}#ucap b{display:inline-block;font-weight:900;color:#fff;opacity:0;transform:translateY(12px) scale(.9);transition:transform .14s,opacity .1s,color .2s;margin:0 2px;paint-order:stroke fill;-webkit-text-stroke:12px #2a1450;text-shadow:0 6px 12px rgba(30,10,50,.7)}#ucap b.kini{opacity:1;color:#ffe14d;transform:scale(1.1)}#ucap b.sudah{opacity:1;transform:none}
+#orang{position:absolute;inset:0;pointer-events:none}.nm{position:absolute;left:0;top:0;text-align:center;white-space:nowrap;transform-origin:50% 100%;will-change:transform}
+.nm b{display:inline-block;font-size:30px;line-height:38px;font-weight:900;color:#fff;background:rgba(38,22,78,.86);border:3px solid var(--l,rgba(255,255,255,.55));border-radius:14px;padding:0 13px}.nm i{display:block;font-style:normal;font-size:25px;line-height:31px;font-weight:900;color:var(--w,#fff);paint-order:stroke fill;-webkit-text-stroke:7px #2a1450}.nm.ct b{background:rgba(90,90,110,.85)}
+#hub{position:absolute;left:150px;top:168px;font:700 24px M;color:#fff;opacity:.85;z-index:9;text-shadow:0 2px 4px #2a1450}
+</style></head><body><div id="s"><canvas id="gl"></canvas><div id="orang"></div>
+<div id="ajak" class="k"><b>KETIK <em>CARI</em> UNTUK MAIN</b><i></i></div>
+<div id="top" class="k pp"><h1>🏆 TOP MINGGU INI</h1><div></div></div><div id="baru" class="k pp"><h1>✨ TEMUAN TERBARU</h1><div></div></div>
+<div id="kartu" class="k off"><div id="kg"></div><div><div id="kj"></div><div id="kn"></div><div id="ko"></div><div id="kp"></div><div id="kb"></div></div></div>
+<div id="ucap"></div></div>
+<script src="config.js?v=33"></script><script src="suara.js?v=33" onerror="0"></script><script src="benda.js?v=33"></script><script src="bunyi.js?v=33"></script><script type="module" src="main3.js?v=33"></script>
+</body></html>
