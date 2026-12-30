@@ -1,5 +1,5 @@
 // Arena raid malam: pemburu bertudung, reruntuhan batu, bulan besar, Sang Penjaga. Dipakai main4.js
-import * as T from './pustaka/three.module.js';import {nyata,buatApi,asapTx,bulanTx,pasca,lingkungan} from './kelam.js?v=45';
+import * as T from './pustaka/three.module.js';import {nyata,buatApi,asapTx,bulanTx,pasca,lingkungan} from './kelam.js?v=46';
 export {T};
 const TAU=Math.PI*2,rnd=(a,b)=>a+Math.random()*(b-a),cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),lerp=(a,b,k)=>a+(b-a)*k,ez=v=>{v=cl(v);return v*v*(3-2*v)};
 let sd=7;const ac=()=>{sd=(sd*16807)%2147483647;return sd/2147483647},ar=(a,b)=>a+ac()*(b-a);
@@ -160,4 +160,4 @@ export function dunia(cv,opsi={}){const R=new T.WebGLRenderer({canvas:cv,antiali
    pg.setDrawRange(0,n);for(const a of['position','w','s'])pg.attributes[a].needsUpdate=true;
    const K=kamera;guncang*=Math.exp(-dt*5);cam.position.set(K.x*.55+Math.sin(t*.23)*.16+Math.sin(t*47)*guncang,K.h+Math.sin(t*.31)*.05+Math.cos(t*53)*guncang,K.z+K.j);cam.lookAt(K.x,K.y+Math.cos(t*41)*guncang*.5,K.z-1)},
   gambar(){PO.gambar(S,cam)},PO}}
-export const bahan={MT,MB,rim,nyata,TX,nyalaM,tekstur,asapTx};
+export const bahan={bendaTx,MT,MB,rim,nyata,TX,nyalaM,tekstur,asapTx};
