@@ -1,3 +1,11 @@
+## ⏱️ TEMPO "PAS" ala @asalpahlawan (30 Des 11.55) — WAJIB
+- Tidak lambat, tidak terburu-buru; penonton tidak menunggu.
+- Narasi Enzo ±2,6–2,8 kata/detik (natural, tanpa jeda panjang >0,4 dtk; tanpa dipercepat sampai terdengar kejar-kejaran).
+- Ganti shot/gerak baru tiap 2,5–3,5 dtk (selalu ada sesuatu yang bergerak); info baru tiap ±3 dtk.
+- Teks layar tampil minimal 1,2 dtk per kata kunci, muncul selaras dengan kata yang diucapkan.
+- Musik/beat sedang (±90–110 bpm) mengikuti alur, transisi di ketukan.
+- QA: tonton ulang dengan stopwatch — tidak ada bagian >4 dtk tanpa perubahan visual atau info.
+
 ## 👨‍👩‍👧 SEMUA UMUR (30 Des 11.50) — WAJIB
 - Semua konten aman ditonton semua umur: tanpa hantu/makhluk menyeramkan sebagai visual, tanpa darah/kekerasan/kematian digambarkan, tanpa kata kasar atau menakut-nakuti. Misteri disampaikan sebagai rasa penasaran & ilmu.
 - Legenda diceritakan sebagai budaya/cerita rakyat, tanpa visual seram (cukup lokasi, suasana, simbol).
