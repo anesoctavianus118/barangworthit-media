@@ -6,7 +6,7 @@ window.CFG = {
   VOLUME_SUARA: 1,            // suara Sang Penjaga, 0 = mati
   MODE_AMAN: true,            // tap & gift TIDAK memberi hadiah apa pun di game (cuma ucapan terima kasih). LIVE 30 Des dibatasi TikTok: "suspicious activity"
   MINI_GAME: false,           // tebak huruf A-F (komentar satu huruf) dimatikan
-  LAGU: ["api","embun"], LAGU_DETIK: 215, LAGU_KERAS: 0.8, HUTAN_KERAS: 1,   // musik/ (buatan sendiri: alat/suasana.py)
+  LAGU: ["tenang","malam"], LAGU_DETIK: 380, LAGU_KERAS: 1, HUTAN_KERAS: 0.7,   // musik/ (buatan sendiri: alat/suasana.py)
   JEDA_BICARA: 7,             // hening minimal antar ucapan Sang Penjaga (detik)
   JEDA_SEPI: [16, 28],        // jeda sebelum dia bicara sendiri lagi
   PANEL_LAMA: 26, PANEL_JEDA: 40,   // papan info: tampil 26 detik, lalu 40 detik papan temuan

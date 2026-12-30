@@ -14,7 +14,7 @@ def muat(f):return np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i',f,'-
 def sar(y,a,t,o=2):return np.stack([sosfiltfilt(butter(o,a,t,fs=SR,output='sos'),y[:,c]) for c in(0,1)],1)
 def simpul(y,k):  # loop mulus: ekor dilebur ke awal
     k=int(k*SR);u=np.linspace(0,1,k)[:,None];z=y[:-k].copy();z[:k]=y[:k]*np.sqrt(u)+y[-k:]*np.sqrt(1-u);return z
-def simpan(y,n,I):subprocess.run(['ffmpeg','-y','-v','error','-f','f32le','-ar',str(SR),'-ac','2','-i','-','-af','loudnorm=I=%g:TP=-4:LRA=14'%I,'-ar','44100','-b:a','128k',O+n+'.mp3'],input=y.astype(np.float32).tobytes(),check=True);print(n,'%.0f dtk'%(len(y)/SR))
+def simpan(y,n,I):subprocess.run(['ffmpeg','-y','-v','error','-f','f32le','-ar',str(SR),'-ac','2','-i','-','-af','acompressor=threshold=-26dB:ratio=2:attack=60:release=900:makeup=1,loudnorm=I=%g:TP=-4:LRA=9'%I,'-ar','44100','-b:a','128k',O+n+'.mp3'],input=y.astype(np.float32).tobytes(),check=True);print(n,'%.0f dtk'%(len(y)/SR))
 rms=lambda y:np.sqrt((y**2).mean())
 def hutan(parts):
     d=baca(parts)[SR:-SR];e=sar(d,140,'high');e=sar(e,700,'high',1)*1.0+e*.35;e=simpul(e,6);w=np.array([rms(e[i:i+SR//2]) for i in range(0,len(e),SR//2)]);print('daun: %.0f dtk, naik-turun %.1f dB'%(len(e)/SR,20*np.log10(np.percentile(w,95)/np.percentile(w,10))),'puncak',round(float(abs(e).max()/rms(e)),1))
@@ -40,21 +40,40 @@ class Main:
             lanjut(int(t*SR));F.fluid_synth_noteon(s.y,ch,k,v) if on else F.fluid_synth_noteoff(s.y,ch,k)
         lanjut(int(T*SR));return np.concatenate(o)
 NM={'C':0,'D':2,'E':4,'F':5,'G':7,'A':9,'B':11};mk=lambda x:NM[x[0]]+x.count('#')-x[1:].count('b')+12*(int(x[-1])+1)
-def lagu(nama,bpm,prog,mel,bar,I):
-    r=np.random.default_rng(5);b=60/bpm;m=Main();m.alat(0,24,54,70,100);m.alat(1,0,74,90,92);m.alat(2,89,64,80,60)
-    for q in range(bar):
-        g,pd=prog[q%len(prog)];t0=q*4*b
-        for k,i in([(0,0),(.5,2),(1,3),(1.5,4),(2,1),(2.5,3),(3,2)] if q%2==0 else [(0,0),(1,2),(1.5,3),(2,4),(3,3)]):m.n(t0+k*b+r.uniform(0,.014),(4-k)*b*.98,0,mk(g[i]),(58 if i==0 else 42)+r.integers(-5,5))
-        for x in pd:m.n(t0,4*b*1.01,2,mk(x),34)
-    for q,L in mel:
-        for k,x,d,v in L:m.n(q*4*b+k*b+r.uniform(0,.016),d*b,1,mk(x),v+r.integers(-3,3))
-    T=bar*4*b;y=m.rekam(T+7);n=int(T*SR);z=y[:n].copy();e=y[n:];z[:len(e)]+=e;simpan(z,nama,I);return z
+from scipy.signal import fftconvolve
+def gema(d,seed,gelap):   # ruang besar & hangat: ekor panjang, makin lama makin gelap
+    r=np.random.default_rng(seed);n=int(d*1.6*SR);t=np.arange(n)/SR;h=np.stack([r.normal(size=n) for _ in(0,1)],1);a=sar(h,gelap,'low',1);b=sar(h,gelap*.4,'low',1);w=np.clip(t/d,0,1)[:,None];h=(a*(1-w)+b*2.2*w)*np.exp(-t*6.9/d)[:,None]*np.minimum(1,t/.06)[:,None];h=sar(h,130,'high',1);return h/np.sqrt((h**2).sum(0))
+def ruang(x,h):return np.stack([fftconvolve(x[:,c],h[:,c]) for c in(0,1)],1)
+def alunan(N,frs,t0,d,v,r):  # pad: sinus berlapis sedikit beda, masuk & keluar 4 detik
+    n=int((d+5)*SR);t=np.arange(n)/SR;e=np.minimum(1,t/4.5)**1.5*np.clip((d+5-t)/5,0,1)**1.5;o=np.zeros((n,2))
+    for k,f in enumerate(frs):
+        for q in range(3):
+            p=.5+.45*np.sin(k*2.1+q*2.0);y=sum(a*np.sin(2*np.pi*f*h*(1+(q-1)*.0011)*t+r.uniform(0,6.28)) for h,a in((1,1),(2,.22),(3,.06)));y*=1+.18*np.sin(2*np.pi*(.05+.013*q)*t+k);o[:,0]+=y*np.sqrt(1-p);o[:,1]+=y*np.sqrt(p)
+    o*=e[:,None]*v/len(frs);i=int(t0*SR);m=min(n,len(N)-i);N[i:i+m]+=o[:m]
+FR=lambda x:440*2**((mk(x)-69)/12)
+def lagu(nama,akor,mel,dA,I,seed):   # akor: (bas, [nada pad], [nada kiri]); dA = lama satu akor (detik); mel: per akor [(detik, nada, kekuatan)]
+    r=np.random.default_rng(seed);T=len(akor)*dA;m=Main();F.fluid_synth_set_reverb_on(m.y,0);F.fluid_synth_set_chorus_on(m.y,0);m.alat(0,0,58,0,110);m.alat(1,0,70,0,110)
+    N=np.zeros((int((T+16)*SR),2))
+    for q,(bas,pd,kiri) in enumerate(akor):
+        t0=q*dA;m.n(t0+r.uniform(0,.03),dA*.95,0,mk(bas),30);
+        for i,x in enumerate(kiri):m.n(t0+(i+1)*dA/6+r.uniform(-.05,.07),dA*.8,0,mk(x),34+r.integers(-3,4))
+        alunan(N,[FR(x) for x in pd]+[FR(bas)],t0,dA,.55,r)
+        for t,x,v in mel[q]:m.n(t0+t+r.uniform(-.04,.05),5.5,1,mk(x),v+r.integers(-2,3))
+    y=m.rekam(T+16);y=np.pad(y,((0,max(0,len(N)-len(y))),(0,0)))[:len(N)]
+    y=sar(y,1500,'low',1);y=sar(y,3200,'low',2);y=sar(y,75,'high')          # piano "kain": serangan lembut, tanpa nada tajam
+    y/=np.percentile(np.abs(y),99.8);N=sar(N,900,'low',1);N/=np.percentile(np.abs(N),99.8);h=gema(5.5,3,2600)
+    B=ruang(y*.85+N*.2,h);n=int(T*SR);z=np.zeros((len(B),2));z[:len(y)]+=y*.36+N*.46;z+=B*.62;o=z[:n].copy();e=z[n:]
+    while len(e):k=min(len(e),n);o[:k]+=e[:k];e=e[k:]
+    simpan(o,nama,I)
 if __name__=='__main__':
     if len(sys.argv)>1:hutan(sys.argv[1:])
-    P=[(('F2','C3','A3','C4','E4'),('A3','C4')),(('D3','A3','C4','E4','F4'),('A3','D4')),(('Bb2','F3','A3','D4','F4'),('F3','Bb3')),(('C3','G3','Bb3','D4','E4'),('G3','C4'))]
-    M=[(4,[(0,'A4',2,50),(2,'C5',2,46)]),(5,[(0,'F5',3,52)]),(6,[(0,'D5',2,48),(2,'C5',1,42),(3,'A4',1,40)]),(7,[(0,'G4',3.5,46)]),(8,[(1,'C5',1,44),(2,'E5',2,50)]),(9,[(0,'D5',1.5,48),(2,'A4',2,44)]),(10,[(0,'Bb4',1,42),(1,'C5',1,42),(2,'D5',2,48)]),(11,[(0,'C5',4,46)]),
-       (16,[(0,'E5',2,50),(2,'C5',2,44)]),(17,[(0,'D5',1,46),(1,'E5',1,44),(2,'F5',2,50)]),(18,[(0,'A5',2,52),(2,'F5',2,44)]),(19,[(0,'G5',3,48)]),(20,[(0,'E5',2,48),(2,'A4',2,42)]),(21,[(0,'C5',3,46)]),(22,[(0,'Bb4',2,44),(2,'A4',2,42)]),(23,[(0,'G4',4,44)])]
-    lagu('api',66,P,M,28,-27)
-    P=[(('A2','E3','C4','E4','G4'),('C4','E4')),(('F2','C3','A3','C4','G4'),('A3','C4')),(('C3','G3','B3','E4','G4'),('G3','C4')),(('G2','D3','B3','D4','G4'),('G3','B3'))]
-    M=[(4,[(0,'E5',3,46)]),(5,[(0,'C5',2,44),(2,'A4',2,40)]),(6,[(0,'G4',2,42),(2,'B4',2,42)]),(7,[(0,'D5',4,46)]),(8,[(1,'C5',1,42),(2,'E5',2,46)]),(9,[(0,'A5',2,48),(2,'G5',2,42)]),(10,[(0,'E5',4,46)]),(11,[(0,'D5',2,42),(2,'B4',2,40)]),(16,[(0,'A4',2,42),(2,'C5',2,42)]),(17,[(0,'F5',2,46),(2,'E5',2,42)]),(18,[(0,'G4',4,42)]),(19,[(0,'B4',2,42),(2,'D5',2,42)]),(20,[(0,'C5',4,44)])]
-    lagu('embun',60,P,M,24,-27)
+    # 1. tenang (D mayor): empat akor yang saling meluncur, melodi beberapa nada saja
+    a=('D2',['D3','A3','C#4','E4'],['A2','F#3','C#4']);b=('B1',['D3','F#3','A3','E4'],['F#2','D3','A3']);c=('G1',['D3','G3','B3','F#4'],['D2','B2','F#3']);d=('A1',['E3','A3','B3','D4'],['E2','B2','D3']);e=('E2',['G3','B3','D4','F#4'],['B2','G3','D4']);f=('F#1',['C#3','F#3','A3','E4'],['C#2','A2','E3'])
+    A=[a,a,b,c,d,a,b,c,e,d,a,a,c,f,e,d,a,b,c,d]
+    M=[[],[(2.4,'F#5',40)],[(1.2,'E5',40),(6.2,'D5',36)],[(3.0,'B4',38)],[(1.2,'A4',38),(6.4,'B4',34)],[(1.8,'C#5',40)],[(1.2,'D5',40),(5.0,'F#5',38)],[(2.4,'E5',38),(7.0,'D5',34)],[(1.8,'B4',38)],[(3.0,'A4',36)],[],[(2.4,'A5',36),(7.2,'F#5',34)],[(1.8,'G5',38),(6.0,'F#5',34)],[(2.4,'E5',38)],[(1.2,'D5',38),(6.6,'B4',34)],[(2.4,'A4',36)],[(3.0,'F#4',36)],[(1.8,'A4',36),(6.4,'D5',34)],[(2.4,'B4',36)],[(3.6,'E4',32)]]
+    lagu('tenang',A,M,9.6,-28,5)
+    # 2. malam (F mayor, sedikit lebih rendah & lebih sepi)
+    a=('F1',['C3','F3','A3','G4'],['C2','A2','G3']);b=('D2',['F3','A3','C4','E4'],['A2','F3','C4']);c=('Bb1',['D3','F3','A3','C4'],['F2','D3','A3']);d=('C2',['E3','G3','A3','D4'],['G2','E3','A3']);e=('A1',['C3','E3','G3','D4'],['E2','C3','G3']);f=('G1',['D3','F3','Bb3','C4'],['D2','Bb2','F3'])
+    A=[a,b,c,a,e,c,f,d,a,b,c,d,b,e,c,d]
+    M=[[],[(3.2,'A4',38)],[(2.0,'C5',38),(7.4,'A4',33)],[(3.2,'G4',36)],[(2.6,'E5',38)],[(1.6,'D5',38),(7.0,'C5',34)],[(3.2,'Bb4',36)],[(2.6,'G4',36)],[],[(2.6,'C5',36),(7.6,'F5',34)],[(2.0,'D5',37)],[(3.2,'E5',36)],[(2.0,'F5',37),(7.4,'C5',33)],[(3.2,'G4',35)],[(2.6,'A4',36)],[(3.8,'G4',32)]]
+    lagu('malam',A,M,10.6,-28,9)
