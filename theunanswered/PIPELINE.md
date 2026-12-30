@@ -1,3 +1,9 @@
+## 📚 POLA NUVORA ID: EDUKASI DULU, JUALAN HALUS (30 Des 13.49)
+- Caption episode KASUS = artikel mini 4–6 kalimat fakta (kata kunci di kalimat pertama), agar disimpan & muncul di pencarian; tutup dengan pertanyaan diskusi + 3–5 hashtag.
+- Produk keranjang ditawarkan sebagai SOLUSI yang nyambung cerita, cukup 1 baris halus di caption (tanpa "beli sekarang!").
+- Ukuran sukses utama: simpan (favorites) & share per view, bukan views saja.
+- Usulan bio (menunggu oke pemilik): "Misteri & fakta yang bikin mikir 🏮 Kasus baru tiap malam 19.00".
+
 ## ⏱️ TEMPO "PAS" ala @asalpahlawan (30 Des 11.55) — WAJIB
 - Tidak lambat, tidak terburu-buru; penonton tidak menunggu.
 - Narasi Enzo ±2,6–2,8 kata/detik (natural, tanpa jeda panjang >0,4 dtk; tanpa dipercepat sampai terdengar kejar-kejaran).
