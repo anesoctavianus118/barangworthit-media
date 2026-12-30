@@ -1,5 +1,5 @@
 // LIVE 3D ceria: semua penonton main bersamaan. Data pemain (poin, alat, koleksi) sama dengan versi 2D.
-import {dunia,pemain,tinggi,util} from './dunia.js?v=37';import {efek} from './efek.js?v=37';
+import {dunia,pemain,tinggi,util} from './dunia.js?v=38';import {efek} from './efek.js?v=38';
 const C=window.CFG,$=i=>document.getElementById(i),q=new URLSearchParams(location.search),TES=q.has('tes'),{rnd,cl,lerp,ez,TAU}=util,pick=a=>a[Math.random()*a.length|0];
 const fit=()=>{const k=Math.min(innerWidth/1080,innerHeight/1920),x=Math.max(1,innerWidth/(1080*k));$('s').style.transform=`scale(${k*x},${k})`};fit();addEventListener('resize',fit);
 let T=0;

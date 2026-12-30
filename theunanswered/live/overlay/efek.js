@@ -1,6 +1,6 @@
 // Efek barang langka: SR pusaran angin, SSR petir, SSSR badai, SSSSR badai + meteor, SSSSSR gerbang bintang + pelangi.
 // Kilatnya sengaja lembut dan jarang (bukan strobo), aman untuk semua umur.
-import {T,tinggi,util,alatBentuk} from './dunia.js?v=37';
+import {T,tinggi,util,alatBentuk} from './dunia.js?v=38';
 const{rnd,cl,lerp,ez,TAU}=util,{rb}=alatBentuk,pick=a=>a[Math.random()*a.length|0];
 export const WARNA=['#cfd6e6','#8fe0c0','#4fc3ff','#c77dff','#ffa63d','#ff5a7a','#ffe14d'];
 export function efek(D,bunyi={}){const{S}=D,B=(n,...a)=>bunyi[n]&&bunyi[n](...a);
@@ -25,6 +25,7 @@ export function efek(D,bunyi={}){const{S}=D,B=(n,...a)=>bunyi[n]&&bunyi[n](...a)
  const PL=new T.Group;['#ff5a6a','#ff9d3d','#ffe14d','#5fe08a','#4fb8ff','#b07bff'].forEach((c,i)=>{const m=new T.Mesh(new T.TorusGeometry(4.6-i*.2,.10,8,60,Math.PI),new T.MeshBasicMaterial({color:c,transparent:true,opacity:0,depthWrite:false,toneMapped:false,fog:false}));PL.add(m)});PL.position.set(0,.6,-7.6);PL.visible=false;S.add(PL);
  let b=0,bS=-1,bw='#8b7bd8',gS=-1,g=0,pS=-1,p=0,t=0,terakhir=-99;const Q=[],nanti=(d,f)=>Q.push([t+d,f]),kab0=S.fog.color.clone(),kabG=new T.Color('#4a3f86'),ck=new T.Color,ex=D.R.toneMappingExposure;
  const badai=(d,w)=>{bS=Math.max(bS,t+d);bw=w;B('angin');nanti(.5,()=>B('hujan',d))},acak=()=>[rnd(-1,1)<0?rnd(-2.6,-1.5):rnd(1.5,2.6),rnd(-5.4,-2.6)];
+ {const L=[...PT.flatMap(p=>[p.m,p.h]),...GL.map(g=>g.m),...aw,HJ,...MR.map(m=>m.g),GB,PL],v=L.map(o=>o.visible);L.forEach(o=>o.visible=true);try{D.gambar()}catch(e){}L.forEach((o,i)=>o.visible=v[i])}
  return{petir,badai,get kuat(){return b},
   // dipanggil saat tanda seru, sebelum barangnya keluar
   tanda(tk){if(tk===4&&t-terakhir>16||tk>=5){terakhir=t;badai(tk===6?10:tk===5?7.5:5,WARNA[tk])}},
