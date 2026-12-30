@@ -42,8 +42,11 @@ window.CFG = {
 AJAKAN: { j: "KETIK DI KOMENTAR", b: [["🏮","CARI","kamu masuk"],["👆","TAP-TAP","alatmu naik"],["👹","1, 2, 3","pilih makhluk"]], c: "Semuanya gratis." },
   // ---- pengelana (ketik CARI) ----  p = peluang (%), s = poin, c = warna
   MINI_GAME_TIAP_DETIK: 75,
-  // alat: e = tenaga (tap 1, CARI 10, hadir 10/menit, tebak benar 25, gift 20/koin). Alat bagus = lebih cepat + bonus poin; peluang benda tetap sama.
-  ALAT: [{n:"SENDOK",i:"🥄",e:0,cepat:1,poin:0},{n:"SPATULA",i:"🍳",e:100,cepat:.85,poin:1},{n:"SEKOP",i:"⚒️",e:400,cepat:.72,poin:2},{n:"CANGKUL",i:"⛏️",e:1000,cepat:.6,poin:3},{n:"BOR API",i:"🌋",e:2500,cepat:.45,poin:5}],
+  // alat: e = tenaga. Alat bagus = lebih cepat + bonus poin; peluang benda tetap sama.
+ALAT: [{n:"SENDOK",i:"🥄",e:0,cepat:1,poin:0},{n:"SPATULA",i:"🍳",e:1000,cepat:.85,poin:1},{n:"SEKOP",i:"⚒️",e:5000,cepat:.72,poin:2},{n:"CANGKUL",i:"⛏️",e:10000,cepat:.6,poin:3},{n:"BOR API",i:"🌋",e:25000,cepat:.45,poin:5}],
+  TENAGA: { cari: 25, menit: 100, tebak: 100, koin: 20 },   // tap = 1
+  PULIH_HARI: 3, PULIH_KOIN: [0, 30, 60, 90, 150],   // alat minggu lalu kembali: 3 hari datang, atau 1/2/3/5 Donat (30 koin)
+  JUARA: [{n:"JUARA 1",api:4,besar:1.3,sayap:1.25,c:"255,120,220"},{n:"JUARA 2",api:5,besar:1.2,sayap:1,c:"215,230,255"},{n:"JUARA 3",api:6,besar:1.14,sayap:.85,c:"235,150,95"}],
   GILA_DETIK: 30,   // setelah makhluk diusir: pencarian x2
   GILA: ["Dia pergi. Kabutnya terbuka. Cari sekarang.","Kalian selamat. Cepat, cari sebelum kabutnya menutup lagi."],
   // skin api: koin = total koin gift malam ini; poin = jalan gratis lewat permainan. Cuma tampilan, tidak mengubah peluang.
