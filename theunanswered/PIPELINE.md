@@ -1,3 +1,6 @@
+## 📁 SERI HARIAN "KASUS #" (30 Des 08.39) — WAJIB untuk video konten
+- Semua video konten harian = episode seri KASUS, ikuti SERI_KASUS.md (kartu KASUS #N, hook digilir per tabel, open-loop komentar, tayang 19.00, playlist KASUS). Nomor episode lanjut dari episodes/*.json.
+
 ## 💰 PEMBAGIAN KREDIT (pemilik 30 Des 07.54) — WAJIB
 - Iklan affiliate: yang penting PRODUK ASLI & HASIL BAGUS (pemilik 07.57). Pakai Google Flow/Veo (tanpa watermark pihak lain, boleh komersial). AI video lain hanya jika gratisnya tanpa watermark DAN izin komersial — tes dulu. Label/bungkus wajib sama persis dengan foto asli.
 - Video KONTEN harian (misteri): TANPA klip Veo. Gambar komik dark fantasy dari Flow Nano Banana (0 kredit) → animasi 2.5D dibuat sendiri dengan kode (parallax lapisan, gerak kamera, kabut, bara, api lentera berkedip, kedip mata, siluet melintas, pixel blok 4, teks/subtitle, SFX) seperti live/anim.py & build_lampu_komik.py.
