@@ -1,3 +1,10 @@
+## 🧠 NADA BARU: MISTERI YANG BIKIN MIKIR (30 Des 09.02) — WAJIB
+- Bukan rebranding: nama, Sang Penjaga, logo lentera, gaya dark fantasy tetap.
+- Nada digeser dari horor → wawasan/penasaran, aman 13+: 70% misteri ilmiah/sejarah/kasus nyata (fakta + angka + sumber), 30% legenda Indonesia diceritakan sebagai budaya/sejarah.
+- Dilarang: jumpscare, darah/gore, hantu menyeramkan sebagai fokus visual, kalimat menakut-nakuti. Visual boleh gelap & misterius.
+- Penutup tiap episode: pertanyaan diskusi ("Menurutmu kenapa?") + ajakan follow untuk kasus berikutnya.
+- Dasar: data 30 Des — Tunguska (wawasan) 33K views/622 follower; konten horor jauh lebih rendah.
+
 ## 📊 DATA OTOMATIS (30 Des) — pemilik tidak perlu ekspor
 - Data TikTok per video ditarik sendiri via Windsor connector tiktok_organic (fields: video_views_count, video_shares, video_favorites, video_new_followers, video_average_time_watched, video_full_watched_rate, video_view_retention_*). Tiap sesi harian: cek 7 hari terakhir sebelum pilih topik/hook. Tiap Senin: post-performance-analyzer.
 - Temuan 30 Des: rata-rata ditonton hanya 5–9 dtk dari video 50–60 dtk → video wajib ±30 dtk, cerita padat. Pemenang: Tunguska (33K views, 622 follower), Kamar 308 (7,5K, 292).

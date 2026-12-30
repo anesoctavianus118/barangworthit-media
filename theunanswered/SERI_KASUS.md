@@ -17,6 +17,8 @@ Tes hook 15 episode pertama (1 variabel per video):
 | 4,9,14 | Mitos dibantah ("Katanya ... padahal ...") |
 | 5,10,15 | POV ("Kamu satpam malam di ...") |
 
+Porsi: 7 dari 10 episode = misteri ilmiah/sejarah/kasus nyata dunia & Indonesia; 3 dari 10 = legenda Indonesia (sudut budaya/sejarah, bukan menakut-nakuti).
+
 Daftar episode awal (SUDAH PERNAH TAYANG, jangan diulang: Lawang Sewu, Alas Purwo, Pulau Onrust, Pontianak, Kamar 308, Mary Celeste, Flannan Isles, Flight 19, Dyatlov, Sinyal Wow, Star Dust, Tunguska):
 Data 30 Des (Windsor): pemenang = Tunguska (33.456 views, 622 follower baru), Kamar 308 26 Des (7.497 views, 292 follower). Misteri dunia ilmiah + legenda Indonesia terkenal sama-sama jalan → selang-seling.
 1. Bola api / ledakan misterius lain (sejenis Tunguska): Kejadian "Vela" 1979 atau Bola Petir — cek fakta
