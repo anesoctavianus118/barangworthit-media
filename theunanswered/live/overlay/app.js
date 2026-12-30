@@ -506,14 +506,14 @@ function pesan(m){const d=m&&m.data;if(!d)return;const u=d.user||{},who=nama(d.n
  else if(m.event==='chat'){const k=kota(d.comment),n=Date.now();if(k&&n-(kotaT[k]||0)>12e4&&KQ.length<4){kotaT[k]=n;KQ.push([`${who}, ${C.KOTA[k]}`,'Kawan, '+C.KOTA[k],sebut(who)])}else if(/monster|makhluk|serang|naga|buto|raksasa/i.test(d.comment||'')&&n-(kotaT._m||0)>9e4){kotaT._m=n;const c=d.comment.toLowerCase();pancing='serang_'+(/buto|raksasa|gender/.test(c)?'bulu':/naga/.test(c)?'naga':pick(Object.keys(MUSUH)));KQ.push([`${who}. Kamu memanggilnya. Sekarang dia datang.`,'Kamu memanggilnya. Sekarang dia datang.',sebut(who)])}else{const c=' '+String(d.comment||'').toLowerCase().replace(/[^a-z ]/g,' ').replace(/(.)\1{2,}/g,'$1$1').replace(/ +/g,' ')+' ',J=C.JAWAB.findIndex(j=>j[0].split('|').some(x=>c.includes(' '+x+' ')));if(J>=0&&n-(kotaT['j'+J]||0)>45e3&&KQ.length<3){kotaT['j'+J]=n;const s=kocok('jw'+J,C.JAWAB[J][1]);KQ.push([`${who}. ${s}`,s,sebut(who)]);seen.set(id,n)}else sapa(id,who)}{const s=hadir.get(who)?.s;hadir.delete(who);hadir.set(who,{t:n,nm:sebut(who),s})}if(hadir.size>40)hadir.delete(hadir.keys().next().value);if(/\blihat\b/i.test(d.comment||'')&&lari<0)nl=T}}
 const kotaT={},hadir=new Map;
 let hub='mencari TikFinity…';let wsK=0;function sambung(){let w;try{w=new WebSocket(wsK++%2?C.TIKFINITY.replace('127.0.0.1','localhost'):C.TIKFINITY)}catch(e){return setTimeout(sambung,3000)}w.onopen=()=>{wsK--;hub='TikFinity tersambung ✅'};w.onmessage=e=>{try{pesan(JSON.parse(e.data))}catch(x){}};w.onclose=()=>{hub='TikFinity belum tersambung';setTimeout(sambung,3000)}}
-// musik: 3 lagu bergantian (seram tapi jenaka) di atas suara malam yang pelan; lagu kejar-kejaran saat PENCARIAN x2
+// suasana hutan (angin, daun, api) + dua lagu tenang bergantian; berhenti saat makhluk menyerang
 const MU={l:null,k:null,i:Math.random()*3|0,gT:0,g:0,gk:0};
 function putar(n,loop=true){const x=new Audio(n);x.loop=loop;x.volume=0;x.play().catch(()=>{x.gagal=1});return x}
-function aturMusik(dt){if(!mus)return;const V=C.MUSIK*mVol,v=(x,z)=>{x.volume=Math.max(0,Math.min(1,z))},gila=PC.mabuk&&!cur;v(mus,V*.5);const L=C.LAGU;if(!L.length)return;
+function aturMusik(dt){if(!mus)return;const V=C.MUSIK*mVol,v=(x,z)=>{x.volume=Math.max(0,Math.min(1,z))},gila=PC.mabuk&&!cur;v(mus,V*C.HUTAN_KERAS);const L=C.LAGU;if(!L.length)return;
  if(!MU.l||MU.l.gagal||MU.gT<0&&MU.g<.02){if(MU.l){MU.l.pause();MU.i++}MU.l=putar('musik/'+L[MU.i%L.length]+'.mp3');MU.gT=C.LAGU_DETIK;MU.g=0}
- MU.gT-=dt;MU.g=lerp(MU.g,gila||MU.gT<0||TG.S?0:1,1-Math.exp(-dt*1.6));v(MU.l,V*C.LAGU_KERAS*MU.g);
- if(gila&&!MU.k)MU.k=putar('musik/kejar.mp3');if(MU.k){MU.gk=lerp(MU.gk,gila?1:0,1-Math.exp(-dt*2.4));v(MU.k,V*C.LAGU_KERAS*MU.gk);if(!gila&&MU.gk<.02){MU.k.pause();MU.k=null;MU.gk=0}}}
-function musik(){if(!C.MUSIK||mus)return;mus=new Audio(lokal?'/backsound.mp3':'../backsound_seram.mp3');mus.loop=true;mus.volume=C.MUSIK*mVol;mus.play().catch(()=>{mus=null;setTimeout(musik,4000)})}
+ MU.gT-=dt;MU.g=lerp(MU.g,MU.gT<0||TG.S?0:1,1-Math.exp(-dt*.6));v(MU.l,V*C.LAGU_KERAS*MU.g);
+ if(MU.k){MU.gk=lerp(MU.gk,gila?1:0,1-Math.exp(-dt*2.4));v(MU.k,V*C.LAGU_KERAS*MU.gk);if(!gila&&MU.gk<.02){MU.k.pause();MU.k=null;MU.gk=0}}}
+function musik(){if(!C.MUSIK||mus)return;mus=new Audio('musik/hutan.mp3');mus.loop=true;mus.volume=C.MUSIK*mVol;mus.play().catch(()=>{mus=null;setTimeout(musik,4000)})}
 function jembatan(){const s=new EventSource('/events');s.onmessage=e=>{try{const d=JSON.parse(e.data);if(d.event==='jembatan')hub=d.ok?'TikFinity tersambung ✅':'TikFinity belum tersambung';else pesan(d)}catch(x){}};s.onerror=()=>hub='Jembatan belum jalan'}
 if(!q.has('tes')){lokal?jembatan():sambung();musik()}
 // tanda sambungan chat: tulisan kecil 25 detik pertama, lalu hilang

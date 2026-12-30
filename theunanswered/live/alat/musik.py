@@ -110,4 +110,5 @@ def kejar():
         if b>=16:nada(L,b,[(k,n,.5) for k,n in R[b%8] if k%1==0],celes,.18,-.5,.5,0,1)
         if b%8==7:L.p(tulang(.24),L.t(b,3),.5,.4)
     L.tulis('kejar',-21)
-for g in(jinjit,wals,kotakm,kejar):g()
+if __name__=='__main__':
+    for g in(jinjit,wals,kotakm,kejar):g()
