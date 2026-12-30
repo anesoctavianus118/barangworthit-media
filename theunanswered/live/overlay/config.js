@@ -4,6 +4,8 @@ window.CFG = {
   PIKSEL: 1.8,                // kehalusan gambar: 1.5 = paling halus, 3 = kotak-kotak (otomatis turun ke 3 kalau PC berat)
   SUARA_EFEK: 0.5,            // 0 = tanpa efek suara, 1 = penuh
   VOLUME_SUARA: 1,            // suara Sang Penjaga, 0 = mati
+  MODE_AMAN: true,            // tap & gift TIDAK memberi hadiah apa pun di game (cuma ucapan terima kasih). LIVE 30 Des dibatasi TikTok: "suspicious activity"
+  MINI_GAME: false,           // tebak huruf A-F (komentar satu huruf) dimatikan
   LAGU: ["jinjit","wals","kotak"], LAGU_DETIK: 130, LAGU_KERAS: 1.35,   // musik/ (buatan sendiri: alat/musik.py)
   JEDA_BICARA: 7,             // hening minimal antar ucapan Sang Penjaga (detik)
   JEDA_SEPI: [16, 28],        // jeda sebelum dia bicara sendiri lagi
@@ -44,11 +46,11 @@ window.CFG = {
   MAKHLUK_DATANG: { kunti: "Kalian memilih Kuntilanak. Jangan tertawa.", bulu: "Kalian memilih Genderuwo. Tanahnya sudah bergetar.", rata: "Kalian memilih yang tidak punya wajah.", naga: "Kalian memilih Naga. Merunduk.", topeng: "Kalian memilih Topeng itu. Semoga tidak menyesal." },
   IKUT: ["Terima kasih sudah ikut menjaga api.", "Sekarang kamu bagian dari penjaga api ini."],
   BAGI: ["Kamu memanggil yang lain ke sini. Terima kasih.", "Makin banyak yang duduk di sini, makin besar apinya."],
-AJAKAN: { j: "KETIK DI KOMENTAR", b: [["🏮","CARI","masuk & cari"],["👆","TAP-TAP","alatmu naik"],["👹","1, 2, 3","pilih makhluk"]], c: "Semuanya gratis." },
+AJAKAN: { j: "KETIK DI KOMENTAR", b: [["🏮","CARI","masuk & cari"],["👋","HALO","kamu disapa"],["🗺️","NAMA KOTAMU","cek ceritanya"]], c: "Sekali saja. Karaktermu mencari sendiri." },
   // ---- pengelana (ketik CARI) ----  p = peluang (%), s = poin, c = warna
   MINI_GAME_TIAP_DETIK: 75,
   // alat: e = tenaga. Alat bagus = lebih cepat + bonus poin; peluang benda tetap sama.
-  ALAT: [{n:"SENDOK",i:"🥄",e:0,cepat:1,poin:0,c:"200,190,170"},{n:"SPATULA",i:"🍳",e:1000,cepat:.9,poin:1,c:"215,205,190"},{n:"SEKOP",i:"⚒️",e:5000,cepat:.82,poin:2,c:"200,160,110"},{n:"CANGKUL",i:"🪓",e:10000,cepat:.74,poin:3,c:"230,190,110"},{n:"BELIUNG",i:"⛏️",e:20000,cepat:.67,poin:4,c:"255,230,150"},{n:"MAGNET",i:"🧲",e:35000,cepat:.6,poin:5,c:"255,110,90"},{n:"DETEKTOR",i:"📡",e:55000,cepat:.54,poin:6,c:"110,230,255"},{n:"BOR API",i:"🌋",e:80000,cepat:.48,poin:8,c:"255,140,50"},{n:"PALU PETIR",i:"🔨",e:120000,cepat:.42,poin:10,c:"150,210,255"},{n:"TONGKAT NAGA",i:"🐉",e:200000,cepat:.35,poin:15,c:"120,255,150"}],
+  ALAT: [{n:"SENDOK",i:"🥄",e:0,cepat:1,poin:0,c:"200,190,170"},{n:"SPATULA",i:"🍳",e:500,cepat:.9,poin:1,c:"215,205,190"},{n:"SEKOP",i:"⚒️",e:1500,cepat:.82,poin:2,c:"200,160,110"},{n:"CANGKUL",i:"🪓",e:3500,cepat:.74,poin:3,c:"230,190,110"},{n:"BELIUNG",i:"⛏️",e:7000,cepat:.67,poin:4,c:"255,230,150"},{n:"MAGNET",i:"🧲",e:12000,cepat:.6,poin:5,c:"255,110,90"},{n:"DETEKTOR",i:"📡",e:20000,cepat:.54,poin:6,c:"110,230,255"},{n:"BOR API",i:"🌋",e:32000,cepat:.48,poin:8,c:"255,140,50"},{n:"PALU PETIR",i:"🔨",e:50000,cepat:.42,poin:10,c:"150,210,255"},{n:"TONGKAT NAGA",i:"🐉",e:80000,cepat:.35,poin:15,c:"120,255,150"}],
   TENAGA: { oto: 5, cari: 25, menit: 100, tebak: 100, koin: 20 },   // tap = 1
   PULIH_HARI: 3, PULIH_KOIN: [0,30,60,90,120,150,180,210,240,300],   // alat minggu lalu kembali: 3 hari datang, atau 1/2/3/5 Donat (30 koin)
   JAMINAN: 30,          // tiap 30 kali cari tanpa SSR ke atas: dijamin SSR ke atas (gratis, untuk semua)
@@ -58,7 +60,7 @@ AJAKAN: { j: "KETIK DI KOMENTAR", b: [["🏮","CARI","masuk & cari"],["👆","TA
   GILA_DETIK: 30,   // setelah makhluk diusir: pencarian x2
   GILA: ["Dia pergi. Kabutnya terbuka. Cari sekarang.","Kalian selamat. Cepat, cari sebelum kabutnya menutup lagi."],
   // skin api: koin = total koin gift malam ini; poin = jalan gratis lewat permainan. Cuma tampilan, tidak mengubah peluang.
-  LEVEL: [{n:"BARA",i:"🔥",koin:1,poin:40,api:0,besar:1.04,c:"255,140,50"},{n:"API BIRU",i:"💙",koin:30,poin:120,api:1,besar:1.10,c:"90,180,255"},{n:"API UNGU",i:"💜",koin:100,poin:0,api:2,besar:1.17,c:"200,110,255"},{n:"API EMAS",i:"💛",koin:500,poin:0,api:3,besar:1.26,c:"255,205,80"}],
+  LEVEL: [{n:"BARA",i:"🔥",koin:1,poin:40,api:0,besar:1.04,c:"255,140,50"},{n:"API BIRU",i:"💙",koin:30,poin:120,api:1,besar:1.10,c:"90,180,255"},{n:"API UNGU",i:"💜",koin:100,poin:400,api:2,besar:1.17,c:"200,110,255"},{n:"API EMAS",i:"💛",koin:500,poin:1000,api:3,besar:1.26,c:"255,205,80"}],
   PULANG_DETIK: 240,
 TINGKAT: [{j:"KOSONG",p:20,s:0,c:"150,150,150"},{j:"R",p:45,s:1,c:"190,215,225"},{j:"SR",p:21,s:4,c:"80,190,255"},{j:"SSR",p:9,s:10,c:"190,110,255"},{j:"SSSR",p:3.5,s:25,c:"255,150,50"},{j:"SSSSR",p:1.2,s:80,c:"255,70,70"},{j:"SSSSSR",p:.3,s:300,c:"255,205,70"}],
   TEMUAN: [],   // diisi benda.js (112 benda, dibuat alat/ekspor_benda.js)
