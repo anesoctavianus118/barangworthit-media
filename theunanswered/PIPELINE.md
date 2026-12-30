@@ -1,3 +1,9 @@
+## 🎬 KONTEN SEMUA BERGERAK & HALUS (30 Des 09.08) — WAJIB, mengganti aturan "konten tanpa Veo"
+- Karena iklan hanya Rabu & Sabtu, kredit Veo dipakai juga untuk konten: 2–3 klip Veo per episode KASUS untuk momen kunci (karakter bergerak: Sang Penjaga berjalan/menoleh/mengangkat lentera; objek misteri bergerak). Start frame = gambar komik Nano Banana, prompt gaya komik dark fantasy, gerak pelan.
+- Prioritas kredit: Rabu & Sabtu iklan dulu (3–4 klip), sisanya konten. Jangan pernah beli kredit.
+- Adegan lain dianimasikan dengan kode. Standar halus: 30 fps, gerak kamera ber-easing (tanpa patah), crossfade/arah gerak searah antar adegan, kedip api/cahaya lembut (tanpa strobo), pixel blok 4 setelah gerak (tanpa flicker), teks di area aman tak menutup pusat, satu titik fokus per adegan (cahaya + gerak memandu mata).
+- QA: tonton ulang lembar frame + cek tidak ada lompatan/kedip kasar sebelum dikirim.
+
 ## ⏳ TUGAS TERTUNDA (pemilik setuju 30 Des 09.05)
 - Sembunyikan (Privacy → Only me, JANGAN hapus) video lama barangworthit di TikTok @theunanswered.id lewat TikTok Studio > Posts. ID: 7721291233011813650, 7721315133732982023, 7721347029124861191, 7721378072456400149, 7722061842331208980, 7722089237578910983. Kerjakan di sesi pertama saat browser laptop tersambung, lalu hapus baris ini.
 
@@ -22,7 +28,7 @@
 
 ## 💰 PEMBAGIAN KREDIT (pemilik 30 Des 07.54) — WAJIB
 - Iklan affiliate: yang penting PRODUK ASLI & HASIL BAGUS (pemilik 07.57). Pakai Google Flow/Veo (tanpa watermark pihak lain, boleh komersial). AI video lain hanya jika gratisnya tanpa watermark DAN izin komersial — tes dulu. Label/bungkus wajib sama persis dengan foto asli.
-- Video KONTEN harian (misteri): TANPA klip Veo. Gambar komik dark fantasy dari Flow Nano Banana (0 kredit) → animasi 2.5D dibuat sendiri dengan kode (parallax lapisan, gerak kamera, kabut, bara, api lentera berkedip, kedip mata, siluet melintas, pixel blok 4, teks/subtitle, SFX) seperti live/anim.py & build_lampu_komik.py.
+- [DIGANTI 09.08: lihat 'KONTEN SEMUA BERGERAK'] Video KONTEN harian (misteri): TANPA klip Veo. Gambar komik dark fantasy dari Flow Nano Banana (0 kredit) → animasi 2.5D dibuat sendiri dengan kode (parallax lapisan, gerak kamera, kabut, bara, api lentera berkedip, kedip mata, siluet melintas, pixel blok 4, teks/subtitle, SFX) seperti live/anim.py & build_lampu_komik.py.
 - Kredit VIDEO AI (Veo) dipakai KHUSUS untuk iklan produk affiliate (3–4 klip per iklan).
 - Kalau kredit Veo tersisa sedikit, prioritaskan iklan; jangan pernah pakai Veo untuk konten misteri tanpa izin pemilik.
 
