@@ -1,5 +1,5 @@
 // Arena raid malam: pemburu bertudung, reruntuhan batu, bulan besar, Sang Penjaga. Dipakai main4.js
-import * as T from './pustaka/three.module.js';import {nyata,buatApi,asapTx,bulanTx,pasca,lingkungan} from './kelam.js?v=46';
+import * as T from './pustaka/three.module.js';import {nyata,buatApi,asapTx,bulanTx,pasca,lingkungan} from './kelam.js?v=47';
 export {T};
 const TAU=Math.PI*2,rnd=(a,b)=>a+Math.random()*(b-a),cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),lerp=(a,b,k)=>a+(b-a)*k,ez=v=>{v=cl(v);return v*v*(3-2*v)};
 let sd=7;const ac=()=>{sd=(sd*16807)%2147483647;return sd/2147483647},ar=(a,b)=>a+ac()*(b-a);
@@ -159,5 +159,5 @@ export function dunia(cv,opsi={}){const R=new T.WebGLRenderer({canvas:cv,antiali
    for(let i=bt.length-1;i>=0;i--){const p=bt[i];p.t+=dt;if(p.t>p.l){bt[i]=bt[bt.length-1];bt.pop();continue}if(p.orb){const o=p.orb;o.a+=o.w*dt;o.r+=o.dr*dt;p.x=o.x+Math.cos(o.a)*o.r;p.z=o.z+Math.sin(o.a)*o.r*.7}p.vy-=p.g*dt;p.x+=(p.vx+(p.w?Math.sin(p.t*4+i)*.2:0))*dt;p.y+=p.vy*dt;p.z+=p.vz*dt;if(p.g&&p.y<.03+tinggi(p.x,p.z)){p.y=.03+tinggi(p.x,p.z);p.vy*=-.35;p.vx*=.6;p.vz*=.6}isi(p.x,p.y,p.z,p.s*(p.c0?1:cl(p.t*14)),p.c,cl((1-p.t/p.l)*2.4))}
    pg.setDrawRange(0,n);for(const a of['position','w','s'])pg.attributes[a].needsUpdate=true;
    const K=kamera;guncang*=Math.exp(-dt*5);cam.position.set(K.x*.55+Math.sin(t*.23)*.16+Math.sin(t*47)*guncang,K.h+Math.sin(t*.31)*.05+Math.cos(t*53)*guncang,K.z+K.j);cam.lookAt(K.x,K.y+Math.cos(t*41)*guncang*.5,K.z-1)},
-  gambar(){PO.gambar(S,cam)},PO}}
+  gambar(){PO.gambar(S,cam)},getar(){return guncang},PO}}
 export const bahan={bendaTx,MT,MB,rim,nyata,TX,nyalaM,tekstur,asapTx};
