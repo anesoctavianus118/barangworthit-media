@@ -451,7 +451,7 @@ function frame(dt){T+=dt;const t=T;reset();PG.langkah(dt);PC.langkah(dt,!!cur||!
  if(bicara>.06){const b=cl(bicara*1.4);S.arm-=(.24+.16*Math.sin(t*2.9)+.07*Math.sin(t*5.3))*b;S.head+=(Math.sin(t*4.1)*.035+.02)*b;S.lean+=.028*b}
  if(!ges&&t>gNext&&!cur)ges={k:pick(Object.keys(GES)),t:0};
  if(ges){ges.t+=dt;const G=GES[ges.k];G.f(ez(ges.t/.9)*(1-ez((ges.t-G.d+.9)/.9)),ges.t);if(ges.t>G.d||cur){ges=null;gNext=t+rnd(.8,2.6)}}
- S.cam=[393+Math.sin(t*.13)*26,700+Math.sin(t*.17)*18,1.045+.022*Math.sin(t*.21)];langkah(dt);if(S.cz)S.cam=[320,840,1.045+S.cz];if(PC.fokus&&!cur&&!lk&&!TG.S){const o=PC.fokus;S.cam=[lerp(393,o.x,.88),o.y-o.h*1.35,1.75]}{const h=kepalaDi();if(BK.a>.01||TG.S){}else if(h&&lk){S.cam=TG.j?[lerp(393,TG.x,.6),820,1.32]:[lerp(393,cl(TG.x,150,640),.35),760,1.03]}else if(bc&&!cur&&!PC.fokus)S.cam=[285,860,1.12]}S.lean+=DK.naik*.16;S.y-=DK.naik*62;S.sc*=1+DK.naik*.05;if(DK.a<1)S.a*=DK.a;
+ S.cam=[393+Math.sin(t*.13)*26,700+Math.sin(t*.17)*18,1.045+.022*Math.sin(t*.21)];langkah(dt);if(S.cz)S.cam=[320,840,1.045+S.cz];if(PC.fokus&&!cur&&!lk&&!TG.S){const o=PC.fokus;z=1.75;S.cam=[cl((o.x*z-393)/(z-1),20,766),cl(((o.y-1.83*o.h)*z-590)/(z-1),20,1377),z]}{const h=kepalaDi();if(BK.a>.01||TG.S){}else if(h&&lk){S.cam=TG.j?[lerp(393,TG.x,.6),820,1.32]:[lerp(393,cl(TG.x,150,640),.35),760,1.03]}else if(bc&&!cur&&!PC.fokus)S.cam=[285,860,1.12]}S.lean+=DK.naik*.16;S.y-=DK.naik*62;S.sc*=1+DK.naik*.05;if(DK.a<1)S.a*=DK.a;
  const bx=S.cam;if(e)e.fx.f(e,e.t,0,e.d);if(su&&!cur&&SUASANA[su.k].g)SUASANA[su.k].g(su.t);else if(!lk&&!su&&sunyi>0)sunyi=Math.max(0,sunyi-dt);
  // kamera & sendi memakai pegas supaya tidak pernah patah-patah
  const kc=S.snap?1:1-Math.exp(-dt*2.2);camN=camN.map((v,i)=>lerp(v,S.cam[i],kc));
