@@ -1,6 +1,6 @@
 // Efek barang langka: SR pusaran angin, SSR petir, SSSR badai, SSSSR badai + meteor, SSSSSR gerbang bintang + pelangi.
 // Kilatnya sengaja lembut dan jarang (bukan strobo), aman untuk semua umur.
-import {T,tinggi,util,alatBentuk} from './dunia.js?v=38';
+import {T,tinggi,util,alatBentuk} from './arena.js?v=40';
 const{rnd,cl,lerp,ez,TAU}=util,{rb}=alatBentuk,pick=a=>a[Math.random()*a.length|0];
 export const WARNA=['#cfd6e6','#8fe0c0','#4fc3ff','#c77dff','#ffa63d','#ff5a7a','#ffe14d'];
 export function efek(D,bunyi={}){const{S}=D,B=(n,...a)=>bunyi[n]&&bunyi[n](...a);
@@ -15,7 +15,7 @@ export function efek(D,bunyi={}){const{S}=D,B=(n,...a)=>bunyi[n]&&bunyi[n](...a)
  const gelombang=(x,z,c,b=2)=>{const g=GL.reduce((a,b)=>b.t>a.t?b:a);g.t=0;g.b=b;g.m.material.color.set(c);g.m.position.set(x,tinggi(x,z)+.07,z);g.m.visible=true};
  const pusaran=(x,z,c,n,R=.5,l=1.7)=>{const y=tinggi(x,z);for(let i=0;i<n;i++){const u=Math.random();D.serbuk({x,y:y+u*.5,z,vy:rnd(.9,2.1),l:rnd(l*.6,l),s:rnd(.022,.05),c:i%4?c:'#fff',orb:{x,z,a:rnd(0,TAU),r:R*rnd(.7,1.1),dr:rnd(.1,.45),w:rnd(5,8)}})}};
  // badai: awan gelap, hujan, angin
- const aw=[];{const mt=new T.MeshStandardMaterial({color:'#5a4f86',roughness:1}),mb=new T.MeshStandardMaterial({color:'#3f3768',roughness:1});for(let i=0;i<8;i++){const g=new T.Group;for(let j=0;j<4;j++){const m=new T.Mesh(rb(1.5,.9,1.1,.14),j%2?mt:mb);m.position.set((j-1.5)*1.0,(j%2)*.28,rnd(-.2,.2));g.add(m)}g.userData={x:-4.6+i*1.32,y:4.9+(i%2)*.55,z:-6.6-(i%3)*.8,f:rnd(0,9)};g.visible=false;S.add(g);aw.push(g)}}
+ const aw=[];{const mt=new T.MeshStandardMaterial({color:'#2c3358',roughness:1}),mb=new T.MeshStandardMaterial({color:'#1d2342',roughness:1});for(let i=0;i<8;i++){const g=new T.Group;for(let j=0;j<4;j++){const m=new T.Mesh(rb(1.5,.9,1.1,.14),j%2?mt:mb);m.position.set((j-1.5)*1.0,(j%2)*.28,rnd(-.2,.2));g.add(m)}g.userData={x:-4.6+i*1.32,y:4.9+(i%2)*.55,z:-6.6-(i%3)*.8,f:rnd(0,9)};g.visible=false;S.add(g);aw.push(g)}}
  const NH=320,hj=new Float32Array(NH*6),H=[...Array(NH)].map(()=>[rnd(-4.6,4.6),rnd(0,8),rnd(-8,3.4),rnd(8,12)]),hg=new T.BufferGeometry;hg.setAttribute('position',new T.BufferAttribute(hj,3));const hm=new T.LineBasicMaterial({color:'#c6dcff',transparent:true,opacity:0,depthWrite:false}),HJ=new T.LineSegments(hg,hm);HJ.frustumCulled=false;HJ.visible=false;S.add(HJ);
  // meteor
  const MR=[...Array(10)].map(()=>{const g=new T.Group;g.add(new T.Mesh(rb(.26,.26,.26,.05),new T.MeshBasicMaterial({color:'#ffe9b0',toneMapped:false,fog:false})));const s=new T.Mesh(new T.ConeGeometry(.17,2.1,8,1,true).translate(0,1.05,0),ad('#ff8a3d',.65));s.rotation.z=-.62;g.add(s);g.visible=false;S.add(g);return{g,t:9,a:[0,0,0],b:[0,0,0]}});
@@ -23,7 +23,7 @@ export function efek(D,bunyi={}){const{S}=D,B=(n,...a)=>bunyi[n]&&bunyi[n](...a)
  const sp=(()=>{const c=document.createElement('canvas');c.width=c.height=512;const g=c.getContext('2d');g.translate(256,256);for(let k=0;k<5;k++)for(let i=0;i<150;i++){const u=i/150,a=k*TAU/5+u*5.2,r=18+u*225;g.fillStyle=`hsla(${265+u*110+k*8},95%,${78-u*20}%,${.55*(1-u)*(1-u*.2)})`;g.beginPath();g.arc(Math.cos(a)*r,Math.sin(a)*r,5+u*24,0,7);g.fill()}const G=g.createRadialGradient(0,0,0,0,0,90);G.addColorStop(0,'rgba(255,255,255,.95)');G.addColorStop(1,'rgba(255,220,140,0)');g.fillStyle=G;g.fillRect(-256,-256,512,512);const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;return t})();
  const GB=new T.Mesh(new T.PlaneGeometry(1,1),new T.MeshBasicMaterial({map:sp,transparent:true,opacity:0,depthWrite:false,blending:T.AdditiveBlending,toneMapped:false,fog:false}));GB.position.set(0,3.9,-8.6);GB.visible=false;S.add(GB);
  const PL=new T.Group;['#ff5a6a','#ff9d3d','#ffe14d','#5fe08a','#4fb8ff','#b07bff'].forEach((c,i)=>{const m=new T.Mesh(new T.TorusGeometry(4.6-i*.2,.10,8,60,Math.PI),new T.MeshBasicMaterial({color:c,transparent:true,opacity:0,depthWrite:false,toneMapped:false,fog:false}));PL.add(m)});PL.position.set(0,.6,-7.6);PL.visible=false;S.add(PL);
- let b=0,bS=-1,bw='#8b7bd8',gS=-1,g=0,pS=-1,p=0,t=0,terakhir=-99;const Q=[],nanti=(d,f)=>Q.push([t+d,f]),kab0=S.fog.color.clone(),kabG=new T.Color('#4a3f86'),ck=new T.Color,ex=D.R.toneMappingExposure;
+ const hm0=D.hm.intensity,mh0=D.mh.intensity;let b=0,bS=-1,bw='#8b7bd8',gS=-1,g=0,pS=-1,p=0,t=0,terakhir=-99;const Q=[],nanti=(d,f)=>Q.push([t+d,f]),kab0=S.fog.color.clone(),kabG=new T.Color('#141c3c'),ck=new T.Color,ex=D.R.toneMappingExposure;
  const badai=(d,w)=>{bS=Math.max(bS,t+d);bw=w;B('angin');nanti(.5,()=>B('hujan',d))},acak=()=>[rnd(-1,1)<0?rnd(-2.6,-1.5):rnd(1.5,2.6),rnd(-5.4,-2.6)];
  {const L=[...PT.flatMap(p=>[p.m,p.h]),...GL.map(g=>g.m),...aw,HJ,...MR.map(m=>m.g),GB,PL],v=L.map(o=>o.visible);L.forEach(o=>o.visible=true);try{D.gambar()}catch(e){}L.forEach((o,i)=>o.visible=v[i])}
  return{petir,badai,get kuat(){return b},
@@ -35,7 +35,7 @@ export function efek(D,bunyi={}){const{S}=D,B=(n,...a)=>bunyi[n]&&bunyi[n](...a)
    nanti(.3,()=>gelombang(x,z,c,5));const n=tk===6?18:10;for(let i=0;i<n;i++)nanti(.5+i*.32,()=>{const m=MR.find(m=>m.t>1.1);if(!m)return;const X=rnd(-3.4,3.8),Z=rnd(-13,-8);m.t=0;m.a=[X+4.4,10.5,Z];m.b=[X-1.6,1.4+rnd(0,1.2),Z];m.g.visible=true;if(i%3===0)B('meteor')});nanti(2.2,()=>petir(...acak(),c,.9));if(tk===5)return;
    gS=t+8;pS=t+9.5;nanti(.8,()=>B('gerbang'));for(const d of[3.4,4.8])nanti(d,()=>petir(...acak(),pick(WARNA.slice(2)),.9));for(let i=0;i<26;i++)nanti(.4+i*.2,()=>{for(let k=0;k<7;k++)D.serbuk({x:rnd(-2.6,2.6),y:rnd(4.6,5.6),z:rnd(-3,1.5),vx:rnd(-.4,.4),vy:-rnd(.4,1),g:.35,l:rnd(2.4,3.6),s:rnd(.04,.07),c:pick(WARNA.slice(2))})})},
   langkah(T0,dt){t=T0;for(let i=Q.length-1;i>=0;i--)if(t>=Q[i][0]){const f=Q[i][1];Q.splice(i,1);f()}
-   b=lerp(b,t<bS?1:0,1-Math.exp(-dt*(t<bS?3.2:1.5)));if(b<.004)b=0;D.angin=b;kilat*=Math.exp(-dt*6);LP.intensity=kilat*46;D.R.toneMappingExposure=ex*(1-.16*b+.20*kilat);S.backgroundIntensity=1-.62*b+.25*kilat;D.hm.intensity=2.1*(1-.42*b)+kilat*.5;D.mh.intensity=2.5*(1-.55*b);S.fog.color.copy(kab0).lerp(kabG,b*.85);
+   b=lerp(b,t<bS?1:0,1-Math.exp(-dt*(t<bS?3.2:1.5)));if(b<.004)b=0;D.angin=b;kilat*=Math.exp(-dt*6);LP.intensity=kilat*46;D.R.toneMappingExposure=ex*(1-.10*b+.20*kilat);S.backgroundIntensity=1-.5*b+.3*kilat;D.hm.intensity=hm0*(1-.35*b)+kilat*.5;D.mh.intensity=mh0*(1-.45*b);S.fog.color.copy(kab0).lerp(kabG,b*.85);
    for(const p of PT)if(p.t<1){p.t+=dt;const u=p.t/.55,a=u<.18?1:u<.3?.45:cl(1.15-u);p.m.material.opacity=a;p.h.material.opacity=a*.42;if(u>=1.15)p.m.visible=p.h.visible=false,p.t=9}
    for(const g of GL)if(g.t<1){g.t+=dt/.75;const u=cl(g.t);g.m.scale.setScalar(.2+g.b*(1-(1-u)**3));g.m.material.opacity=.5*(1-u);if(u>=1)g.m.visible=false,g.t=9}
    for(const g of aw){const u=g.userData;g.visible=b>.01;if(g.visible)g.position.set(u.x+Math.sin(t*.7+u.f)*.35,lerp(11,u.y,ez(b)),u.z)}
