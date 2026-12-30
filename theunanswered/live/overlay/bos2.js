@@ -1,5 +1,5 @@
 // Bos raksasa: Raja Batu, Naga Kabut, Ksatria Hampa. Muncul di depan gerbang, diserang bersama-sama.
-import {T,util,alatBentuk,bahan,tinggi} from './arena2.js?v=48';
+import {T,util,alatBentuk,bahan,tinggi} from './arena2.js?v=49';
 const{rnd,cl,lerp,ez,TAU}=util,{gabung,bl,ku,kr,tr,kap,rb}=alatBentuk,pick=a=>a[Math.random()*a.length|0],P=Math.PI;
 const lat=(p,n=20)=>new T.LatheGeometry(p.map(a=>new T.Vector2(...a)),n);
 export const NAMA=['RAJA BATU','NAGA KABUT','KSATRIA HAMPA'],WB=['#ff6a1e','#ff7a2a','#ff2a1e'];
