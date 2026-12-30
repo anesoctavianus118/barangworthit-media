@@ -1,3 +1,8 @@
+## 🎯 FOKUS PERTUMBUHAN CHANNEL (30 Des 08.41) — WAJIB
+- Iklan affiliate khusus hanya 2x seminggu: RABU & SABTU (siang). Hari lain TIDAK ada iklan khusus.
+- Video KASUS tiap hari tetap pasang keranjang kuning produk yang nyambung cerita (senter, lampu sensor, jas hujan, lampu darurat) — jualan halus.
+- Evaluasi setelah 2 minggu (13 Jan) pakai data: naik/turun frekuensi iklan.
+
 ## 📁 SERI HARIAN "KASUS #" (30 Des 08.39) — WAJIB untuk video konten
 - Semua video konten harian = episode seri KASUS, ikuti SERI_KASUS.md (kartu KASUS #N, hook digilir per tabel, open-loop komentar, tayang 19.00, playlist KASUS). Nomor episode lanjut dari episodes/*.json.
 
