@@ -1,3 +1,7 @@
+## 📊 DATA OTOMATIS (30 Des) — pemilik tidak perlu ekspor
+- Data TikTok per video ditarik sendiri via Windsor connector tiktok_organic (fields: video_views_count, video_shares, video_favorites, video_new_followers, video_average_time_watched, video_full_watched_rate, video_view_retention_*). Tiap sesi harian: cek 7 hari terakhir sebelum pilih topik/hook. Tiap Senin: post-performance-analyzer.
+- Temuan 30 Des: rata-rata ditonton hanya 5–9 dtk dari video 50–60 dtk → video wajib ±30 dtk, cerita padat. Pemenang: Tunguska (33K views, 622 follower), Kamar 308 (7,5K, 292).
+
 ## 🎯 FOKUS PERTUMBUHAN CHANNEL (30 Des 08.41) — WAJIB
 - Iklan affiliate khusus hanya 2x seminggu: RABU & SABTU (siang). Hari lain TIDAK ada iklan khusus.
 - Video KASUS tiap hari tetap pasang keranjang kuning produk yang nyambung cerita (senter, lampu sensor, jas hujan, lampu darurat) — jualan halus.

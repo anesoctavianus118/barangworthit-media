@@ -17,16 +17,17 @@ Tes hook 15 episode pertama (1 variabel per video):
 | 4,9,14 | Mitos dibantah ("Katanya ... padahal ...") |
 | 5,10,15 | POV ("Kamu satpam malam di ...") |
 
-Daftar episode awal (cek fakta & sumber sebelum produksi; hindari tragedi dengan korban yang masih baru / nama orang biasa):
-1. Lawang Sewu, Semarang — gedung seribu pintu
-2. Kapal Van der Wijck (tenggelam 1936)
-3. Hotel Niagara, Malang
-4. Benteng Pendem, Ngawi
-5. Pasar setan Gunung Lawu (cerita pendaki)
-6. Si Manis Jembatan Ancol (legenda Jakarta)
-7. Alas Purwo, Banyuwangi
-8. Rumah Kentang, Bandung (legenda urban)
-9. Goa Jepang Bandung / Dago Pakar
-10. Bandara/landasan tua & kisah "penumpang tak terlihat" (pilih kasus yang terdokumentasi)
+Daftar episode awal (SUDAH PERNAH TAYANG, jangan diulang: Lawang Sewu, Alas Purwo, Pulau Onrust, Pontianak, Kamar 308, Mary Celeste, Flannan Isles, Flight 19, Dyatlov, Sinyal Wow, Star Dust, Tunguska):
+Data 30 Des (Windsor): pemenang = Tunguska (33.456 views, 622 follower baru), Kamar 308 26 Des (7.497 views, 292 follower). Misteri dunia ilmiah + legenda Indonesia terkenal sama-sama jalan → selang-seling.
+1. Bola api / ledakan misterius lain (sejenis Tunguska): Kejadian "Vela" 1979 atau Bola Petir — cek fakta
+2. Benteng Pendem, Ngawi
+3. Taos Hum / suara misterius yang hanya didengar sebagian orang
+4. Hotel Niagara, Malang
+5. Kapal Van der Wijck (1936)
+6. Kasus Somerton Man ("Tamam Shud")
+7. Pasar setan Gunung Lawu (cerita pendaki)
+8. Hilangnya MH370 (fakta resmi saja, hormati korban)
+9. Rumah Kentang, Bandung
+10. Batu Voynich? → Manuskrip Voynich (naskah yang tak bisa dibaca)
 
 Komentar penonton yang meminta kasus tertentu → masuk daftar di atas (catat nama kasus, bukan akun orang).
