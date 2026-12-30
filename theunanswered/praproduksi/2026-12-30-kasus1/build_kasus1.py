@@ -150,7 +150,12 @@ def main():
     enc = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-',
                             '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '19', '-pix_fmt', 'yuv420p', f'{TMP}/v.mp4'], stdin=subprocess.PIPE)
     frames = range(0, nF, 12) if preview else range(nF)
-    last = None; prev_k = 0; xf_from = None
+    if preview: prev_comp = None
+    last = None; prev_k = 0; xf_from = None; prev_comp = None
+    hz_far = np.clip(1 - np.abs(yy / H - 0.42) / 0.22, 0, 1) * 0.9 + 0.15        # kabut tebal di cakrawala
+    hz_near = np.clip((yy / H - 0.65) / 0.35, 0, 1) * 0.5                          # kabut tanah dekat kamera
+    ang = np.arctan2(yy - ly, xx - lx); dist = np.hypot(xx - lx, yy - ly)
+    rays = (0.5 + 0.5 * np.cos(ang * 9 + 0.7) ** 8) * np.exp(-dist / 520) * (dist > 40)  # berkas cahaya lentera
     for fi in frames:
         t = fi / FPS
         if t >= D + 0.2 + T_CLOSE:
@@ -199,14 +204,46 @@ def main():
             if t < 0.35:  # hook punch-zoom
                 pz = 1.0 + 0.16 * (1 - t / 0.35) ** 2
                 M = np.float32([[pz, 0, W / 2 * (1 - pz)], [0, pz, H / 2 * (1 - pz)]]); fr = cv2.warpAffine(fr, M, (W, H))
-        # kabut, debu, vignet, grain, pixel
-        off = int(t * 28) % W; f1 = fog[:, off:off + W]
-        fr = cv2.add(fr, cv2.merge([f1, f1, f1]) // 5)
-        lay = np.zeros((H // 2, W // 2, 3), np.uint8)
-        for x, y0, v, ph, s in dust:
-            x_ = (x + v * t) % W; y = y0 + 10 * np.sin(t * 1.3 + ph); b = 0.4 + 0.4 * abs(np.sin(t * 2 + ph))
-            cv2.circle(lay, (int(x_ / 2), int(y / 2)), max(1, int(s / 2)), (int(90 * b), int(150 * b), int(200 * b)), -1, cv2.LINE_AA)
-        lay = cv2.resize(lay, (W, H)); fr = cv2.add(fr, cv2.GaussianBlur(lay, (0, 0), 2))
+        # === sinematik (cinematic-3d-pipeline, versi 2.5D kode) ===
+        ff = fr.astype(np.float32)
+        # [4] kabut volumetrik: 2 lapis beda kecepatan (parallax), lebih tebal di bidang jauh/cakrawala
+        o1 = int(t * 18) % W; o2 = int(t * 42) % W
+        f_far = fog[:, o1:o1 + W].astype(np.float32); f_near = fog[:, o2:o2 + W].astype(np.float32)
+        ff = ff + (f_far * hz_far + f_near * hz_near)[..., None] * np.array([0.85, 0.9, 0.95]) * 0.55
+        # [3] key light bermotivasi: berkas cahaya amber dari lentera menembus kabut (god rays) di adegan Sang Penjaga
+        if t < D + 0.2 + T_CLOSE:
+            kk = max(i for i in range(len(starts)) if starts[i] <= t) if t < D + 0.2 else 7
+            on_sp = LINES[kk][1] == '0_penjaga'
+            lvl_r = 1.0 if t < D + 0.2 else max(0.0, 1.0 - ease(((t - D - 0.2) / T_CLOSE - 0.1) / 0.45))
+            if on_sp and lvl_r > 0:
+                ray = rays * (0.8 + 0.2 * np.sin(t * 9) * np.sin(t * 3.1))
+                ff = ff + (ray * (f_far / 70 + 0.35))[..., None] * np.array([60, 150, 255]) * 0.32 * lvl_r
+            elif not on_sp:  # sapuan cahaya rendah hangat pelan dari kiri bawah
+                sw = np.exp(-(((xx * 0.8 + (H - yy) * 0.6) - (W * 0.2 + 600 * np.sin(t * 0.35))) / 260) ** 2)
+                ff = ff * (1 + 0.06 * sw[..., None] * np.array([0.6, 0.9, 1.3]))
+            # [5] pantulan: kilau spekular menyapu es/air (permukaan rata mengilap)
+            if LINES[kk][1] == '1_es' and t < D + 0.2:
+                lum = ff.mean(2); glint = np.clip((lum - 150) / 80, 0, 1)
+                band = np.exp(-(((xx - yy * 0.35) - ((t * 260) % (W + 900) - 450)) / 90) ** 2)
+                ff = ff + (glint * band)[..., None] * np.array([120, 170, 255]) * 0.5
+        fr = np.clip(ff, 0, 255).astype(np.uint8)
+        # [6] partikel 2 lapis kedalaman: jauh (kecil, pelan, blur) & dekat (besar, cepat, coretan gerak)
+        lay = np.zeros((H // 2, W // 2, 3), np.uint8); lay2 = np.zeros_like(lay)
+        for i_, (x, y0, v, ph, s_) in enumerate(dust):
+            near = i_ % 3 == 0; vv = v * (2.2 if near else 0.6)
+            x_ = (x + vv * t) % W; y = y0 + 10 * np.sin(t * 1.3 + ph); b = 0.4 + 0.4 * abs(np.sin(t * 2 + ph))
+            col = (int(90 * b), int(150 * b), int(210 * b))
+            if near:  # [7] motion blur partikel: coretan sepanjang arah gerak (shutter 180°)
+                L_ = vv / FPS * 0.5
+                cv2.line(lay2, (int((x_ - L_) / 2), int(y / 2)), (int(x_ / 2), int(y / 2)), col, max(1, int(s_ * 0.8)), cv2.LINE_AA)
+            else:
+                cv2.circle(lay, (int(x_ / 2), int(y / 2)), max(1, int(s_ / 3)), col, -1, cv2.LINE_AA)
+        lay = cv2.GaussianBlur(cv2.resize(lay, (W, H)), (0, 0), 3); lay2 = cv2.GaussianBlur(cv2.resize(lay2, (W, H)), (0, 0), 1.5)
+        fr = cv2.add(fr, cv2.add(lay, lay2))
+        # [7] motion blur kamera: campur frame sebelumnya (setengah waktu frame) sebelum pixel
+        if prev_comp is not None and t > 0.35 and not (t - xf_t0 < 0.05 if 'xf_t0' in dir() else False):
+            fr = cv2.addWeighted(fr, 0.7, prev_comp, 0.3, 0)
+        prev_comp = fr.copy()
         fr = (fr.astype(np.float32) * vig).astype(np.uint8)
         gr = cv2.resize(grain[fi % 8], (W, H), interpolation=cv2.INTER_NEAREST)
         fr = np.clip(fr.astype(np.int16) + gr[..., None], 0, 255).astype(np.uint8)
