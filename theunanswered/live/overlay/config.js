@@ -39,7 +39,25 @@ window.CFG = {
   MAKHLUK_DATANG: { kunti: "Kalian memilih Kuntilanak. Jangan tertawa.", bulu: "Kalian memilih Genderuwo. Tanahnya sudah bergetar.", rata: "Kalian memilih yang tidak punya wajah.", naga: "Kalian memilih Naga. Merunduk.", topeng: "Kalian memilih Topeng itu. Semoga tidak menyesal." },
   IKUT: ["Terima kasih sudah ikut menjaga api.", "Sekarang kamu bagian dari penjaga api ini."],
   BAGI: ["Kamu memanggil yang lain ke sini. Terima kasih.", "Makin banyak yang duduk di sini, makin besar apinya."],
-  AJAKAN: { j: "KETIK DI KOMENTAR", b: [["👹","MONSTER","dia datang"],["🔥","HALO","kamu disapa"],["🗺️","Nama kotamu","cek arsip"]], c: "Gratis. Berani coba?" },
+AJAKAN: { j: "KETIK DI KOMENTAR", b: [["🏮","CARI","kamu masuk"],["👹","1, 2, 3","pilih makhluk"],["🔥","HALO","kamu disapa"]], c: "Semuanya gratis." },
+  // ---- pengelana (ketik CARI) ----  p = peluang (%), s = poin, c = warna
+  PULANG_DETIK: 240,
+  TINGKAT: [{j:"KOSONG",p:20,s:0,c:"150,150,150"},{j:"BIASA",p:42,s:1,c:"190,215,225"},{j:"LANGKA",p:22,s:4,c:"80,190,255"},{j:"KERAMAT",p:11,s:10,c:"190,110,255"},{j:"MITOS",p:4,s:30,c:"255,80,60"},{j:"RAHASIA",p:1,s:100,c:"255,205,70"}],
+  TEMUAN: [   // urutan harus sama dengan img/benda.webp
+    {n:"Ranting Basah",t:0,k:"Cuma ranting."},
+    {n:"Koin Kuno",t:1,k:"Tanggalnya belum terjadi."},
+    {n:"Kunci Berkarat",t:1,k:"Pintunya belum pernah ditemukan."},
+    {n:"Guci Retak",t:2,k:"Isinya kosong. Tapi berat."},
+    {n:"Keris Tanpa Nama",t:3,k:"Keris itu masih hangat, seperti baru dilepas."},
+    {n:"Topeng Retak",t:3,k:"Topeng itu tersenyum lebih lebar dari tadi."},
+    {n:"Cermin Kabut",t:2,k:"Bayangannya terlambat satu detik."},
+    {n:"Lonceng Tua",t:1,k:"Berbunyi sebelum disentuh."},
+    {n:"Kitab Terkunci",t:2,k:"Halaman terakhirnya masih basah."},
+    {n:"Batu Bulan",t:3,k:"Batu itu bersinar hanya kalau tidak dilihat."},
+    {n:"Sisik Naga",t:4,k:"Sisik itu baru lepas. Pemiliknya pasti masih dekat."},
+    {n:"Mahkota Tenggelam",t:4,k:"Mahkota itu tidak ada di kitab mana pun."},
+    {n:"Mata Penjaga",t:5,k:"Jangan berkedip. Dia sedang melihatmu balik."}
+  ],
   MENU: [["🌹","Mawar","1 fakta"],["🍩","Donat","cerita"],["🎩","Topi","horor namamu"],["💸","Money Gun","kejadian aneh"],["🐋","Paus / Galaxy","arsip"],["🦁","Singa","langit mengamuk"],["✨","Parfum, Es, Corgi","kejutan"]],
   // "|" = ganti halaman teks. {nama} = nama pengirim.
   // awalan "@gaya " = teks itu selalu tampil dengan gaya animasi tersebut (daftar gaya: GAYA di app.js).
@@ -264,6 +282,8 @@ window.CFG = {
     kereta:["Dengar suara kudanya? Kereta itu tidak pernah berhenti di sini.","Kereta kencana. Jangan ikut naik kalau ditawari."]
   },
   SEPI_BARU: [
+    "Ketik cari. Kabut ini menyimpan banyak benda yang hilang.",
+    "Siapa yang berani mencari ke dalam kabut? Ketik cari.",
     "Ketik monster, kalau kalian berani memanggilnya.",
     "Satu pertanyaan malam ini: lebih baik tahu jawabannya, atau tetap penasaran?",
     "Kalau kamu bisa kembali ke satu tahun, tahun berapa? Tulis.",
