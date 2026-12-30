@@ -1,0 +1,24 @@
+{
+ "tanggal": "2026-12-30",
+ "seri": "KASUS",
+ "nomor_kasus": 1,
+ "judul": "KASUS #1: Batu 300 kg yang berjalan sendiri | Racetrack Playa, Death Valley",
+ "jenis_hook": "pertanyaan langsung (Ep 1)",
+ "porsi": "ilmiah/kasus nyata",
+ "durasi_dtk": 34.5,
+ "suara": "Enzo (AI Studio Gemini 3.8 Flash TTS), jeda dipadatkan 0,14 dtk, atempo 1.18 (±2,5 kata/dtk)",
+ "visual": "6 gambar Flow Nano Banana 3 (komik dark fantasy) dianimasikan kode: parallax, kabut, debu, LED GPS, gelombang panas, crossfade 0,25 dtk, pixel blok 4",
+ "veo": {"klip": 0, "kredit_terpakai": 0, "catatan": "1 percobaan (8 kredit) gagal: kredit habis, dikembalikan; kredit refresh 15.52 diprioritaskan iklan Rabu"},
+ "mascot": {"penutup": "T1 api padam ditiup angin"},
+ "produk_keranjang": "AOKI Senter Kepala 800 lumen (ID 1729993051784907707, label 'Senter Penjelajah Malam')",
+ "sumber": [
+  "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0105948 (Norris dkk., PLOS ONE 2014)",
+  "https://today.ucsd.edu/story/mystery_solved_sailing_stones_of_death_valley_seen_in_action_for_the_first",
+  "https://nps.gov/deva/learn/news/racetrack.htm"
+ ],
+ "cek_fakta": "batu hingga ±320 kg (UCSD); diteliti sejak 1940-an; GPS dipasang 2011; gerak pertama teramati 20 Des 2013 (batu MAIA 64 m); es <3–5 mm; angin ±3–5 m/dtk; laju 2–6 m/menit",
+ "caption_tiktok": "KASUS #1: Batu 300 kg yang berjalan sendiri | Racetrack Playa, Death Valley 🪨❄️ Puluhan tahun tak ada yang melihatnya bergerak… sampai 20 Desember 2013. Misteri apa yang jawabannya ternyata sederhana? Tulis di komentar 👇 Follow buat KASUS #2. (Visual & suara narator dibuat dengan bantuan AI. Sumber: Norris dkk., PLOS ONE 2014) #misteri #faktaunik #deathvalley #sains #theunanswered",
+ "file": "theunanswered/videos/2026-12-30/theunanswered-2026-12-30-kasus1.mp4",
+ "jadwal": "2026-12-30 19:00 WIB, playlist KASUS",
+ "status": "dikirim ke pemilik 13.55 WIB, menunggu 'oke'"
+}

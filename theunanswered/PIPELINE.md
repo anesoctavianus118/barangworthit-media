@@ -1,3 +1,8 @@
+## 🔧 CATATAN TEKNIS (30 Des sesi terjadwal)
+- JANGAN DOBEL: sebelum produksi, `git pull` + cek episodes/<tanggal>-*.json & riwayat Flow hari itu — kalau sesi lain sudah membuat episode/iklan hari ini, jangan buat ulang (30 Des KASUS #1 sempat dibuat 2 versi).
+- Kuota TTS AI Studio gratis habis setelah ±2–3 generasi/hari (reset ±15.00 WIB). Naskah final dulu, generate sekali.
+- Foto produk TikTok Shop: ID & daftar gambar ada di JSON halaman video yang memasang keranjang (`#__UNIVERSAL_DATA_FOR_REHYDRATION__`, cari judul produk → "img"); fetch dari tab ber-origin p16-oec-sg.ibyteimg.com. Halaman produk (tokopedia/tiktok view/product) kena captcha.
+
 ## 📚 POLA NUVORA ID: EDUKASI DULU, JUALAN HALUS (30 Des 13.49)
 - Caption episode KASUS = artikel mini 4–6 kalimat fakta (kata kunci di kalimat pertama), agar disimpan & muncul di pencarian; tutup dengan pertanyaan diskusi + 3–5 hashtag.
 - Produk keranjang ditawarkan sebagai SOLUSI yang nyambung cerita, cukup 1 baris halus di caption (tanpa "beli sekarang!").
