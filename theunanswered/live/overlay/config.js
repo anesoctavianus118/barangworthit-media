@@ -34,6 +34,7 @@ window.CFG = {
   ],
   // gift yang tidak ada di daftar: dipilih dari jumlah koin
   KOIN: [[10000,"semesta"],[1000,"portal"],[500,"uang"],[99,"topi"],[30,"donat"],[5,"mawar"],[0,"api"]],
+  AJAKAN: { j: "KETIK DI KOMENTAR", b: [["👹","MONSTER","dia datang"],["🔥","HALO","kamu disapa"],["🗺️","Nama kotamu","cek arsip"]], c: "Gratis. Berani coba?" },
   MENU: [["🌹","Mawar","1 fakta"],["🍩","Donat","cerita"],["🎩","Topi","horor namamu"],["💸","Money Gun","kejadian aneh"],["🐋","Paus / Galaxy","arsip"],["🦁","Singa","langit mengamuk"],["✨","Parfum, Es, Corgi","kejutan"]],
   // "|" = ganti halaman teks. {nama} = nama pengirim.
   // awalan "@gaya " = teks itu selalu tampil dengan gaya animasi tersebut (daftar gaya: GAYA di app.js).
