@@ -1,3 +1,8 @@
+## 💰 PEMBAGIAN KREDIT (pemilik 30 Des 07.54) — WAJIB
+- Video KONTEN harian (misteri): TANPA klip Veo. Gambar komik dark fantasy dari Flow Nano Banana (0 kredit) → animasi 2.5D dibuat sendiri dengan kode (parallax lapisan, gerak kamera, kabut, bara, api lentera berkedip, kedip mata, siluet melintas, pixel blok 4, teks/subtitle, SFX) seperti live/anim.py & build_lampu_komik.py.
+- Kredit VIDEO AI (Veo) dipakai KHUSUS untuk iklan produk affiliate (3–4 klip per iklan).
+- Kalau kredit Veo tersisa sedikit, prioritaskan iklan; jangan pernah pakai Veo untuk konten misteri tanpa izin pemilik.
+
 ## 🧾 INFO PRODUK WAJIB DI TIAP IKLAN (pemilik 29 Des 21.17)
 - Video iklan wajib menyebut VARIAN (rasa/warna/ukuran) — segmen "PILIH RASAMU" teks kinetik cepat ikut beat sebelum CTA.
 - Caption tiap posting produk wajib berisi penjelasan: nama produk, varian, isi/berat, keunggulan (tanpa klaim berlebihan), harga, ajakan klik keranjang kuning, + 3–5 hashtag. Cek varian dari halaman produk keranjang sebelum menulis.
