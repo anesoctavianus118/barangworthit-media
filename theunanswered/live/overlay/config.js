@@ -52,7 +52,7 @@ ALAT: [{n:"SENDOK",i:"🥄",e:0,cepat:1,poin:0},{n:"SPATULA",i:"🍳",e:1000,cep
   // skin api: koin = total koin gift malam ini; poin = jalan gratis lewat permainan. Cuma tampilan, tidak mengubah peluang.
   LEVEL: [{n:"BARA",i:"🔥",koin:1,poin:40,api:0,besar:1.04,c:"255,140,50"},{n:"API BIRU",i:"💙",koin:30,poin:120,api:1,besar:1.10,c:"90,180,255"},{n:"API UNGU",i:"💜",koin:100,poin:0,api:2,besar:1.17,c:"200,110,255"},{n:"API EMAS",i:"💛",koin:500,poin:0,api:3,besar:1.26,c:"255,205,80"}],
   PULANG_DETIK: 240,
-  TINGKAT: [{j:"KOSONG",p:20,s:0,c:"150,150,150"},{j:"BIASA",p:42,s:1,c:"190,215,225"},{j:"LANGKA",p:22,s:4,c:"80,190,255"},{j:"KERAMAT",p:11,s:10,c:"190,110,255"},{j:"MITOS",p:4,s:30,c:"255,80,60"},{j:"RAHASIA",p:1,s:100,c:"255,205,70"}],
+TINGKAT: [{j:"KOSONG",p:20,s:0,c:"150,150,150"},{j:"R",p:45,s:1,c:"190,215,225"},{j:"SR",p:21,s:4,c:"80,190,255"},{j:"SSR",p:9,s:10,c:"190,110,255"},{j:"SSSR",p:3.5,s:25,c:"255,150,50"},{j:"SSSSR",p:1.2,s:80,c:"255,70,70"},{j:"SSSSSR",p:.3,s:300,c:"255,205,70"}],
   TEMUAN: [   // urutan harus sama dengan img/benda.webp
     {n:"Ranting Basah",t:0,k:"Cuma ranting."},
     {n:"Koin Kuno",t:1,k:"Tanggalnya belum terjadi."},
@@ -63,10 +63,10 @@ ALAT: [{n:"SENDOK",i:"🥄",e:0,cepat:1,poin:0},{n:"SPATULA",i:"🍳",e:1000,cep
     {n:"Cermin Kabut",t:2,k:"Bayangannya terlambat satu detik."},
     {n:"Lonceng Tua",t:1,k:"Berbunyi sebelum disentuh."},
     {n:"Kitab Terkunci",t:2,k:"Halaman terakhirnya masih basah."},
-    {n:"Batu Bulan",t:3,k:"Batu itu bersinar hanya kalau tidak dilihat."},
+    {n:"Batu Bulan",t:4,k:"Batu itu bersinar hanya kalau tidak dilihat."},
     {n:"Sisik Naga",t:4,k:"Sisik itu baru lepas. Pemiliknya pasti masih dekat."},
-    {n:"Mahkota Tenggelam",t:4,k:"Mahkota itu tidak ada di kitab mana pun."},
-    {n:"Mata Penjaga",t:5,k:"Jangan berkedip. Dia sedang melihatmu balik."}
+    {n:"Mahkota Tenggelam",t:5,k:"Mahkota itu tidak ada di kitab mana pun."},
+    {n:"Mata Penjaga",t:6,k:"Jangan berkedip. Dia sedang melihatmu balik."}
   ],
   MENU: [["🌹","Mawar","1 fakta"],["🍩","Donat","cerita"],["🎩","Topi","horor namamu"],["💸","Money Gun","kejadian aneh"],["🐋","Paus / Galaxy","arsip"],["🦁","Singa","langit mengamuk"],["✨","Parfum, Es, Corgi","kejutan"]],
   // "|" = ganti halaman teks. {nama} = nama pengirim.
