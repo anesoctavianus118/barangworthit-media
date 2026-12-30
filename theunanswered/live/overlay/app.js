@@ -482,7 +482,6 @@ PCa=lerp(PCa,luar&&!cur&&BK.a<.01&&(S.gelap<.3||TG.S)?1:0,1-Math.exp(-dt*5));PC.
   else if(p.hh)hati(p.x,p.y,p.hh*cl(p.t*4)*cl((1-p.t/p.l)*3),p.c);
   else if(p.r){const x=Math.round(px(p.x)*U),y=Math.round(py(p.y)*U);g.fillStyle=`rgba(${p.c},.5)`;g.fillRect(x,y,ZP,p.r*ZP)}
   else{const a=cl((1-p.t/p.l)*1.7),x=px(p.x)*U,y=py(p.y)*U,z=p.s*ZP;if(!p.n)g.globalCompositeOperation='lighter';g.fillStyle=`rgba(${p.c},${a})`;if(ZP>1.2&&p.s>1){g.beginPath();g.arc(x,y,z*.55,0,TAU);g.fill()}else g.fillRect(x,y,z,z);if(!p.n&&p.s>1){g.fillStyle=`rgba(${p.c},${a*.2})`;g.beginPath();g.arc(x,y,z*1.05,0,TAU);g.fill()}g.globalCompositeOperation='source-over'}return true});
- if(A&&Math.random()<dt*5)noise(rnd(1200,4200),900,rnd(.02,.07),rnd(.05,.22));
  // panel
  let c=false;if(e){c=teks(e);if(e.t>=e.d){cur=null;sela=T+.8;bicara=0;c=false}}
  const aman=C.JUALAN_AKTIF&&!cur&&!Q.length;if(aman&&T>=jNext){jNext=T+C.JUALAN_TIAP_MENIT*60;jual()}
@@ -509,7 +508,7 @@ let hub='mencari TikFinity…';let wsK=0;function sambung(){let w;try{w=new WebS
 // suasana hutan (angin, daun, api) + dua lagu tenang bergantian; berhenti saat makhluk menyerang
 const MU={l:null,k:null,i:Math.random()*3|0,gT:0,g:0,gk:0};
 function putar(n,loop=true){const x=new Audio(n);x.loop=loop;x.volume=0;x.play().catch(()=>{x.gagal=1});return x}
-function aturMusik(dt){if(!mus)return;const V=C.MUSIK*mVol,v=(x,z)=>{x.volume=Math.max(0,Math.min(1,z))},gila=PC.mabuk&&!cur;v(mus,V*C.HUTAN_KERAS);const L=C.LAGU;if(!L.length)return;
+function aturMusik(dt){if(!mus)return;const V=C.MUSIK*mVol,v=(x,z)=>{x.volume=Math.max(0,Math.min(1,z))},gila=PC.mabuk&&!cur;v(mus,V*C.HUTAN_KERAS);if(!MU.u||MU.u.gagal)MU.u=putar('musik/api_unggun.mp3');v(MU.u,V*C.API_KERAS*(TG.S&&TG.S.bara<.2?.3:1));const L=C.LAGU;if(!L.length)return;
  if(!MU.l||MU.l.gagal||MU.gT<0&&MU.g<.02){if(MU.l){MU.l.pause();MU.i++}MU.l=putar('musik/'+L[MU.i%L.length]+'.mp3');MU.gT=C.LAGU_DETIK;MU.g=0}
  MU.gT-=dt;MU.g=lerp(MU.g,MU.gT<0||TG.S?0:1,1-Math.exp(-dt*.6));v(MU.l,V*C.LAGU_KERAS*MU.g);
  if(MU.k){MU.gk=lerp(MU.gk,gila?1:0,1-Math.exp(-dt*2.4));v(MU.k,V*C.LAGU_KERAS*MU.gk);if(!gila&&MU.gk<.02){MU.k.pause();MU.k=null;MU.gk=0}}}

@@ -4,3 +4,4 @@ Api unggun "Campfire sound ambience.ogg" — Glaneur de sons (CC BY 3.0); jangkr
 # overlay/musik/ (30 Des 2026)
 - hutan.mp3: "Leaves in the wind" — Gravity Sound (CC BY 4.0, Wikimedia Commons), disaring & dibuat loop, dicampur backsound lama yang dipelankan.
 - detak.mp3: ketukan & alunan buatan sendiri (sintesis).
+- api_unggun.mp3: "Campfire sound ambience" — Glaneur de sons (CC BY 3.0) + "Fire Crackle" — Dma62 (CC0), Wikimedia Commons; dihaluskan & dibuat loop.

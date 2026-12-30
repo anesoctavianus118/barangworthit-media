@@ -21,6 +21,15 @@ def hutan(parts):
     b=muat(D+'/../backsound_seram.mp3');b=sar(b,2300,'low',3)*1+.13*sar(b,2300,'high',3);b=sar(b,110,'high');n=int(len(b)//len(e))or 1;E=np.concatenate([e]*2);m=min(len(E),len(b));b=simpul(b[:m+0],5)
     m=len(e)*(len(b)//len(e))or len(e);y=np.concatenate([e]*(m//len(e)));b=b[:m] if len(b)>=m else np.pad(b,((0,m-len(b)),(0,0)));k=4*SR;u=np.linspace(0,1,k)[:,None];b[:k]*=u;b[-k:]*=1-u
     simpan(y/rms(y)+b/rms(b)*.30,'hutan',-27)
+def api(crackle,roar):   # api unggun: letupan "Campfire sound ambience" (Glaneur de sons, CC BY 3.0) + gemuruh "Fire Crackle" (Dma62, CC0)
+    c=baca([crackle]);l=np.array([rms(c[i:i+SR//2]) for i in range(0,len(c)-SR//2,SR//2)]);a=int(np.argmax(l>np.median(l)*.3))*SR//2+SR//2;c=c[a:-SR//2];c=sar(c,420,'high');c=sar(c,6500,'low',1);c=.75*sar(c,3800,'low',1)+.25*c
+    m=np.abs(c).max(1);k=int(.004*SR);from scipy.ndimage import maximum_filter1d,gaussian_filter1d;e=gaussian_filter1d(maximum_filter1d(m,k*3),k)+1e-9;q=np.percentile(e,90);g=np.minimum(1,(q/e)**.62);c*=g[:,None]                     # letupan keras dijinakkan
+    c=.62*c+.38*np.roll(c[:,::-1],int(.011*SR),0)                                                                                                     # sedikit lebar
+    w=baca([roar])[SR//2:-SR//2];w=sar(sar(w,70,'high'),650,'low');c=simpul(c,3);w=simpul(w,4);n=len(c)*2;C2=np.concatenate([c,np.roll(c,len(c)//3,0)[:, ::-1]]);k=int(1.2*SR);u=np.linspace(0,1,k)[:,None];j=len(c)
+    # dua putaran berbeda disambung halus
+    C2[j-k:j]*=np.sqrt(1-u)
+    C2[:k]*=np.sqrt(u);C2[-k:]*=np.sqrt(1-u);C2[j:j+k]*=np.sqrt(u);W2=np.concatenate([w]*(n//len(w)+1))[:n];W2[:k]*=u;W2[-k:]*=1-u
+    simpan(C2/rms(C2)+W2/rms(W2)*.5,'api_unggun',-25)
 F=C.CDLL('libfluidsynth.so.3');F.new_fluid_settings.restype=F.new_fluid_synth.restype=C.c_void_p
 class Main:
     def __init__(s):
@@ -86,6 +95,6 @@ def ketuk(nama,bpm,akor,barPer,I,seed):   # ketukan tenang tanpa melodi: gendang
     while len(e):k=min(len(e),n);o[:k]+=e[:k];e=e[k:]
     simpan(o,nama,I)
 if __name__=='__main__':
-    if len(sys.argv)>1:hutan(sys.argv[1:])
+    if len(sys.argv)>1:hutan(sys.argv[1:])   # api('/tmp/w/asli/f3.txt','/tmp/w/asli/f2.txt') untuk api unggun
     A=['D3','A3','D4','E4','A4'];B=['B2','A3','D4','F#4','A4'];C_=['G2','B3','D4','A4','D4'];D_=['A2','A3','D4','E4','A4']
     ketuk('detak',62,[A,A,B,B,C_,C_,D_,A],2+2,-27,4)
