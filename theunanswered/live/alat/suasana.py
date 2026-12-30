@@ -65,15 +65,27 @@ def lagu(nama,akor,mel,dA,I,seed):   # akor: (bas, [nada pad], [nada kiri]); dA 
     B=ruang(y*.85+N*.2,h);n=int(T*SR);z=np.zeros((len(B),2));z[:len(y)]+=y*.36+N*.46;z+=B*.62;o=z[:n].copy();e=z[n:]
     while len(e):k=min(len(e),n);o[:k]+=e[:k];e=e[k:]
     simpan(o,nama,I)
+def ketuk(nama,bpm,akor,barPer,I,seed):   # ketukan tenang tanpa melodi: gendang dalam, gesekan halus, kayu jauh, alunan hangat
+    r=np.random.default_rng(seed);b=60/bpm;bar=len(akor)*barPer;T=bar*4*b;N=np.zeros((int((T+14)*SR),2));K=N.copy();W=N.copy()
+    def p(B,y,t,pan,v):i=max(0,int(t*SR));m=min(len(y),len(B)-i);B[i:i+m,0]+=y[:m]*v*np.sqrt((1-pan)/2);B[i:i+m,1]+=y[:m]*v*np.sqrt((1+pan)/2)
+    def dalam(f0,d):t=np.arange(int(d*SR))/SR;return np.sin(2*np.pi*(f0*t+f0*.55*(1-np.exp(-t*26))/26))*np.exp(-t*4.6/d)*np.minimum(1,t/.007)
+    def tangan(f0,d):t=np.arange(int(d*SR))/SR;y=np.sin(2*np.pi*f0*t)+.35*np.sin(2*np.pi*f0*1.59*t)*np.exp(-t*9)+.18*np.sin(2*np.pi*f0*2.14*t)*np.exp(-t*14);return y*np.exp(-t*6/d)*np.minimum(1,t/.004)
+    def gesek(d):n=int(d*SR);y=r.normal(size=(n,2));y=sar(y,[1700,4200],'band',1)[:,0];return y*np.hanning(n)**1.5
+    def kayu(f0):t=np.arange(int(.16*SR))/SR;return np.sin(2*np.pi*f0*t)*np.exp(-t*42)*np.minimum(1,t/.002)
+    for q in range(bar):
+        t0=q*4*b;j=lambda:r.uniform(-.008,.012);u=q%8
+        p(K,dalam(70,.95),t0+j(),0,1.0);p(K,dalam(70,.8),t0+2.5*b+j(),0,.55 if q%2 else .42)
+        if q%4==3:p(K,dalam(70,.7),t0+3.5*b+j(),0,.30)
+        for k,f,v in([(1,122,.30),(1.75,146,.15),(3,122,.33),(3.5,163,.12)] if q%2==0 else [(1,122,.30),(2,146,.13),(3,122,.33),(3.75,146,.14)]):
+            if r.random()<.94:p(W,tangan(f*r.uniform(.99,1.01),.75),t0+k*b+j(),-.25 if f<130 else .3,v*r.uniform(.85,1.1))
+        for k in range(4):p(W,gesek(b*.62),t0+(k+.42)*b+j(),.4 if k%2 else -.4,.055+.02*(k%2))
+        if u in(2,5,6) and r.random()<.8:p(W,kayu(r.choice([520,590])),t0+r.choice([1.5,2.25,3.25])*b,.55,.08)
+    d=barPer*4*b
+    for q,pd in enumerate(akor):alunan(N,[FR(x) for x in pd],q*d,d,.55,r)
+    N=sar(N,700,'low',1);N/=np.percentile(np.abs(N),99.8);K=sar(K,260,'low',2);K/=np.abs(K).max();W=sar(W,3000,'low',1);W/=np.abs(W).max();h=gema(3.8,3,2400);B=ruang(W*.7+N*.12,h);n=int(T*SR);z=np.zeros((len(B),2));z[:len(N)]+=K*.44+W*.46+N*.20;z+=B*.34;o=z[:n].copy();e=z[n:]
+    while len(e):k=min(len(e),n);o[:k]+=e[:k];e=e[k:]
+    simpan(o,nama,I)
 if __name__=='__main__':
     if len(sys.argv)>1:hutan(sys.argv[1:])
-    # 1. tenang (D mayor): empat akor yang saling meluncur, melodi beberapa nada saja
-    a=('D2',['D3','A3','C#4','E4'],['A2','F#3','C#4']);b=('B1',['D3','F#3','A3','E4'],['F#2','D3','A3']);c=('G1',['D3','G3','B3','F#4'],['D2','B2','F#3']);d=('A1',['E3','A3','B3','D4'],['E2','B2','D3']);e=('E2',['G3','B3','D4','F#4'],['B2','G3','D4']);f=('F#1',['C#3','F#3','A3','E4'],['C#2','A2','E3'])
-    A=[a,a,b,c,d,a,b,c,e,d,a,a,c,f,e,d,a,b,c,d]
-    M=[[],[(2.4,'F#5',40)],[(1.2,'E5',40),(6.2,'D5',36)],[(3.0,'B4',38)],[(1.2,'A4',38),(6.4,'B4',34)],[(1.8,'C#5',40)],[(1.2,'D5',40),(5.0,'F#5',38)],[(2.4,'E5',38),(7.0,'D5',34)],[(1.8,'B4',38)],[(3.0,'A4',36)],[],[(2.4,'A5',36),(7.2,'F#5',34)],[(1.8,'G5',38),(6.0,'F#5',34)],[(2.4,'E5',38)],[(1.2,'D5',38),(6.6,'B4',34)],[(2.4,'A4',36)],[(3.0,'F#4',36)],[(1.8,'A4',36),(6.4,'D5',34)],[(2.4,'B4',36)],[(3.6,'E4',32)]]
-    lagu('tenang',A,M,9.6,-28,5)
-    # 2. malam (F mayor, sedikit lebih rendah & lebih sepi)
-    a=('F1',['C3','F3','A3','G4'],['C2','A2','G3']);b=('D2',['F3','A3','C4','E4'],['A2','F3','C4']);c=('Bb1',['D3','F3','A3','C4'],['F2','D3','A3']);d=('C2',['E3','G3','A3','D4'],['G2','E3','A3']);e=('A1',['C3','E3','G3','D4'],['E2','C3','G3']);f=('G1',['D3','F3','Bb3','C4'],['D2','Bb2','F3'])
-    A=[a,b,c,a,e,c,f,d,a,b,c,d,b,e,c,d]
-    M=[[],[(3.2,'A4',38)],[(2.0,'C5',38),(7.4,'A4',33)],[(3.2,'G4',36)],[(2.6,'E5',38)],[(1.6,'D5',38),(7.0,'C5',34)],[(3.2,'Bb4',36)],[(2.6,'G4',36)],[],[(2.6,'C5',36),(7.6,'F5',34)],[(2.0,'D5',37)],[(3.2,'E5',36)],[(2.0,'F5',37),(7.4,'C5',33)],[(3.2,'G4',35)],[(2.6,'A4',36)],[(3.8,'G4',32)]]
-    lagu('malam',A,M,10.6,-28,9)
+    A=['D3','A3','D4','E4','A4'];B=['B2','A3','D4','F#4','A4'];C_=['G2','B3','D4','A4','D4'];D_=['A2','A3','D4','E4','A4']
+    ketuk('detak',62,[A,A,B,B,C_,C_,D_,A],2+2,-27,4)

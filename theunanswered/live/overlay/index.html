@@ -35,11 +35,11 @@ canvas{position:absolute;inset:0;width:1080px;height:1920px}
 <div id="cerita" class="box off"><div id="fiksi">CERITA FIKSI</div><div id="siapa"></div><div id="teks"></div></div>
 <div id="sapa" class="box off"><em>SANG PENJAGA</em><span id="ucap"></span></div>
 <div id="jual" class="box off"><b></b><div><h2></h2><p></p><p>Ada di keranjang kuning.</p></div></div></div>
-<script src="config.js?v=29"></script><script src="suara.js?v=29" onerror="0"></script><script src="mesin.js?v=29"></script><script src="benda.js?v=29"></script><script src="cari.js?v=29"></script><script>
+<script src="config.js?v=30"></script><script src="suara.js?v=30" onerror="0"></script><script src="mesin.js?v=30"></script><script src="benda.js?v=30"></script><script src="cari.js?v=30"></script><script>
 // kalau WebGL2 tidak ada, pakai versi lama supaya layar tidak pernah kosong
 (()=>{const ok=!!document.createElement('canvas').getContext('webgl2');if(!ok){document.getElementById('gl').remove();const c=document.getElementById('c');c.width=270;c.height=480}
 // jendela melebar (LIVE Studio): gambar dilebarkan penuh; di sana dipilih "Stretch to screen" sehingga bentuknya kembali normal
 const lebar=()=>{const k=Math.min(innerWidth/1080,innerHeight/1920);document.getElementById('s').style.scale=Math.max(1,innerWidth/(1080*k))+' 1'};lebar();addEventListener('resize',lebar);
-const mulai=()=>{document.documentElement.style.background=document.body.style.background='';document.getElementById('s').style.visibility='';const s=document.createElement('script');s.src=(ok?'app.js':'app_lama.js')+(location.protocol=='https:'?'?v=29':'');document.body.appendChild(s)};
+const mulai=()=>{document.documentElement.style.background=document.body.style.background='';document.getElementById('s').style.visibility='';const s=document.createElement('script');s.src=(ok?'app.js':'app_lama.js')+(location.protocol=='https:'?'?v=30':'');document.body.appendChild(s)};
 mulai()})();
 </script></body></html>
