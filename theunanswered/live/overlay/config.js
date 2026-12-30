@@ -39,8 +39,15 @@ window.CFG = {
   MAKHLUK_DATANG: { kunti: "Kalian memilih Kuntilanak. Jangan tertawa.", bulu: "Kalian memilih Genderuwo. Tanahnya sudah bergetar.", rata: "Kalian memilih yang tidak punya wajah.", naga: "Kalian memilih Naga. Merunduk.", topeng: "Kalian memilih Topeng itu. Semoga tidak menyesal." },
   IKUT: ["Terima kasih sudah ikut menjaga api.", "Sekarang kamu bagian dari penjaga api ini."],
   BAGI: ["Kamu memanggil yang lain ke sini. Terima kasih.", "Makin banyak yang duduk di sini, makin besar apinya."],
-AJAKAN: { j: "KETIK DI KOMENTAR", b: [["🏮","CARI","kamu masuk"],["👹","1, 2, 3","pilih makhluk"],["🔥","HALO","kamu disapa"]], c: "Semuanya gratis." },
+AJAKAN: { j: "KETIK DI KOMENTAR", b: [["🏮","CARI","kamu masuk"],["👆","TAP-TAP","alatmu naik"],["👹","1, 2, 3","pilih makhluk"]], c: "Semuanya gratis." },
   // ---- pengelana (ketik CARI) ----  p = peluang (%), s = poin, c = warna
+  MINI_GAME_TIAP_DETIK: 75,
+  // alat: e = tenaga (tap 1, CARI 10, hadir 10/menit, tebak benar 25, gift 20/koin). Alat bagus = lebih cepat + bonus poin; peluang benda tetap sama.
+  ALAT: [{n:"SENDOK",i:"🥄",e:0,cepat:1,poin:0},{n:"SPATULA",i:"🍳",e:100,cepat:.85,poin:1},{n:"SEKOP",i:"⚒️",e:400,cepat:.72,poin:2},{n:"CANGKUL",i:"⛏️",e:1000,cepat:.6,poin:3},{n:"BOR API",i:"🌋",e:2500,cepat:.45,poin:5}],
+  GILA_DETIK: 30,   // setelah makhluk diusir: pencarian x2
+  GILA: ["Dia pergi. Kabutnya terbuka. Cari sekarang.","Kalian selamat. Cepat, cari sebelum kabutnya menutup lagi."],
+  // skin api: koin = total koin gift malam ini; poin = jalan gratis lewat permainan. Cuma tampilan, tidak mengubah peluang.
+  LEVEL: [{n:"BARA",i:"🔥",koin:1,poin:40,api:0,besar:1.04,c:"255,140,50"},{n:"API BIRU",i:"💙",koin:30,poin:120,api:1,besar:1.10,c:"90,180,255"},{n:"API UNGU",i:"💜",koin:100,poin:0,api:2,besar:1.17,c:"200,110,255"},{n:"API EMAS",i:"💛",koin:500,poin:0,api:3,besar:1.26,c:"255,205,80"}],
   PULANG_DETIK: 240,
   TINGKAT: [{j:"KOSONG",p:20,s:0,c:"150,150,150"},{j:"BIASA",p:42,s:1,c:"190,215,225"},{j:"LANGKA",p:22,s:4,c:"80,190,255"},{j:"KERAMAT",p:11,s:10,c:"190,110,255"},{j:"MITOS",p:4,s:30,c:"255,80,60"},{j:"RAHASIA",p:1,s:100,c:"255,205,70"}],
   TEMUAN: [   // urutan harus sama dengan img/benda.webp
