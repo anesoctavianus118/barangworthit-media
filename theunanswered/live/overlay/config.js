@@ -4,6 +4,11 @@ window.CFG = {
   PIKSEL: 1.8,                // kehalusan gambar: 1.5 = paling halus, 3 = kotak-kotak (otomatis turun ke 3 kalau PC berat)
   SUARA_EFEK: 0.5,            // 0 = tanpa efek suara, 1 = penuh
   VOLUME_SUARA: 1,            // suara Sang Penjaga, 0 = mati
+  LAGU: ["jinjit","wals","kotak"], LAGU_DETIK: 130, LAGU_KERAS: 1.35,   // musik/ (buatan sendiri: alat/musik.py)
+  JEDA_BICARA: 7,             // hening minimal antar ucapan Sang Penjaga (detik)
+  JEDA_SEPI: [16, 28],        // jeda sebelum dia bicara sendiri lagi
+  PANEL_LAMA: 26, PANEL_JEDA: 40,   // papan info: tampil 26 detik, lalu 40 detik papan temuan
+  OTO_JEDA_DETIK: 1.6,        // jeda antar pencarian otomatis
   MUSIK: 0.35,                // volume backsound, 0 = mati
   SAPA_JEDA_DETIK: 2,         // jeda antar sapaan komentar
   SAPA_ULANG_MENIT: 5,        // orang yang sama disapa lagi setelah ... menit
@@ -39,12 +44,12 @@ window.CFG = {
   MAKHLUK_DATANG: { kunti: "Kalian memilih Kuntilanak. Jangan tertawa.", bulu: "Kalian memilih Genderuwo. Tanahnya sudah bergetar.", rata: "Kalian memilih yang tidak punya wajah.", naga: "Kalian memilih Naga. Merunduk.", topeng: "Kalian memilih Topeng itu. Semoga tidak menyesal." },
   IKUT: ["Terima kasih sudah ikut menjaga api.", "Sekarang kamu bagian dari penjaga api ini."],
   BAGI: ["Kamu memanggil yang lain ke sini. Terima kasih.", "Makin banyak yang duduk di sini, makin besar apinya."],
-AJAKAN: { j: "KETIK DI KOMENTAR", b: [["🏮","CARI","kamu masuk"],["👆","TAP-TAP","alatmu naik"],["👹","1, 2, 3","pilih makhluk"]], c: "Semuanya gratis." },
+AJAKAN: { j: "KETIK DI KOMENTAR", b: [["🏮","CARI","masuk & cari"],["👆","TAP-TAP","alatmu naik"],["👹","1, 2, 3","pilih makhluk"]], c: "Semuanya gratis." },
   // ---- pengelana (ketik CARI) ----  p = peluang (%), s = poin, c = warna
   MINI_GAME_TIAP_DETIK: 75,
   // alat: e = tenaga. Alat bagus = lebih cepat + bonus poin; peluang benda tetap sama.
   ALAT: [{n:"SENDOK",i:"🥄",e:0,cepat:1,poin:0,c:"200,190,170"},{n:"SPATULA",i:"🍳",e:1000,cepat:.9,poin:1,c:"215,205,190"},{n:"SEKOP",i:"⚒️",e:5000,cepat:.82,poin:2,c:"200,160,110"},{n:"CANGKUL",i:"🪓",e:10000,cepat:.74,poin:3,c:"230,190,110"},{n:"BELIUNG",i:"⛏️",e:20000,cepat:.67,poin:4,c:"255,230,150"},{n:"MAGNET",i:"🧲",e:35000,cepat:.6,poin:5,c:"255,110,90"},{n:"DETEKTOR",i:"📡",e:55000,cepat:.54,poin:6,c:"110,230,255"},{n:"BOR API",i:"🌋",e:80000,cepat:.48,poin:8,c:"255,140,50"},{n:"PALU PETIR",i:"🔨",e:120000,cepat:.42,poin:10,c:"150,210,255"},{n:"TONGKAT NAGA",i:"🐉",e:200000,cepat:.35,poin:15,c:"120,255,150"}],
-  TENAGA: { cari: 25, menit: 100, tebak: 100, koin: 20 },   // tap = 1
+  TENAGA: { oto: 5, cari: 25, menit: 100, tebak: 100, koin: 20 },   // tap = 1
   PULIH_HARI: 3, PULIH_KOIN: [0,30,60,90,120,150,180,210,240,300],   // alat minggu lalu kembali: 3 hari datang, atau 1/2/3/5 Donat (30 koin)
   JAMINAN: 30,          // tiap 30 kali cari tanpa SSR ke atas: dijamin SSR ke atas (gratis, untuk semua)
   PAUS_KOIN: 2000,      // satu gift sebesar ini = BERKAH PAUS sehari + pesta satu ruangan
