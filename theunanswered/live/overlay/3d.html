@@ -1,5 +1,6 @@
 <!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><title>Sang Penjaga LIVE</title>
 <style>
+@font-face{font-family:R;src:url(Crimson.ttf);font-weight:700}
 @font-face{font-family:M;src:url(Montserrat.ttf);font-weight:100 900}
 *{box-sizing:border-box;margin:0}html,body{background:#0a1230;overflow:hidden;height:100%}
 #s{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:hidden;font-family:M,sans-serif;color:#fff;transform-origin:0 0}
@@ -23,6 +24,22 @@
 .nm q{quotes:none;position:absolute;left:50%;bottom:100%;margin-bottom:12px;transform:translateX(-50%) scale(0);transform-origin:50% 100%;transition:transform .2s;background:#fff;color:#0a1230;font-size:30px;line-height:36px;font-weight:800;padding:7px 18px;border-radius:18px;max-width:380px;width:max-content;white-space:normal}.nm q.ada{transform:translateX(-50%) scale(1)}.nm q:after{content:'';position:absolute;left:50%;top:99%;margin-left:-11px;border:11px solid transparent;border-top-color:#fff}
 .dg{position:absolute;left:0;top:0;font-size:38px;font-weight:900;font-style:italic;color:#fff;paint-order:stroke fill;-webkit-text-stroke:9px #060a1e;will-change:transform,opacity;opacity:0}
 #hub{position:absolute;left:150px;top:160px;font:700 23px M;opacity:.9;z-index:12;text-shadow:0 2px 5px #000}
+
+/* gaya kelam: besi tua, emas kusam, merah darah tua */
+html,body{background:#07060a}#vg{background:radial-gradient(130% 80% at 50% 42%,transparent 60%,rgba(0,0,0,.45))}
+#s{font-family:R,serif;font-weight:700}
+#ajak{gap:6px}#ajak b,#ajak b.on{font-weight:700;font-size:31px;line-height:55px;letter-spacing:1px;clip-path:none;border:2px solid #6f5527;color:#d8c08a;background:linear-gradient(180deg,#221b17,#0c0a0b);box-shadow:inset 0 0 0 2px #0a0808,inset 0 0 0 3px #3e3018,0 4px 12px rgba(0,0,0,.7)}
+#ajak b.on{background:linear-gradient(180deg,#8a1a14,#3a0708);border-color:#d9a94e;color:#ffe9b8;box-shadow:inset 0 0 0 2px #1a0405,inset 0 0 0 3px #a87830,0 0 26px rgba(255,70,20,.55)}
+#fase i{clip-path:none;background:#0a0809;border:3px solid #7d6030;box-shadow:inset 0 0 0 2px #000,0 4px 14px rgba(0,0,0,.8)}#fase s{clip-path:none;left:6px;top:6px;bottom:6px;width:768px;box-shadow:inset 0 10px 10px rgba(255,220,180,.22),inset 0 -12px 12px rgba(0,0,0,.45)}#fase b{font-weight:700;font-size:32px;line-height:48px;color:#f6e6c2;-webkit-text-stroke:6px #0a0606}
+.pp h1{font-weight:700;font-size:25px;color:#d9a94e;letter-spacing:2px}.pp h1,.pp p{-webkit-text-stroke:6px rgba(6,4,4,.9)}.pp p,.pp p b,.pp p span{font-weight:700}.pp p{font-size:29px;color:#efe4cc}
+#kartu,#soal{border-radius:0;border:3px solid #a87c36;background:linear-gradient(180deg,rgba(28,21,18,.97),rgba(9,7,8,.97));box-shadow:inset 0 0 0 3px #0b0808,inset 0 0 0 4px #4a3818,0 10px 40px rgba(0,0,0,.85)}#kartu{box-shadow:inset 0 0 0 3px #0b0808,inset 0 0 0 4px #4a3818,0 0 44px var(--w)}
+#kj,#kn,#kb{font-weight:700}#kn{font-size:45px;color:#fbeccb}#ko{font-weight:700;color:#d8c8a4;font-size:32px}#kp{color:#b09a70;font-size:25px}#kb{font-size:25px}
+#soal h2{color:#d9a94e;font-weight:700;font-size:26px}#soal h3{font-weight:700;font-size:39px;color:#fbeccb}#soal p{font-weight:700;font-size:34px;border-radius:0;border:2px solid #6f5527;background:#14100f;color:#f0deb4}#soal p u{background:rgba(150,40,20,.6)}#soal p.ya{border-color:#c9a24a;background:rgba(90,110,40,.65)}
+#ucap{font-size:54px;line-height:62px}#ucap b{margin:0 8px}#ucap b{font-weight:700;color:#f8edd6;-webkit-text-stroke:10px #070405}#ucap b.kini{color:#ffb84a}
+#judul b{font-style:normal;font-weight:700;font-size:112px;line-height:112px;letter-spacing:4px;-webkit-text-stroke:16px #080404}#judul i{font-weight:700;font-size:48px;color:#f3dfb0;-webkit-text-stroke:12px #080404}
+.nm b,.nm.ct b{font-weight:700;font-size:32px;line-height:37px;color:#f4e8cc;background:rgba(10,8,8,.72);border-bottom:3px solid var(--l,#a87c36)}.nm.ct b{color:#b8ad98}.nm i{font-weight:700;font-size:27px;-webkit-text-stroke:7px #080506}
+.nm q{background:linear-gradient(180deg,#e8d7ae,#c9b17c);color:#22150c;border-radius:6px;font-weight:700;font-size:34px;line-height:38px;border:2px solid #5a4220}.nm q:after{border-top-color:#c9b17c}
+.dg{font-style:normal;font-weight:700;font-size:46px;-webkit-text-stroke:8px #0a0404}#hub{font:700 25px R}
 </style></head><body><div id="s"><canvas id="gl"></canvas><div id="vg"></div><div id="orang"></div>
 <div id="ajak"><b>CARI</b><b>SERANG</b><b>MISTERI</b><b>TANYA APA SAJA</b></div>
 <div id="fase"><i></i><s></s><b></b></div>
@@ -30,5 +47,5 @@
 <div id="kartu" class="off"><div id="kg"></div><div><div id="kj"></div><div id="kn"></div><div id="ko"></div><div id="kp"></div> <div id="kb"></div></div></div>
 <div id="soal" class="off"><h2></h2><h3></h3><div><p><u></u><span></span></p><p><u></u><span></span></p></div></div>
 <div id="judul"><b></b><i></i></div><div id="ucap"></div></div>
-<script src="config.js?v=43"></script><script src="suara.js?v=43" onerror="0"></script><script src="benda.js?v=43"></script><script src="benda_tambah.js?v=43"></script><script src="bunyi.js?v=43"></script><script src="jawab.js?v=43"></script><script type="module" src="main4.js?v=43"></script>
+<script src="config.js?v=44"></script><script src="suara.js?v=44" onerror="0"></script><script src="benda.js?v=44"></script><script src="benda_tambah.js?v=44"></script><script src="bunyi.js?v=44"></script><script src="jawab.js?v=44"></script><script type="module" src="main5.js?v=44"></script>
 </body></html>

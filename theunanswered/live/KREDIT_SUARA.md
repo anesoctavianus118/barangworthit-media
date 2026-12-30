@@ -6,3 +6,12 @@ Api unggun "Campfire sound ambience.ogg" — Glaneur de sons (CC BY 3.0); jangkr
 - detak.mp3: ketukan & alunan buatan sendiri (sintesis).
 - api_unggun.mp3: "Campfire sound ambience" — Glaneur de sons (CC BY 3.0) + "Fire Crackle" — Dma62 (CC0), Wikimedia Commons; dihaluskan & dibuat loop.
 - Versi 3D (overlay/3d.html) memakai pustaka three.js (lisensi MIT, overlay/pustaka/three-LICENSE).
+
+# overlay/sfx/ (gaya kelam, 30 Des 2026) — rekaman asli dari Wikimedia Commons, dipotong, dicampur & diberi gema oleh alat/sfx_raid.py
+- tebas, dentang, koin, langkah, hantam, runtuh: Gravity Sound — CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). hantam/runtuh juga memakai "Explosions-LS100155" — Fg2 (Public domain).
+- logam: "Anvil" — WWS (Work With Sounds) — CC BY 4.0.
+- petir1–3: "Very close thunder cracks" — Delorean76 (CC BY-SA 3.0); "Thunder Claps" — Jonathan Hunt (CC BY-SA 4.0); "Booming Thunder 2023-10-09" — KTerPalmers (CC BY-SA 4.0). Turunannya (petir1–3.mp3) berlisensi CC BY-SA 4.0.
+- auman, geram: "Monster growl" 1 & 2 (Public domain).
+- kobar: "Fire Crackle" — Dma62 (CC0) + "Howling wind" — Tvabutzku1234 (CC0). rantai: "Clanking Chains" — Dma62 (CC0). lonceng: "Striking a bell 15cm large" — stephan (Public domain).
+- genderang: sintetis buatan sendiri.
+- Huruf overlay/Crimson.ttf: Crimson Text (SIL Open Font License 1.1).
