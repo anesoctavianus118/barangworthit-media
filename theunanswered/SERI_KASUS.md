@@ -28,7 +28,7 @@ Data 30 Des (Windsor): pemenang = Tunguska (33.456 views, 622 follower baru), Ka
 5. Kapal Van der Wijck (1936)
 6. Kasus Somerton Man ("Tamam Shud")
 7. Pasar setan Gunung Lawu (cerita pendaki)
-8. Hilangnya MH370 (fakta resmi saja, hormati korban)
+8. Batu-batu bergerak sendiri di Death Valley (Racetrack Playa) — sudah dijelaskan sains, cocok semua umur
 9. Rumah Kentang, Bandung
 10. Batu Voynich? → Manuskrip Voynich (naskah yang tak bisa dibaca)
 

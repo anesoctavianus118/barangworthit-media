@@ -1,3 +1,9 @@
+## 👨‍👩‍👧 SEMUA UMUR (30 Des 11.50) — WAJIB
+- Semua konten aman ditonton semua umur: tanpa hantu/makhluk menyeramkan sebagai visual, tanpa darah/kekerasan/kematian digambarkan, tanpa kata kasar atau menakut-nakuti. Misteri disampaikan sebagai rasa penasaran & ilmu.
+- Legenda diceritakan sebagai budaya/cerita rakyat, tanpa visual seram (cukup lokasi, suasana, simbol).
+- Topik tragedi nyata (kecelakaan, korban jiwa) dihindari atau hanya fakta umum tanpa detail korban.
+- YouTube/TikTok: tetap set "bukan konten khusus anak" (agar komentar & fitur aktif), tapi isinya ramah semua umur.
+
 ## 🎬 KONTEN SEMUA BERGERAK & HALUS (30 Des 09.08) — WAJIB, mengganti aturan "konten tanpa Veo"
 - Karena iklan hanya Rabu & Sabtu, kredit Veo dipakai juga untuk konten: 2–3 klip Veo per episode KASUS untuk momen kunci (karakter bergerak: Sang Penjaga berjalan/menoleh/mengangkat lentera; objek misteri bergerak). Start frame = gambar komik Nano Banana, prompt gaya komik dark fantasy, gerak pelan.
 - Prioritas kredit: Rabu & Sabtu iklan dulu (3–4 klip), sisanya konten. Jangan pernah beli kredit.
