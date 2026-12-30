@@ -34,6 +34,11 @@ window.CFG = {
   ],
   // gift yang tidak ada di daftar: dipilih dari jumlah koin
   KOIN: [[10000,"semesta"],[1000,"portal"],[500,"uang"],[99,"topi"],[30,"donat"],[5,"mawar"],[0,"api"]],
+  MAKHLUK_TIAP_DETIK: 150,   // jeda antar serangan makhluk (hitung mundur di layar)
+  MAKHLUK: { kunti: "Kuntilanak", bulu: "Genderuwo", rata: "Muka Rata", naga: "Naga", topeng: "Topeng" },
+  MAKHLUK_DATANG: { kunti: "Kalian memilih Kuntilanak. Jangan tertawa.", bulu: "Kalian memilih Genderuwo. Tanahnya sudah bergetar.", rata: "Kalian memilih yang tidak punya wajah.", naga: "Kalian memilih Naga. Merunduk.", topeng: "Kalian memilih Topeng itu. Semoga tidak menyesal." },
+  IKUT: ["Terima kasih sudah ikut menjaga api.", "Sekarang kamu bagian dari penjaga api ini."],
+  BAGI: ["Kamu memanggil yang lain ke sini. Terima kasih.", "Makin banyak yang duduk di sini, makin besar apinya."],
   AJAKAN: { j: "KETIK DI KOMENTAR", b: [["👹","MONSTER","dia datang"],["🔥","HALO","kamu disapa"],["🗺️","Nama kotamu","cek arsip"]], c: "Gratis. Berani coba?" },
   MENU: [["🌹","Mawar","1 fakta"],["🍩","Donat","cerita"],["🎩","Topi","horor namamu"],["💸","Money Gun","kejadian aneh"],["🐋","Paus / Galaxy","arsip"],["🦁","Singa","langit mengamuk"],["✨","Parfum, Es, Corgi","kejutan"]],
   // "|" = ganti halaman teks. {nama} = nama pengirim.
@@ -239,7 +244,7 @@ window.CFG = {
     intip:["Kalian masih di sana, kan?","Jangan berisik. Dia belum melihatku.","Dari sini kalian kelihatan jelas.","Siapa yang tadi menyentuh apiku?","Hitung sampai tiga. Aku kembali."],
     kembali:["Tidak ada siapa-siapa. Itu yang membuatku khawatir.","Aku cuma menemukan jejak. Menuju ke sini.","Sudah kuperiksa. Dia pergi. Untuk sekarang.","Terima kasih sudah menjaga apiku."],
     usir:["Mundur! Api ini bukan untukmu.","Jangan sentuh mereka!","Kembali ke tempatmu!","Sudah kubilang, jangan mendekat!"],
-    selesai:["Sudah kuperiksa. Dia pergi. Untuk sekarang.","Sudah aman. Dia tidak suka cahaya.","Lenteraku agak panas. Tapi kalian selamat.","Dia akan kembali. Tapi bukan malam ini."],
+    selesai:["Sudah kuperiksa. Dia pergi. Untuk sekarang.","Sudah aman. Dia tidak suka cahaya.","Lenteraku agak panas. Tapi kalian selamat."],
     dekat:["Mendekatlah. Yang ini cuma untuk kalian.","Aku mau memastikan kalian masih bernapas.","Lihat baik-baik. Ada sesuatu di dalam lentera ini.","Kalau layar kalian mendadak gelap, itu bukan ulahku."],
     jauh:["Kalian lihat cahayaku dari sana?","Kabutnya tebal sekali di sebelah sini.","Dari jauh, api kalian kelihatan kecil sekali."],
     tegak:["Berdiri di sini lebih hangat.","Malam begini, dulu orang bercerita sampai pagi.","Pohon itu lebih tua dari semua cerita yang kutahu.","Kalau api ini padam, jangan ada yang bergerak."]
@@ -263,7 +268,6 @@ window.CFG = {
     "Satu pertanyaan malam ini: lebih baik tahu jawabannya, atau tetap penasaran?",
     "Kalau kamu bisa kembali ke satu tahun, tahun berapa? Tulis.",
     "Ada yang pernah tersesat di gunung? Bagaimana kamu pulang?",
-    "Tulis angka satu sampai sepuluh. Seberapa berani kamu malam ini?",
     "Kata orang, anjing melolong karena melihat yang tidak kita lihat. Kamu percaya?",
     "Suara apa yang paling mengganggumu di malam hari?",
     "Aku mengumpulkan pertanyaan, bukan jawaban. Punya satu untukku?",

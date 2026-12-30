@@ -13,7 +13,8 @@ canvas{position:absolute;inset:0;width:1080px;height:1920px}
 #menu p span{width:48px;text-align:center}#menu p i{font-style:normal;font-weight:600;color:#b9c4c9;margin-left:auto}
 #menu small{display:block;font-size:28px;font-weight:700;color:#b9c4c9;margin-top:10px}
 #menu.ajak{width:720px}#menu.ajak h1{font-size:44px}#menu.ajak p{font-size:43px;line-height:72px}
-#pil{left:100px;top:204px;padding:8px 22px;font-size:36px;line-height:44px;font-weight:900;color:#f2c230}
+#pil{left:100px;top:204px;padding:8px 22px;font-size:36px;line-height:44px;font-weight:900;color:#f2c230}#pil b,#pil i{display:block;font-style:normal;font-variant-numeric:tabular-nums}#pil i{font-size:25px;line-height:34px;font-weight:700;color:#f3e9d2}#pil i:empty{display:none}#pil.dekat{border-color:#d8342c}#pil.dekat b{color:#ff6a55}
+#menu h1{font-variant-numeric:tabular-nums}#menu.vote p{position:relative;padding:0 14px;margin:8px 0;background:linear-gradient(90deg,rgba(201,97,40,.55) var(--n,0%),rgba(255,255,255,.07) var(--n,0%))}#menu.vote p span{color:#f2c230;font-weight:900}
 #cerita{left:100px;top:236px;width:880px;min-height:300px;padding:34px 42px 40px}
 #siapa{font-size:38px;font-weight:800;color:#f2c230;margin-bottom:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #teks{font-size:49px;line-height:64px;font-weight:800;min-height:192px}
@@ -24,15 +25,15 @@ canvas{position:absolute;inset:0;width:1080px;height:1920px}
 #jual b{font-size:120px}#jual h2{font-size:50px;font-weight:900;color:#f2c230}#jual p{font-size:36px;line-height:46px;font-weight:700}
 #uji{color:#fff;font-weight:700!important;position:fixed;left:0;bottom:0;z-index:9;background:#111c;padding:8px;font:700 22px sans-serif}#uji button{font-size:16px;padding:6px 10px;margin:3px}
 </style></head><body><div id="s"><canvas id="gl"></canvas><canvas id="c"></canvas>
-<div id="menu" class="box"></div><div id="pil" class="box off">KETIK “MONSTER”</div>
+<div id="menu" class="box"></div><div id="pil" class="box off"><b></b><i></i></div>
 <div id="cerita" class="box off"><div id="fiksi">CERITA FIKSI</div><div id="siapa"></div><div id="teks"></div></div>
 <div id="sapa" class="box off"><em>SANG PENJAGA</em><span id="ucap"></span></div>
 <div id="jual" class="box off"><b></b><div><h2></h2><p></p><p>Ada di keranjang kuning.</p></div></div></div>
-<script src="config.js?v=12"></script><script src="suara.js?v=12" onerror="0"></script><script src="mesin.js?v=12"></script><script>
+<script src="config.js?v=13"></script><script src="suara.js?v=13" onerror="0"></script><script src="mesin.js?v=13"></script><script>
 // kalau WebGL2 tidak ada, pakai versi lama supaya layar tidak pernah kosong
 (()=>{const ok=!!document.createElement('canvas').getContext('webgl2');if(!ok){document.getElementById('gl').remove();const c=document.getElementById('c');c.width=270;c.height=480}
 // jendela melebar (LIVE Studio): gambar dilebarkan penuh; di sana dipilih "Stretch to screen" sehingga bentuknya kembali normal
 const lebar=()=>{const k=Math.min(innerWidth/1080,innerHeight/1920);document.getElementById('s').style.scale=Math.max(1,innerWidth/(1080*k))+' 1'};lebar();addEventListener('resize',lebar);
-const mulai=()=>{document.documentElement.style.background=document.body.style.background='';document.getElementById('s').style.visibility='';const s=document.createElement('script');s.src=(ok?'app.js':'app_lama.js')+(location.protocol=='https:'?'?v=12':'');document.body.appendChild(s)};
+const mulai=()=>{document.documentElement.style.background=document.body.style.background='';document.getElementById('s').style.visibility='';const s=document.createElement('script');s.src=(ok?'app.js':'app_lama.js')+(location.protocol=='https:'?'?v=13':'');document.body.appendChild(s)};
 mulai()})();
 </script></body></html>
