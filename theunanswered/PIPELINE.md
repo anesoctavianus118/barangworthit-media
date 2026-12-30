@@ -18,8 +18,8 @@
 - Adegan lain dianimasikan dengan kode. Standar halus: 30 fps, gerak kamera ber-easing (tanpa patah), crossfade/arah gerak searah antar adegan, kedip api/cahaya lembut (tanpa strobo), pixel blok 4 setelah gerak (tanpa flicker), teks di area aman tak menutup pusat, satu titik fokus per adegan (cahaya + gerak memandu mata).
 - QA: tonton ulang lembar frame + cek tidak ada lompatan/kedip kasar sebelum dikirim.
 
-## ⏳ TUGAS TERTUNDA (pemilik setuju 30 Des 09.05)
-- Sembunyikan (Privacy → Only me, JANGAN hapus) video lama barangworthit di TikTok @theunanswered.id lewat TikTok Studio > Posts. ID: 7721291233011813650, 7721315133732982023, 7721347029124861191, 7721378072456400149, 7722061842331208980, 7722089237578910983. Kerjakan di sesi pertama saat browser laptop tersambung, lalu hapus baris ini.
+## ✅ 30 Des 12.10: 6 video lama barangworthit sudah tidak ada di TikTok Studio (19 posting, semua The Unanswered) — tugas sembunyikan selesai/tidak perlu.
+## 🎞️ 30 Des: unduh klip Veo = tombol Download Flow → dialog Simpan di laptop (butuh izin & klik pemilik), lalu device_stage_files dari Downloads. fetch/captureStream diblok CORS. Gambar Flow: fetch /asb/<id>=s2048 di halaman Flow → base64 dipotong 200 rb karakter per panggilan (batas hasil ±262 rb).
 
 ## 🧠 NADA BARU: MISTERI YANG BIKIN MIKIR (30 Des 09.02) — WAJIB
 - Bukan rebranding: nama, Sang Penjaga, logo lentera, gaya dark fantasy tetap.

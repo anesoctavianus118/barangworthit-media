@@ -1,0 +1,34 @@
+{
+ "kasus": 1,
+ "judul": "KASUS #1: Batu yang Berjalan Sendiri di Death Valley",
+ "topik": "Sailing stones / batu bergerak Racetrack Playa, Death Valley (misteri ilmiah yang terpecahkan 2014)",
+ "jenis_hook": "Pertanyaan langsung ke penonton (ep 1)",
+ "porsi": "ilmiah/kasus nyata",
+ "format": "±38 dtk (narasi 35,5 + EndCard), komik dark fantasy 2.5D Flow Nano Banana 3, parallax/gerak kamera kode, pixel blok 4, kartu KASUS #1 di detik 0",
+ "suara": "Enzo (AI Studio Gemini 3.8 Flash TTS), jeda maks 0,16 dtk, atempo 1.22 (≈2,6 kata/dtk)",
+ "durasi_dtk": 37.9,
+ "loudness": "-14.8 LUFS",
+ "produk_keranjang": "AOKI Senter Kepala (etalase)",
+ "mascot": {"penutup": "T5 berjalan menjauh (versi kode: kabut menebal, lentera mengecil) → EndCard"},
+ "kredit_veo": {"dipakai": 10, "klip": "T5 Sang Penjaga berjalan menjauh (Veo 3.1 Lite 720p) — di Flow, belum diunduh (butuh izin/Save pemilik), belum masuk video"},
+ "cek_fakta": {
+  "klaim_diperiksa": 6,
+  "diperbaiki": 2,
+  "catatan": "Subagent independen: GPS dipasang 2011 (bukan 2013) -> diperbaiki; 'tak pernah terlihat' dilunakkan jadi 'tak ada yang pernah merekam'; laju 2-5 m/menit = laju batu.",
+  "sumber": [
+   "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0105948",
+   "https://pubmed.ncbi.nlm.nih.gov/25162535/",
+   "https://today.ucsd.edu/story/mystery_solved_sailing_stones_of_death_valley_seen_in_action_for_the_first",
+   "https://www.nps.gov/articles/deva-moving-rocks.htm"
+  ]
+ },
+ "caption_tiktok": "KASUS #1: Batu yang berjalan sendiri di Death Valley 🪨 Diteliti sejak 1940-an, baru terekam bergerak tahun 2013 — pelakunya ternyata es setipis kaca jendela. Menurutmu, misteri apa lagi yang jawabannya ternyata sederhana? Tulis di komentar 👇 Follow buat KASUS #2 besok. Senter kepala buat jelajah malam ada di keranjang kuning 🛒 #misteri #faktaunik #sains #misteridunia #theunanswered",
+ "caption_instagram": "KASUS #1: Batu yang berjalan sendiri di Death Valley. 🪨\n\nRacetrack Playa, Amerika: batu-batu meninggalkan jejak sampai ratusan meter. Diteliti sejak 1940-an, tapi baru 20 Desember 2013 ilmuwan merekam lebih dari 60 batu bergerak bersamaan. Pelakunya: lapisan es setipis kaca jendela (3–6 mm) yang didorong angin pelan, menggeser batu 2–5 meter per menit.\n\nMenurutmu, misteri apa lagi yang jawabannya ternyata sederhana? Tulis di komentar 👇 Follow untuk KASUS #2 besok.\n(Visual & suara narator dibuat dengan bantuan AI. Sumber: Norris dkk., PLOS ONE 2014.)\nTonton juga di YouTube @theunansweredid\n\n#misteri #faktaunik #sains #misteridunia #deathvalley #theunanswered",
+ "judul_youtube": "KASUS #1: Batu yang Berjalan Sendiri di Death Valley",
+ "deskripsi_youtube": "Batu di gurun Death Valley meninggalkan jejak sampai ratusan meter — dan selama puluhan tahun tak ada yang merekamnya bergerak. Tahun 2013 jawabannya terekam: es setipis kaca jendela yang didorong angin pelan.\nSumber: Norris dkk. (2014) PLOS ONE 'Sliding Rocks on Racetrack Playa'; NPS Death Valley.\nVisual & suara narator dibuat dengan bantuan AI.\n#shorts #misteri #sains #theunanswered\nPlaylist: KASUS · Ikuti juga TikTok/Instagram/Threads @theunanswered.id",
+ "teks_threads": "KASUS #1 🪨 Di Death Valley ada batu yang meninggalkan jejak sampai ratusan meter… tanpa ada yang mendorong.\n\nDiteliti sejak 1940-an, baru tahun 2013 ilmuwan merekam pelakunya: es setipis kaca jendela yang didorong angin pelan.\n\nMenurutmu, misteri apa lagi yang jawabannya ternyata sederhana? Tulis di bawah 👇\n(visual & narator dibantu AI) Video lengkap di TikTok/IG @theunanswered.id & YouTube @theunansweredid",
+ "file": "theunanswered/videos/2026-12-30/theunanswered-2026-12-30-1.mp4",
+ "jadwal": "2026-12-30 19:00 WIB",
+ "playlist": "KASUS",
+ "status": "menunggu oke pemilik"
+}
