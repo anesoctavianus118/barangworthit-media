@@ -1,6 +1,6 @@
 // Efek barang langka: SR pusaran angin, SSR petir, SSSR badai, SSSSR badai + meteor, SSSSSR gerbang bintang + pelangi.
 // Kilatnya sengaja lembut dan jarang (bukan strobo), aman untuk semua umur.
-import {T,tinggi,util,alatBentuk} from './arena.js?v=42';
+import {T,tinggi,util,alatBentuk} from './arena.js?v=43';
 const{rnd,cl,lerp,ez,TAU}=util,{rb}=alatBentuk,pick=a=>a[Math.random()*a.length|0];
 export const WARNA=['#cfd6e6','#8fe0c0','#4fc3ff','#c77dff','#ffa63d','#ff5a7a','#ffe14d'];
 export function efek(D,bunyi={}){const{S}=D,B=(n,...a)=>bunyi[n]&&bunyi[n](...a);
@@ -20,9 +20,9 @@ export function efek(D,bunyi={}){const{S}=D,B=(n,...a)=>bunyi[n]&&bunyi[n](...a)
  // meteor
  const MR=[...Array(10)].map(()=>{const g=new T.Group;g.add(new T.Mesh(rb(.26,.26,.26,.05),new T.MeshBasicMaterial({color:'#ffe9b0',toneMapped:false,fog:false})));const s=new T.Mesh(new T.ConeGeometry(.17,2.1,8,1,true).translate(0,1.05,0),ad('#ff8a3d',.65));s.rotation.z=-.62;g.add(s);g.visible=false;S.add(g);return{g,t:9,a:[0,0,0],b:[0,0,0]}});
  // gerbang bintang + pelangi
- const sp=(()=>{const c=document.createElement('canvas');c.width=c.height=512;const g=c.getContext('2d');g.translate(256,256);for(let k=0;k<5;k++)for(let i=0;i<150;i++){const u=i/150,a=k*TAU/5+u*5.2,r=18+u*225;g.fillStyle=`hsla(${265+u*110+k*8},95%,${78-u*20}%,${.55*(1-u)*(1-u*.2)})`;g.beginPath();g.arc(Math.cos(a)*r,Math.sin(a)*r,5+u*24,0,7);g.fill()}const G=g.createRadialGradient(0,0,0,0,0,90);G.addColorStop(0,'rgba(255,255,255,.95)');G.addColorStop(1,'rgba(255,220,140,0)');g.fillStyle=G;g.fillRect(-256,-256,512,512);const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;return t})();
+ const sp=(()=>{const c=document.createElement('canvas');c.width=c.height=512;const g=c.getContext('2d');g.translate(256,256);for(let k=0;k<5;k++)for(let i=0;i<150;i++){const u=i/150,a=k*TAU/5+u*5.2,r=18+u*225;g.fillStyle=`hsla(${190+u*75+k*5},95%,${72-u*22}%,${.55*(1-u)*(1-u*.2)})`;g.beginPath();g.arc(Math.cos(a)*r,Math.sin(a)*r,5+u*24,0,7);g.fill()}const G=g.createRadialGradient(0,0,0,0,0,90);G.addColorStop(0,'rgba(255,255,255,.95)');G.addColorStop(1,'rgba(120,220,255,0)');g.fillStyle=G;g.fillRect(-256,-256,512,512);const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;return t})();
  const GB=new T.Mesh(new T.PlaneGeometry(1,1),new T.MeshBasicMaterial({map:sp,transparent:true,opacity:0,depthWrite:false,blending:T.AdditiveBlending,toneMapped:false,fog:false}));GB.position.set(0,3.9,-8.6);GB.visible=false;S.add(GB);
- const PL=new T.Group;['#ff5a6a','#ff9d3d','#ffe14d','#5fe08a','#4fb8ff','#b07bff'].forEach((c,i)=>{const m=new T.Mesh(new T.TorusGeometry(4.6-i*.2,.10,8,60,Math.PI),new T.MeshBasicMaterial({color:c,transparent:true,opacity:0,depthWrite:false,toneMapped:false,fog:false}));PL.add(m)});PL.position.set(0,.6,-7.6);PL.visible=false;S.add(PL);
+ const PL=new T.Group;['#8a5cff','#6a78ff','#4fa0ff','#4fd0ff','#5affe0','#c8fff4'].forEach((c,i)=>{const m=new T.Mesh(new T.TorusGeometry(4.6-i*.2,.10,8,60,Math.PI),new T.MeshBasicMaterial({color:c,transparent:true,opacity:0,depthWrite:false,toneMapped:false,fog:false}));PL.add(m)});PL.position.set(0,.6,-7.6);PL.visible=false;S.add(PL);
  const hm0=D.hm.intensity,mh0=D.mh.intensity;let b=0,bS=-1,bw='#8b7bd8',gS=-1,g=0,pS=-1,p=0,t=0,terakhir=-99;const Q=[],nanti=(d,f)=>Q.push([t+d,f]),kab0=S.fog.color.clone(),kabG=new T.Color('#141c3c'),ck=new T.Color,ex=D.R.toneMappingExposure;
  const badai=(d,w)=>{bS=Math.max(bS,t+d);bw=w;B('angin');nanti(.5,()=>B('hujan',d))},acak=()=>[rnd(-1,1)<0?rnd(-2.6,-1.5):rnd(1.5,2.6),rnd(-5.4,-2.6)];
  {const L=[...PT.flatMap(p=>[p.m,p.h]),...GL.map(g=>g.m),...aw,HJ,...MR.map(m=>m.g),GB,PL],v=L.map(o=>o.visible);L.forEach(o=>o.visible=true);try{D.gambar()}catch(e){}L.forEach((o,i)=>o.visible=v[i])}
@@ -41,5 +41,5 @@ export function efek(D,bunyi={}){const{S}=D,B=(n,...a)=>bunyi[n]&&bunyi[n](...a)
    for(const g of aw){const u=g.userData;g.visible=b>.01;if(g.visible)g.position.set(u.x+Math.sin(t*.7+u.f)*.35,lerp(11,u.y,ez(b)),u.z)}
    HJ.visible=b>.02;if(HJ.visible){hm.opacity=.5*b;for(let i=0;i<NH;i++){const h=H[i];h[1]-=h[3]*dt;h[0]-=2.4*dt;if(h[1]<0){h[1]=8;h[0]=rnd(-4,5.6)}hj.set([h[0],h[1],h[2],h[0]+.10,h[1]+.42,h[2]],i*6)}hg.attributes.position.needsUpdate=true;if(Math.random()<dt*22*b)D.serbuk({x:4.4,y:rnd(.3,3.6),z:rnd(-5,1.5),vx:-rnd(3,6),vy:rnd(-.3,.6),l:2,s:rnd(.05,.09),c:pick(['#ff9ec4','#ffc862','#7be08a',bw]),w:1})}
    for(const m of MR)if(m.t<=1.1){m.t+=dt/.85;const u=cl(m.t);m.g.position.set(lerp(m.a[0],m.b[0],u),lerp(m.a[1],m.b[1],u),m.a[2]);m.g.children[0].rotation.set(t*6,t*5,0);if(Math.random()<dt*40)D.serbuk({x:m.g.position.x,y:m.g.position.y,z:m.g.position.z,vx:.5,vy:.6,l:.6,s:.08,c:pick(['#ffb347','#ff6a3d'])});if(m.t>=1){m.g.visible=false;m.t=9;kilat=Math.max(kilat,.18)}}
-   g=lerp(g,t<gS?1:0,1-Math.exp(-dt*2));GB.visible=g>.01;if(GB.visible){GB.rotation.z=-t*.8;GB.scale.setScalar(.5+7.6*ez(g));GB.material.opacity=.95*g}
-   p=lerp(p,t<pS&&t>pS-7?1:0,1-Math.exp(-dt*1.8));PL.visible=p>.01;if(PL.visible){PL.scale.set(1,.4+.6*ez(p),1);for(const m of PL.children)m.material.opacity=.7*p}}}}
+   g=lerp(g,t<gS?1:0,1-Math.exp(-dt*2));GB.visible=g>.01;if(GB.visible){GB.rotation.z=-t*.8;GB.scale.setScalar(.5+7.6*ez(g));GB.material.opacity=.6*g}
+   p=lerp(p,t<pS&&t>pS-7?1:0,1-Math.exp(-dt*1.8));PL.visible=p>.01;if(PL.visible){PL.scale.set(1,.4+.6*ez(p),1);for(const m of PL.children)m.material.opacity=.38*p}}}}

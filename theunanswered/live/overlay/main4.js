@@ -1,5 +1,5 @@
 // LIVE raid malam: penonton jadi pemburu, melawan bos bersama. Data pemain (poin, alat, koleksi) sama dengan versi lama.
-import {dunia,pemain,tinggi,util} from './arena.js?v=42';import {efek} from './efek.js?v=42';import {bos,NAMA,WB} from './bos.js?v=42';
+import {dunia,pemain,tinggi,util} from './arena.js?v=43';import {efek} from './efek.js?v=43';import {bos,NAMA,WB} from './bos.js?v=43';
 const C=window.CFG,$=i=>document.getElementById(i),q=new URLSearchParams(location.search),TES=q.has('tes'),{rnd,cl,lerp,ez,TAU}=util,pick=a=>a[Math.random()*a.length|0];
 const fit=()=>{const k=Math.min(innerWidth/1080,innerHeight/1920),x=Math.max(1,innerWidth/(1080*k));$('s').style.transform=`scale(${k*x},${k})`};fit();addEventListener('resize',fit);
 let T=0;
