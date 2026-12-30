@@ -1,5 +1,5 @@
 // LIVE raid malam: penonton jadi pemburu, melawan bos bersama. Data pemain (poin, alat, koleksi) sama dengan versi lama.
-import {dunia,pemain,tinggi,util} from './arena2.js?v=44';import {efek} from './efek2.js?v=44';import {bos,NAMA,WB} from './bos2.js?v=44';
+import {dunia,pemain,tinggi,util} from './arena2.js?v=45';import {efek} from './efek2.js?v=45';import {bos,NAMA,WB} from './bos2.js?v=45';
 const C=window.CFG,$=i=>document.getElementById(i),q=new URLSearchParams(location.search),TES=q.has('tes'),{rnd,cl,lerp,ez,TAU}=util,pick=a=>a[Math.random()*a.length|0];
 const fit=()=>{const k=Math.min(innerWidth/1080,innerHeight/1920),x=Math.max(1,innerWidth/(1080*k));$('s').style.transform=`scale(${k*x},${k})`};fit();addEventListener('resize',fit);
 let T=0;
@@ -179,6 +179,8 @@ function frame(dt){T+=dt;if((musimC-=dt)<0){musimC=20;if(musimKe()!==musim)ganti
  {const R=pola[2]*1.25;for(let i=0;i<O.length;i++)for(let j=i+1;j<O.length;j++){const a=O[i],b=O[j];if(a.st==='pulang'||b.st==='pulang')continue;const dx=b.x-a.x,dz=(b.z-a.z)*1.1,d=Math.hypot(dx,dz)||.01;if(d<R){const p=(R-d)*Math.min(1,dt*3)*.5,ux=Math.abs(dx)<.02?(i&1?1:-1):dx/d,uz=dz/d;a.x-=ux*p;b.x+=ux*p;a.z-=uz*p*.5;b.z+=uz*p*.5}}for(const o of O)if(o.st!=='pulang'&&o.st!=='jalan'){const m=(pola[3]+1.1-o.z)*.121;o.x=cl(o.x,-m,m)}}
  const K=D.kamera,e=1-Math.exp(-dt*1.6);const f=fokus&&fokus.st!=='pulang'?fokus:null;K.j=lerp(K.j,pola[3]+(BS.hidup?1.7:.9)-(f&&f.b!=null&&f.tt>=5?.9:0),e);K.x=lerp(K.x,f&&f.tt>=5?f.x*.25:0,e);K.y=lerp(K.y,pola[5]+(BS.hidup?.35:0),e);K.h=lerp(K.h,pola[4],e);K.z=0;
  babak(dt);kuis(dt);serangan(dt);BS.langkah(T,dt,hantam);mulut(dt);ngomong(dt);D.bic.v=cl(bicara*1.2);D.langkah(T,dt,f);FX.langkah(T,dt);D.cam.updateMatrixWorld();for(const o of O)label(o);papan(dt);D.gambar()}
+/* pemanasan: semua bahan, tekstur dan bentuk disiapkan di awal supaya tidak tersendat di tengah LIVE */
+try{const X=[0,1,2,3,4,5].map(v=>{const p=pemain(v);p.r.position.set(v-2.5,0,0);for(let i=0;i<10;i++){p.alat(i);p.senjata(true)}D.S.add(p.r);return p}),Z=[];D.S.traverse(o=>{if(o.isLight)return;Z.push([o,o.visible,o.frustumCulled]);o.visible=true;o.frustumCulled=false;for(const t of o.material?[o.material].flat():[])if(t.map)D.R.initTexture(t.map)});D.gambar();for(const[o,v,f]of Z){o.visible=v;o.frustumCulled=f}for(const p of X)p.buang()}catch(e){console.error(e)}
 window.LIVE={FS,BS,SO,frame,pesan,O,D,SK,BOLEH,isiT,FX,MIST,bicaralah,cari_,pulang,C,get T(){return T},get bc(){return bc},KU};
 if(!TES){let l=performance.now(),n=0,ac=0,s=-5;const loop=t=>{requestAnimationFrame(loop);const dt=Math.min(.1,(t-l)/1000);l=t;try{frame(dt)}catch(e){console.error(e)}n++;s+=dt;if(s<0)n=0;else if(s>6){const fps=n/s;n=0;s=0;if(fps>14&&fps<34&&kual>.5){kual=Math.max(.5,kual-.17);D.ukuran(kual)}}};requestAnimationFrame(loop);
  // memperbarui diri kalau ada versi baru
