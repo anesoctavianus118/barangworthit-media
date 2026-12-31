@@ -4,7 +4,7 @@ import sfx_jurus as J
 from sfx_jurus import *
 from sfx_jurus import L,pot,ulang,laju,amp,sapu,geser,jenuh,nadaS,nada,sub,s,z,api,angin,badai
 from scipy.signal import fftconvolve
-AD=J.AD
+AD=J.AD;K=J.K
 def T_(f):return lambda m,t,*a,**k:f(m,t-AD,*a,**k)
 dent,hal,aumT=T_(J.dentum),T_(J.halilintar),T_(J.aum)
 PJ='puing_runtuh/puing_jatuh.ogg';KC=['kaca_pecah/kaca_pecah_1.ogg','kaca_pecah/kaca_pecah_2.ogg'];RP='ranting_patah/ranting_patah.ogg';WH='api_besar/api_whoosh.ogg';LC='lonceng/lonceng_pukul.ogg'
@@ -123,7 +123,5 @@ FILM=[(sayap,18.6),(gunung,16.1),(jam,20.8),(maha,25.2)]
 if __name__=='__main__':
     for k in [int(a) for a in sys.argv[1:]] or range(len(FILM)):
         f,d=FILM[k];J.N=N=int((d+.4)*SR);m=J.M();f(m)
-        n=int(3.4*SR);q=J.r.standard_normal((n,2))*np.exp(-np.arange(n)/SR/.8)[:,None];q=s.sar(q,5200,'low');q=s.sar(q,150,'high');q/=np.sqrt((q**2).sum(0));b=np.stack([fftconvolve(m.b[:,c],q[:,c])[:N] for c in(0,1)],1)
-        y=s.sar(m.y+b*.8,26,'high');y/=np.sqrt((y**2).mean());y=np.tanh(y*.30);y=y/np.abs(y).max()*.92;Z=int(d*SR);y=y[:Z];y[-int(.9*SR):]*=np.linspace(1,0,int(.9*SR))[:,None]
-        subprocess.run(['ffmpeg','-y','-v','error','-f','f32le','-ar',str(SR),'-ac','2','-i','-','-af','loudnorm=I=-14:TP=-1.2:LRA=14','-ar','44100','-b:a','160k','../overlay/sfx/jurus%d.mp3'%(13+k)],input=y.astype('f4').tobytes(),check=True)
+        J.K.olah(m,N,'../overlay/sfx/jurus%d.mp3'%(13+k),int(d*SR))
         print(k,'ok')

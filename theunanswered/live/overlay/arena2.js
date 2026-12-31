@@ -1,5 +1,5 @@
 // Arena raid malam: pemburu bertudung, reruntuhan batu, bulan besar, Sang Penjaga. Dipakai main4.js
-import * as T from './pustaka/three.module.js';import {nyata,buatApi,asapTx,bulanTx,pasca,lingkungan} from './kelam.js?v=68';import {HU,lekat,pecahGeo,lempeng,intiGeo} from './hancur.js?v=68';
+import * as T from './pustaka/three.module.js';import {nyata,buatApi,asapTx,bulanTx,pasca,lingkungan} from './kelam.js?v=69';import {HU,lekat,pecahGeo,lempeng,intiGeo} from './hancur.js?v=69';
 export {T};
 const TAU=Math.PI*2,rnd=(a,b)=>a+Math.random()*(b-a),cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),lerp=(a,b,k)=>a+(b-a)*k,ez=v=>{v=cl(v);return v*v*(3-2*v)};
 let sd=7;const ac=()=>{sd=(sd*16807)%2147483647;return sd/2147483647},ar=(a,b)=>a+ac()*(b-a);

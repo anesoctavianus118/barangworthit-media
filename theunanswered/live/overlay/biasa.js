@@ -1,5 +1,5 @@
 // Jurus biasa: 6 unsur x 6 bentuk = 36 jurus pendek. Muncul langsung di arena, bisa beberapa sekaligus. Murni tontonan.
-import {T,util} from './arena2.js?v=68';import {UNSUR,DERAU,buluG} from './dewa.js?v=68';
+import {T,util} from './arena2.js?v=69';import {UNSUR,DERAU,buluG} from './dewa.js?v=69';
 const E=['PASIR','AIR','ES','API','DAUN','BATU'],B=['HUJAN','TOMBAK','PUSARAN','CINCIN','SAYAP','NAGA'];
 export const W6=['#ffc868','#58b4ff','#c4f0ff','#ff8a3a','#a2e860','#b080ff'],BIASA=[];for(let b=0;b<6;b++)for(let e=0;e<6;e++)BIASA.push({n:B[b]+' '+E[(e+b)%6],b,e:(e+b)%6,w:W6[(e+b)%6]});
 export function biasa(D){const N=300,g0=buluG(2,4,1.5),slot=[...Array(4)].map(()=>{const g=new T.InstancedBufferGeometry;g.index=g0.index;for(const k of['position','uv','normal'])g.setAttribute(k,g0.attributes[k]);g.instanceCount=N;const a=new Float32Array(N*4),b=new Float32Array(N);for(let i=0;i<N*4;i++)a[i]=Math.random();for(let i=0;i<N;i++)b[i]=i/N;g.setAttribute('r1',new T.InstancedBufferAttribute(a,4));g.setAttribute('ix',new T.InstancedBufferAttribute(b,1));

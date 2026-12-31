@@ -1,7 +1,7 @@
 // Skala dewa: planet dari luar angkasa ikut hancur, tiap kekuatan dengan kehancuran sendiri. Satu bidang layar penuh, dihitung per piksel.
-import * as T from './pustaka/three.module.js';import {KEPALA,D3,SEL} from './derau.js?v=68';
+import * as T from './pustaka/three.module.js';import {KEPALA,D3,SEL} from './derau.js?v=69';
 export const LAMA=2.3;
-const F=KEPALA+D3('n3')+SEL+`varying vec2 u;uniform float e,t;uniform int m;uniform vec3 a,b;
+const F=KEPALA+D3('n3')+SEL+`varying vec2 u;uniform float e,t;const int m=MD;uniform vec3 a,b;
 float h1(float n){return fract(sin(n*127.1)*43758.5453);}float h2(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
 float h3(vec3 p){p=fract(p*.3183099+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}
 
@@ -32,7 +32,7 @@ void main(){vec2 p=(u-.5)*vec2(1.125,2.)*2.05;float z0=1.+.10*smoothstep(0.,.5,e
  float co=G1>.001?1.:0.;float hs=0.;
  // inti menyala terlihat di sela pecahan
  if(co>0.){float ri=.50*(1.-.3*G1);if(m!=8&&R0<ri&&(!hit||q.z<sqrt(ri*ri-R0*R0))){vec3 n=vec3(pc,sqrt(ri*ri-R0*R0))/ri;float f=fb(n*3.+t*.7);c=mix(a*1.2,b*2.6,smoothstep(.40,.75,f));hit=false;hs=1.;}ka+=(m==8?vec3(.3,.7,1.2):a*1.4+b*.25)*exp(-L*L*2.2)*G1*2.6*(hit?.28:1.);}
- if(hit){vec3 w=P0,n;if(G1<.001)n=vec3(pc,sqrt(max(0.,1.-R0*R0)));else{vec2 E=vec2(.006,0.);float d0=peta(q);w=P0;n=normalize(vec3(peta(q+E.xyy)-d0,peta(q+E.yxy)-d0,peta(q+E.yyx)-d0)+1e-5);}
+ if(hit){vec3 w=P0,n;if(G1<.001)n=vec3(pc,sqrt(max(0.,1.-R0*R0)));else{vec2 E=vec2(.006,0.);vec3 KD;float d0=0.;for(int k=3;k>=0-zr;k--){float dd=peta(q+(k==0?E.yyy:k==1?E.xyy:k==2?E.yxy:E.yyx));if(k==0)d0=dd;else if(k==1)KD.x=dd;else if(k==2)KD.y=dd;else KD.z=dd;}w=P0;n=normalize(vec3(KD.x-d0,KD.y-d0,KD.z-d0)+1e-5);}
   float r=length(w);vec3 W=pt(w);float li=max(0.,dot(n,su));
   if(r<.965){float f=fb(W*5.);float y=1.-r;vec3 k=mix(b*1.9,a*1.15,smoothstep(.22,.55,r+f*.2));k=mix(k,a*vec3(.55,.32,.26)*(.4+f),smoothstep(.50,.78,r+f*.16));k=mix(k,vec3(.075,.05,.042)*(.4+li*1.4)+a*.30*smoothstep(.52,.72,f),smoothstep(.70,.88,r+f*.10));k*=.55+.75*f;if(m==8)k=mix(vec3(.55,.9,1.3),vec3(.05,.22,.42),smoothstep(.2,.9,r+f*.3))*(.6+.9*li);c=k*(.75+.5*f);}
   else{float f=fb(W*2.1+4.),f2=fb(W*6.5);float ld=smoothstep(.485,.53,f+.12*(f2-.5));vec3 la=mix(vec3(.05,.085,.035),vec3(.24,.17,.09),smoothstep(.35,.65,f2));la=mix(la,vec3(.55,.56,.6),smoothstep(.62,.72,f2*.7+abs(W.y)*.45));vec3 g=mix(vec3(.008,.035,.10),la,ld);float cl=smoothstep(.50,.74,fb(vec3(W.x*2.6+.8*fb(W*3.),W.y*4.2,W.z*2.6)+t*.02));vec3 hv=normalize(su+vec3(0.,0.,1.));float spc=pow(max(0.,dot(n,hv)),50.)*(1.-ld)*.9;
@@ -75,5 +75,6 @@ void main(){vec2 p=(u-.5)*vec2(1.125,2.)*2.05;float z0=1.+.10*smoothstep(0.,.5,e
  if(G1>.02&&m!=8){vec2 g=(p/(1.+G1*1.6))*15.;for(int k=0;k<2;k++){vec2 i=floor(g),f=fract(g)-.5;float r=h2(i+float(k)*19.);vec2 o=(vec2(h2(i+2.),h2(i+6.))-.5)*.5;float y=length(f-o)-.05-.17*fract(r*37.);float on=step(.60,r)*smoothstep(.55,1.,L)*smoothstep(1.2+G1*2.4,.9+G1,L);float bo=smoothstep(.02,-.02,y+.05*sin(atan(f.y,f.x)*5.+r*40.));c=mix(c,vec3(.10,.07,.055)*(.5+1.5*max(0.,dot(normalize(f-o+1e-4),su.xy)))+a*.8*max(0.,-dot(normalize(f-o+1e-4),sp)),bo*on*lu);g=g*1.9+7.;}}
  // kilat putih saat kena
  float ki=exp(-abs(e-.37)*(e<.37?40.:7.))*(m==2||m==8||m==10||m==4||m==9?.06:.55);c+=ka*.62;c+=(b*.8+.4)*ki;c*=smoothstep(0.,.07,e);gl_FragColor=vec4(max(c,0.)*.80,1.);}`;
-export function planet(){const v=x=>({value:x}),U={e:v(0),t:v(0),m:v(0),a:{value:new T.Color},b:{value:new T.Color}},o=new T.Mesh(new T.PlaneGeometry(2,2),new T.ShaderMaterial({uniforms:U,depthTest:false,depthWrite:false,fog:false,toneMapped:false,vertexShader:'varying vec2 u;void main(){u=uv;gl_Position=vec4(position.xy,0.,1.);}',fragmentShader:F})),S=new T.Scene;o.frustumCulled=false;S.add(o);
- return{S,U,atur(v,w,w2){U.m.value=v;U.a.value.set(w);U.b.value.set(w2)}}}
+export function planet(){const v=x=>({value:x}),U={e:v(0),t:v(0),a:{value:new T.Color},b:{value:new T.Color}},ML=[...Array(12)].map((_,m)=>new T.ShaderMaterial({uniforms:U,depthTest:false,depthWrite:false,fog:false,toneMapped:false,vertexShader:'varying vec2 u;void main(){u=uv;gl_Position=vec4(position.xy,0.,1.);}',fragmentShader:F.replace('MD;',m+';')})),o=new T.Mesh(new T.PlaneGeometry(2,2),ML[0]),S=new T.Scene,siap=new Set;o.frustumCulled=false;S.add(o);let kini=0;
+ return{S,U,ML,get siap(){return siap.has(kini)},atur(v,w,w2){kini=v;o.material=ML[v];U.a.value.set(w);U.b.value.set(w2)},
+  async susun(R,cam,target){for(let m=0;m<12;m++){const Z=new T.Scene,q=new T.Mesh(o.geometry,ML[m]);q.frustumCulled=false;Z.add(q);const s=R.getRenderTarget();R.setRenderTarget(target);const p=R.compileAsync(Z,cam);R.setRenderTarget(s);await p;siap.add(m);await new Promise(r=>setTimeout(r,60))}}}}

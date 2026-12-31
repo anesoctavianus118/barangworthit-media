@@ -1,6 +1,6 @@
 // GUNUNG LAHIR: laut tenang terbangun, gunung api menembus permukaan, meletus, lalu dibekukan dengan satu kepalan.
-import {T,util,alatBentuk,bahan} from './arena2.js?v=68';
-import {DERAU,ka,ss,pose} from './dewa.js?v=68';
+import {T,util,alatBentuk,bahan} from './arena2.js?v=69';
+import {DERAU,ka,ss,pose} from './dewa.js?v=69';
 const{rnd,cl,lerp,ez,TAU}=util,{gabung,rb}=alatBentuk,P=Math.PI,{abs,sin,cos,min,max,exp,hypot,pow}=Math;
 export const gunung=api=>{const{G,cam,KU,dunia,hemi,sun,tepi,dada}=api,v=x=>({value:x});
  const U={wk:v(0),up:v(0),gl:v(0),bk:v(0),ash:v(0),gr:v(0),cc:v(-9),ri:v(-9),ti:v(0),wv:v(0),ps:v(0),dg:v(0),ste:v(0),kl:v(0),kp:v(new T.Vector3)};
@@ -14,9 +14,9 @@ int M0;float peta(vec2 p){float l=laut(p,1.),g=gun(p),w=lahW(p);M0=0;float h=l;i
 vec3 lava(float x){return mix(vec3(.9,.05,.0),mix(vec3(2.6,.62,.05),vec3(4.4,2.7,.9),smoothstep(.62,1.,x)),smoothstep(.12,.62,x));}
 vec3 langit(vec3 d,vec3 sd){float y=max(d.y,0.);vec3 si=mix(vec3(.38,.66,.92),vec3(.025,.15,.58),pow(y,.5));vec3 ge=mix(vec3(.075,.10,.16),vec3(.016,.022,.05),pow(y,.5));vec3 c=mix(si,ge,gr);vec2 q=d.xz/(d.y+.16);float a=fb2(q*.55+t*.015),b=fb2(q*1.5-t*.02+a);float w=smoothstep(.50,.80,a*.6+b*.5+gr*.20);if(cc>0.){vec2 dq=q-GN/19.;w*=smoothstep(cc,cc+.9,length(dq)+(a-.5)*.7);}w*=smoothstep(0.,.10,d.y);vec3 wc=mix(vec3(.82,.86,.94),vec3(.10,.115,.16)*(.6+b),gr);wc+=vec3(.9,.30,.08)*gl*gr*smoothstep(.4,.9,b)*exp(-length(q-GN/19.)*.55)*.9;wc+=vec3(.55,.45,1.)*kl*exp(-length(q-GN/19.)*.7)*.8;c=mix(c,wc,w*.86);float s=max(0.,dot(d,sd));c+=(vec3(1.2,1.,.75)*pow(s,900.)*4.+vec3(.5,.42,.3)*pow(s,14.)*.30)*(1.-gr);return c;}
 void main(){vec2 p=(u*2.-1.)*vec2(.5625,1.)*tf;vec3 rd=normalize(cr*vec3(p,-1.)),ro0=cp;vec3 sd=normalize(vec3(-.42,.46,-.62));if(gr>.5||true)sd=normalize(mix(vec3(.45,.52,.55),vec3(-.4,.5,.5),gr));vec3 sc=mix(vec3(1.35,1.22,1.0),vec3(.34,.42,.62),gr),hc=mix(vec3(.34,.44,.56),vec3(.06,.075,.12),gr);
- float s=0.,TP=21.;bool ht=false;if(ro0.y>TP&&rd.y<0.)s=(TP-ro0.y)/rd.y;float ps=s;for(int i=0;i<104;i++){vec3 q=ro0+rd*s;if(s>170.||(q.y>TP&&rd.y>0.))break;float d=q.y-peta(q.xz);if(d<.003*s+.004){ht=true;break;}ps=s;s+=clamp(d*.40,.03+s*.008,5.);}
+ float s=0.,TP=21.;bool ht=false;if(ro0.y>TP&&rd.y<0.)s=(TP-ro0.y)/rd.y;float ps=s;int nb=0;for(int i=0;i<112;i++){if(nb>5||(!ht&&s>170.))break;float m=ht?(ps+s)*.5:s;vec3 q=ro0+rd*m;if(!ht&&q.y>TP&&rd.y>0.)break;float d=q.y-peta(q.xz);if(ht){nb++;if(d<0.)s=m;else ps=m;}else if(d<.003*s+.004){ht=true;}else{ps=s;s+=clamp(d*.40,.03+s*.008,5.);}}
  vec3 sky=langit(rd,sd),c=sky;vec3 KW=vec3(GN.x,17.,GN.y); // kawah
- if(ht){for(int i=0;i<5;i++){float m=(ps+s)*.5;vec3 q=ro0+rd*m;if(q.y<peta(q.xz))s=m;else ps=m;}vec3 q=ro0+rd*s;float h=peta(q.xz);int M=M0;float e=.03+s*.005;vec3 n=normalize(vec3(h-peta(q.xz+vec2(e,0.)),e,h-peta(q.xz+vec2(0.,e))));float li=max(0.,dot(n,sd));vec2 dq=q.xz-GN;float dg=length(dq),an=atan(dq.y,dq.x);
+ if(ht){vec3 q=ro0+rd*s;float e=.03+s*.005,h=0.,hx=0.,hz=0.;for(int k=2;k>=0-zr;k--){float z=peta(q.xz+(k==0?vec2(0.):k==1?vec2(e,0.):vec2(0.,e)));if(k==0)h=z;else if(k==1)hx=z;else hz=z;}int M=M0;vec3 n=normalize(vec3(h-hx,e,h-hz));float li=max(0.,dot(n,sd));vec2 dq=q.xz-GN;float dg=length(dq),an=atan(dq.y,dq.x);
   vec3 dk=KW-q;float LK=gl*(1.-bk)*7./(1.+dot(dk,dk)*.012);
   if(M==0){vec3 V=-rd;float fre=.03+.97*pow(1.-max(0.,dot(n,V)),5.);vec3 rf=reflect(rd,n);rf.y=abs(rf.y);float r=length(q.xz);vec3 dal=mix(mix(vec3(.01,.36,.40),vec3(.004,.12,.28),smoothstep(3.,40.,r)),mix(vec3(.01,.07,.11),vec3(.004,.02,.05),smoothstep(3.,40.,r)),gr);dal*=.45+.6*li;
    // jaring retakan lahar jauh di bawah air

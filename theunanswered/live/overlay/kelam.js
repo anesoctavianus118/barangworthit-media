@@ -1,5 +1,5 @@
 // Tampilan kelam: bahan batu/logam/kulit nyata (derau prosedural), api & asap shader, bloom + gradasi film.
-import * as T from './pustaka/three.module.js';import {KEPALA,D3,ringan} from './derau.js?v=68';
+import * as T from './pustaka/three.module.js';import {KEPALA,D3,ringan} from './derau.js?v=69';
 export const LUK=/[?&]gaya=lukis/.test(location.search)?'1.':'0.';
 const DERAU=KEPALA+D3('ns');
 // warna: "!" menyala (+2), "*" logam (+4). opsi: skala derau, kasar, benjol, tepi, lahar (warna), kuat
