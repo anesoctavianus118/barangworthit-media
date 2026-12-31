@@ -1,6 +1,6 @@
 // LIVE raid malam: penonton jadi pemburu, melawan bos bersama. Data pemain (poin, alat, koleksi) sama dengan versi lama.
-import {dewa} from './dewa.js?v=65';import {sayap} from './sayap.js?v=65';import {gunung} from './gunung.js?v=65';import {jam} from './jam.js?v=65';import {maha} from './maha.js?v=65';import {biasa,BIASA} from './biasa.js?v=65';
-import {bahan,dunia,pemain,tinggi,util} from './arena2.js?v=65';import {klip} from './klip.js?v=65';import {jurus,JURUS} from './jurus.js?v=65';import {efek} from './efek2.js?v=65';import {bos,NAMA,WB} from './bos2.js?v=65';
+import {dewa} from './dewa.js?v=66';import {sayap} from './sayap.js?v=66';import {gunung} from './gunung.js?v=66';import {jam} from './jam.js?v=66';import {maha} from './maha.js?v=66';import {biasa,BIASA} from './biasa.js?v=66';
+import {bahan,dunia,pemain,tinggi,util} from './arena2.js?v=66';import {klip} from './klip.js?v=66';import {jurus,JURUS} from './jurus.js?v=66';import {efek} from './efek2.js?v=66';import {bos,NAMA,WB} from './bos2.js?v=66';
 const C=window.CFG,$=i=>document.getElementById(i),q=new URLSearchParams(location.search),TES=q.has('tes'),{rnd,cl,lerp,ez,TAU}=util,pick=a=>a[Math.random()*a.length|0];
 const fit=()=>{const k=Math.min(innerWidth/1080,innerHeight/1920),x=Math.max(1,innerWidth/(1080*k));$('s').style.transform=`scale(${k*x},${k})`};fit();addEventListener('resize',fit);
 let T=0;

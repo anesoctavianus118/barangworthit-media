@@ -1,12 +1,13 @@
 // Jurus pamungkas: film pendek satu tembakan. Dunia (tanah, langit, asap) dihitung per piksel pada setengah resolusi, tokoh dan benda dari mesh.
-import {T,util,alatBentuk,bahan} from './arena2.js?v=65';
+import {KEPALA,D2,D3,SEL} from './derau.js?v=66';
+import {T,util,alatBentuk,bahan} from './arena2.js?v=66';
 const{rnd,cl,lerp,ez,TAU}=util,P=Math.PI,{abs,sin,cos,min,max,exp,hypot,pow,sqrt}=Math,ss=(a,b,x)=>{x=cl((x-a)/(b-a));return x*x*(3-2*x)},ka=(t,K)=>{let i=0;while(i<K.length-2&&t>K[i+1][0])i++;const a=K[i],b=K[i+1],u=ss(a[0],b[0],t);return a.slice(1).map((x,j)=>lerp(x,b[j+1],u))};
-export const DERAU=`float h1(float n){return fract(sin(n*127.1)*43758.5453);}float h2(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
-float n2(vec2 x){vec2 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(mix(h2(i),h2(i+vec2(1,0)),f.x),mix(h2(i+vec2(0,1)),h2(i+vec2(1,1)),f.x),f.y);}
+export const DERAU=KEPALA+D2('n2')+D3('n3')+SEL+`float h1(float n){return fract(sin(n*127.1)*43758.5453);}float h2(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
+
 float h3(vec3 p){p=fract(p*.1031);p+=dot(p,p.zyx+31.32);return fract((p.x+p.y)*p.z);}
-float n3(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(mix(mix(h3(i),h3(i+vec3(1,0,0)),f.x),mix(h3(i+vec3(0,1,0)),h3(i+vec3(1,1,0)),f.x),f.y),mix(mix(h3(i+vec3(0,0,1)),h3(i+vec3(1,0,1)),f.x),mix(h3(i+vec3(0,1,1)),h3(i+vec3(1,1,1)),f.x),f.y),f.z);}
+
 float fb2(vec2 p){return n2(p)*.5+n2(p*2.03+3.)*.27+n2(p*4.1+7.)*.14+n2(p*8.3+1.)*.09;}float fb3(vec3 p){return n3(p)*.52+n3(p*2.03+3.)*.27+n3(p*4.1+7.)*.14+n3(p*8.3)*.07;}
-vec3 ce2(vec2 p){vec2 i=floor(p),f=fract(p);float d=9.,q=9.,id=0.;for(int x=-1;x<=1;x++)for(int y=-1;y<=1;y++){vec2 g=vec2(x,y),o=g+vec2(h2(i+g),h2(i+g+37.))*.8+.1-f;float r=dot(o,o);if(r<d){q=d;d=r;id=h2(i+g+71.);}else if(r<q)q=r;}return vec3(sqrt(d),sqrt(q)-sqrt(d),id);}
+vec3 ce2(vec2 p){vec2 i=floor(p),f=fract(p);float d=9.,q=9.,id=0.;for(int x=-1;x<=1;x++)for(int y=-1;y<=1;y++){vec2 g=vec2(x,y);vec3 z=rs2(i+g);vec2 o=g+z.xy*.8+.1-f;float r=dot(o,o);if(r<d){q=d;d=r;id=z.z;}else if(r<q)q=r;}return vec3(sqrt(d),sqrt(q)-sqrt(d),id);}
 mat2 ro(float x){float c=cos(x),s=sin(x);return mat2(c,-s,s,c);}float ss(float a,float b,float x){return smoothstep(a,b,x);}
 `;
 // bahan enam unsur: 0 pasir 1 air 2 es 3 api 4 daun 5 batu
