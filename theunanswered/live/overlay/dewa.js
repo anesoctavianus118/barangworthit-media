@@ -1,6 +1,6 @@
 // Jurus pamungkas: film pendek satu tembakan. Dunia (tanah, langit, asap) dihitung per piksel pada setengah resolusi, tokoh dan benda dari mesh.
-import {KEPALA,D2,D3,SEL} from './derau.js?v=75';
-import {T,util,alatBentuk,bahan} from './arena2.js?v=75';
+import {KEPALA,D2,D3,SEL} from './derau.js?v=76';
+import {T,util,alatBentuk,bahan} from './arena2.js?v=76';
 const{rnd,cl,lerp,ez,TAU}=util,P=Math.PI,{abs,sin,cos,min,max,exp,hypot,pow,sqrt}=Math,ss=(a,b,x)=>{x=cl((x-a)/(b-a));return x*x*(3-2*x)},ka=(t,K)=>{let i=0;while(i<K.length-2&&t>K[i+1][0])i++;const a=K[i],b=K[i+1],u=ss(a[0],b[0],t);return a.slice(1).map((x,j)=>lerp(x,b[j+1],u))};
 export const DERAU=KEPALA+D2('n2')+D3('n3')+SEL+`float h1(float n){return fract(sin(n*127.1)*43758.5453);}float h2(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
 

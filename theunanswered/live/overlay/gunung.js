@@ -1,6 +1,6 @@
 // GUNUNG LAHIR: laut tenang terbangun, gunung api menembus permukaan, meletus, lalu dibekukan dengan satu kepalan.
-import {T,util,alatBentuk,bahan} from './arena2.js?v=75';
-import {DERAU,ka,ss,pose} from './dewa.js?v=75';
+import {T,util,alatBentuk,bahan} from './arena2.js?v=76';
+import {DERAU,ka,ss,pose} from './dewa.js?v=76';
 const{rnd,cl,lerp,ez,TAU}=util,{gabung,rb}=alatBentuk,P=Math.PI,{abs,sin,cos,min,max,exp,hypot,pow}=Math;
 export const gunung=api=>{const{G,cam,KU,dunia,hemi,sun,tepi,dada}=api,v=x=>({value:x});
  const U={wk:v(0),up:v(0),gl:v(0),bk:v(0),ash:v(0),gr:v(0),cc:v(-9),ri:v(-9),ti:v(0),wv:v(0),ps:v(0),dg:v(0),ste:v(0),kl:v(0),kp:v(new T.Vector3)};
