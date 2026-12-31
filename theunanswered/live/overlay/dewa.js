@@ -1,6 +1,6 @@
 // Jurus pamungkas: film pendek satu tembakan. Dunia (tanah, langit, asap) dihitung per piksel pada setengah resolusi, tokoh dan benda dari mesh.
-import {KEPALA,D2,D3,SEL} from './derau.js?v=67';
-import {T,util,alatBentuk,bahan} from './arena2.js?v=67';
+import {KEPALA,D2,D3,SEL} from './derau.js?v=68';
+import {T,util,alatBentuk,bahan} from './arena2.js?v=68';
 const{rnd,cl,lerp,ez,TAU}=util,P=Math.PI,{abs,sin,cos,min,max,exp,hypot,pow,sqrt}=Math,ss=(a,b,x)=>{x=cl((x-a)/(b-a));return x*x*(3-2*x)},ka=(t,K)=>{let i=0;while(i<K.length-2&&t>K[i+1][0])i++;const a=K[i],b=K[i+1],u=ss(a[0],b[0],t);return a.slice(1).map((x,j)=>lerp(x,b[j+1],u))};
 export const DERAU=KEPALA+D2('n2')+D3('n3')+SEL+`float h1(float n){return fract(sin(n*127.1)*43758.5453);}float h2(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
 
@@ -32,7 +32,7 @@ export function dewa(D){const R=D.R,PO=D.PO,W=new T.Scene,cam=new T.PerspectiveC
  const lukis=()=>{cam.updateMatrixWorld();KU.cp.value.copy(cam.position);KU.cr.value.setFromMatrix4(cam.matrixWorld);KU.tf.value=Math.tan(cam.fov*P/360);const w=max(180,R.domElement.width*skl|0),h=max(320,R.domElement.height*skl|0);if(RT.width!==w)RT.setSize(w,h);EQ.material=X.f.env;const s=R.getRenderTarget();R.setRenderTarget(RT);R.render(ES,EC);R.setRenderTarget(s);PO.gambar(W,cam)};
  return{FILM,get ada(){return X},tambah(b){FILM.push({buat:b})},
   // disiapkan pelan-pelan sesudah halaman jalan supaya LIVE tidak tersendat
-  async siapkan(i){const F=FILM[i];if(F.f||F.p)return;F.p=1;const G=new T.Group;W.add(G);G.visible=true;const f=F.buat({...api,G});f.G=G;EQ.material=f.env;try{await R.compileAsync(ES,EC);await R.compileAsync(W,cam);const X0=X;if(!X0){X={f};const s=R.getRenderTarget(),k=new T.WebGLRenderTarget(16,16);for(const o of FILM)if(o.f)o.f.G.visible=false;R.setRenderTarget(k);R.render(ES,EC);R.render(W,cam);R.setRenderTarget(s);k.dispose();X=null}}catch(e){console.error(e);X=null}G.visible=false;F.f=f},
+  async siapkan(i){const F=FILM[i];if(F.f||F.p)return;F.p=1;const G=new T.Group;W.add(G);G.visible=true;const f=F.buat({...api,G});f.G=G;EQ.material=f.env;try{const s0=R.getRenderTarget();R.setRenderTarget(RT);const a=R.compileAsync(ES,EC);R.setRenderTarget(PO.A);const b=R.compileAsync(W,cam);R.setRenderTarget(s0);await a;await b;const X0=X;if(!X0){X={f};const s=R.getRenderTarget(),k=new T.WebGLRenderTarget(16,16,{type:T.HalfFloatType});for(const o of FILM)if(o.f)o.f.G.visible=false;R.setRenderTarget(k);R.render(ES,EC);R.render(W,cam);R.setRenderTarget(s);k.dispose();X=null}}catch(e){console.error(e);X=null}G.visible=false;F.f=f},
   siap:i=>!!(FILM[i]&&FILM[i].f),
   mulai(i,o){const f=FILM[i].f;X={i,f,o,t:0,r:o.P.r,induk:o.P.r.parent,s:o.P.r.scale.x,p:o.P.r.position.clone(),ry:o.P.r.rotation.y};W.add(X.r);X.r.visible=true;X.r.scale.setScalar(1);f.G.visible=true;g=0;f.mulai&&f.mulai(X)},
   langkah(t,dt){if(!X)return false;X.t+=dt;rt+=(dt-rt)*.06;if(rt>.036&&(nk+=dt)>.7&&skl>.27){skl*=.8;nk=0}else if(rt<=.036)nk=0;KU.t.value=t%200;KU.T.value=X.t;g*=exp(-dt*5);X.f.langkah(X,X.t,dt,t);const q=g+(X.g||0);cam.position.x+=sin(t*47)*q;cam.position.y+=cos(t*53)*q;cam.rotateZ(sin(t*39)*q*.12);cam.updateProjectionMatrix();if(X.t>=X.f.lama){this.selesai();return false}return true},

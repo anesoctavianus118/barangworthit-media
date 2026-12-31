@@ -1,5 +1,5 @@
 // Skala dewa: planet dari luar angkasa ikut hancur, tiap kekuatan dengan kehancuran sendiri. Satu bidang layar penuh, dihitung per piksel.
-import * as T from './pustaka/three.module.js';import {KEPALA,D3,SEL} from './derau.js?v=67';
+import * as T from './pustaka/three.module.js';import {KEPALA,D3,SEL} from './derau.js?v=68';
 export const LAMA=2.3;
 const F=KEPALA+D3('n3')+SEL+`varying vec2 u;uniform float e,t;uniform int m;uniform vec3 a,b;
 float h1(float n){return fract(sin(n*127.1)*43758.5453);}float h2(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
