@@ -1,3 +1,8 @@
+# ⚠️ REVISI 31 Des 09.24 (paling atas = paling berlaku)
+- TOKOH KONTEN: BUKAN stick figure. Siluet MANUSIA SUNGGUHAN — proporsi tubuh realistis (kepala, leher, bahu, pinggang, tangan & jari, rambut/pakaian terlihat dari bentuk siluet: jaket, topi, ransel, gaun), hitam pekat dengan rim light tipis dari bulan/obor. Tanpa wajah. Gerak halus seperti manusia (rig sendi lengkap + easing + secondary motion pada rambut/kain).
+- IKLAN: dipadukan dengan GAYA KONTEN channel yang sudah tayang (nuansa misteri gelap sinematik, narasi ala KASUS, hook misteri, logo lentera, EndCard), TAPI isinya produk ASLI yang dipraktikkan oleh orang (tangan/orang realistis memakai barang, sebelum–sesudah, close-up fungsi bekerja, sebutkan isi paket & varian). Contoh: "Malam itu listrik padam…" → orang menyalakan senter → tunjukkan jangkauan cahaya & isi kotak. Tetap Rabu & Sabtu, TikTok, keranjang kuning.
+- Owner offline sampai Senin malam (reset usage). Produksi harian jalan otomatis; TIDAK ada posting tanpa "oke" owner — simpan hasil & kirim untuk ditinjau.
+
 # ⚠️ ATURAN TERBARU 31 Des 2026 (MENGGANTI semua aturan gaya/maskot/Arcane/Veo-konten di bawah)
 
 ## KONTEN HARIAN (KASUS #N)
