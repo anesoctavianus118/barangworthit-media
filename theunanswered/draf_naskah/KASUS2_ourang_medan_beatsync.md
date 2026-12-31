@@ -16,3 +16,8 @@ Visual: siluet manusia detail (Flow/Nano Banana), animasi halus kode, Veo hanya 
 | penutup | Kargo rahasia? Gas beracun? | ATAU SESUATU YANG LAIN? | laut tenang, cahaya bulan → EndCard |
 CTA caption: "Menurutmu apa yang mereka lihat? Tulis di komentar."
 Fakta untuk caption (sumber: catatan Dutch/Inggris era 1948, buku Theodor Siersdorfer; keberadaan kapal tidak terdaftar resmi — disebut sebagai misteri).
+
+## STATUS ASET (31 Des 11.50)
+- Di Flow sudah jadi (siluet manusia detail, kualitas OK): "operator radio di morse key" (hook) dan "3 pelaut naik ke dek dengan lentera" (2 varian). Perlu diunduh 720p/1K (owner tekan Save di panel Browser).
+- Kapal hantu di laut: GAGAL — batas harian gambar Flow tercapai. Coba lagi besok, atau gambar dengan kode (siluet kapal mudah).
+- Sisa adegan (awak terbaring tanpa wajah, anjing, dek kosong) + 2 klip Veo klimaks (asap dari palka, ledakan) dibuat saat kuota Flow pulih.
