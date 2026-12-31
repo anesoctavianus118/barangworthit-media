@@ -1,3 +1,23 @@
+# ⚠️ ATURAN TERBARU 31 Des 2026 (MENGGANTI semua aturan gaya/maskot/Arcane/Veo-konten di bawah)
+
+## KONTEN HARIAN (KASUS #N)
+- SEMUA tes gaya Arcane/painterly 3D DIBATALKAN. Kembali ke GAYA PERTAMA: siluet gelap 2D (dark cinematic), dianimasikan dengan kode.
+- TANPA MASKOT. Sang Penjaga TIDAK tampil di dalam video (penutup T1–T10 dengan figur Penjaga dihapus; penutup = EndCard asli '?' api + teks + garis merah). Watermark logo lentera tetap.
+- TOKOH = STICK FIGURE SILUET (hitam pekat, kepala bulat, badan garis tebal ±1.5x, ujung membulat) di depan latar siluet berlapis + kabut + cahaya bulan/obor. Tanpa wajah, tanpa gore.
+- Animasi HARUS HALUS: rig sendi (kepala-badan-lengan-kaki) dengan easing (ease-in-out), siklus jalan/lari/menoleh/menunjuk/terkejut, 30 fps, motion blur ringan, kamera bergerak pelan (push-in/pan/parallax), tidak ada lompatan frame. Pixelate DIHAPUS (bikin patah-patah). Tetap pakai tempo PAS (ganti shot 2.5–3.5 s, teks ≥1.2 s, narasi 2.6–2.8 kata/detik, beat 90–110 bpm).
+- Veo TIDAK dipakai untuk konten harian (hemat kredit) — kredit Veo/Flow untuk IKLAN saja.
+- TEMA: SEMUA MISTERI yang berpotensi viral: misteri nyata belum terpecahkan, legenda/urban legend Indonesia & dunia, kadang HORROR ringan (cerita seram, tempat angker) — tanpa gore/jumpscare/visual mayat. Fakta + angka + sumber tetap dicantumkan di caption.
+- Pilih topik dengan HOOK-TEST: topik yang banyak dicari (TikTok search/Virlo trend kalau tersedia), punya "pertanyaan yang tak terjawab", dan bisa dibuka dengan kalimat pemancing ≤1.5 detik (pola: "Tahun 19xx, …, dan sampai sekarang tidak ada yang tahu kenapa." / angka mengejutkan / larangan "Jangan … kalau …").
+- Struktur 30–45 dtk: HOOK 0–2 s (visual paling kuat duluan + teks besar) → konteks 3 fakta cepat → twist/bukti aneh → pertanyaan terbuka + CTA komentar ("Menurutmu kenapa?") → loop ke frame awal.
+- Pakai semua skill: viral-growth-video-os (router), viral-series-architect, hook-writer, short-form-video-script, shoot-edit-brief-engine, intent-locked-video-agent (QA 5 gerbang), social-seo/caption pola Nuvora, post-performance-analyzer (data Windsor).
+
+## IKLAN AFFILIATE (Rabu & Sabtu, TikTok)
+- Tetap REALISTIS, sekarang WAJIB ADA ORANG: gaya UGC seperti acuan @aureliye_68 (lampu selfie MIXIO, 2.355 save) — rebranding/acuan_iklan_ugc.jpg:
+  - tangan/orang asli memakai produk di situasi nyata (kafe, kamar, jalan malam), shot sebelum–sesudah (masalah → produk menyelesaikan), close-up produk menyala/bekerja, lalu orang tersenyum memakai hasilnya.
+  - potongan cepat 1–2 s, cahaya hangat, tanpa teks kotak berlebihan; teks kinetik pendek + SFX; musik happy beat.
+  - Dibuat dengan Veo/Flow (Nano Banana untuk frame awal, orang fiktif, BUKAN orang nyata/artis), label produk asli tidak boleh berubah.
+- Standar teknis lama (build3.py, varian, caption lengkap) tetap berlaku.
+
 ## 🔧 CATATAN TEKNIS (30 Des sesi terjadwal)
 - JANGAN DOBEL: sebelum produksi, `git pull` + cek episodes/<tanggal>-*.json & riwayat Flow hari itu — kalau sesi lain sudah membuat episode/iklan hari ini, jangan buat ulang (30 Des KASUS #1 sempat dibuat 2 versi).
 - Kuota TTS AI Studio gratis habis setelah ±2–3 generasi/hari (reset ±15.00 WIB). Naskah final dulu, generate sekali.
