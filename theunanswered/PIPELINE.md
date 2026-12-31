@@ -1,3 +1,4 @@
+# ✅ Dikonfirmasi @asalpahlawan "Jenderal Sudirman" (±163K like): hook PERTANYAAN, teks 2 warna putih+KUNING, chip tanggal di atas, ganti adegan tiap kalimat, karakter selalu bergerak sedikit. Musik: skill modern-music-creator (beat original).
 # ⚠️ FORMAT "BEAT-SYNC" (31 Des 11.09) — acuan @kenapaya Lawang Sewu (8.3K like), acuan/acuan_kenapaya_lawangsewu.jpg
 Dipakai untuk SEMUA KASUS mulai sekarang, dengan gaya siluet manusia kita.
 - MUSIK DULU, baru gambar: beat ±125–130 bpm (buatan sendiri / audio bebas royalti; boleh tambah trending sound saat upload di TikTok). Semua gerakan, potongan & teks jatuh TEPAT di beat (deteksi beat → timeline).
