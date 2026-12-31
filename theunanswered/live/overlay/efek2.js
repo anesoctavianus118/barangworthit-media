@@ -1,6 +1,6 @@
 // Efek barang langka: SR pusaran angin, SSR petir, SSSR badai, SSSSR badai + meteor, SSSSSR gerbang bintang + pelangi.
 // Kilatnya sengaja lembut dan jarang (bukan strobo), aman untuk semua umur.
-import{T,tinggi,util,alatBentuk,bahan} from './arena2.js?v=59';
+import{T,tinggi,util,alatBentuk,bahan} from './arena2.js?v=60';
 const{rnd,cl,lerp,ez,TAU}=util,{rb}=alatBentuk,pick=a=>a[Math.random()*a.length|0];
 export const WARNA=['#b8b4aa','#8fae7a','#4a90e0','#9a4dff','#ff8a1e','#e8281a','#ffc93a'];
 export function efek(D,bunyi={}){const{S}=D,B=(n,...a)=>bunyi[n]&&bunyi[n](...a);
