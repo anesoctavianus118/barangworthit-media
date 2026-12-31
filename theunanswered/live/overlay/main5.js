@@ -1,5 +1,5 @@
 // LIVE raid malam: penonton jadi pemburu, melawan bos bersama. Data pemain (poin, alat, koleksi) sama dengan versi lama.
-import {bahan,dunia,pemain,tinggi,util} from './arena2.js?v=54';import {klip} from './klip.js?v=54';import {jurus,JURUS} from './jurus.js?v=54';import {efek} from './efek2.js?v=54';import {bos,NAMA,WB} from './bos2.js?v=54';
+import {bahan,dunia,pemain,tinggi,util} from './arena2.js?v=55';import {klip} from './klip.js?v=55';import {jurus,JURUS} from './jurus.js?v=55';import {efek} from './efek2.js?v=55';import {bos,NAMA,WB} from './bos2.js?v=55';
 const C=window.CFG,$=i=>document.getElementById(i),q=new URLSearchParams(location.search),TES=q.has('tes'),{rnd,cl,lerp,ez,TAU}=util,pick=a=>a[Math.random()*a.length|0];
 const fit=()=>{const k=Math.min(innerWidth/1080,innerHeight/1920),x=Math.max(1,innerWidth/(1080*k));$('s').style.transform=`scale(${k*x},${k})`};fit();addEventListener('resize',fit);
 let T=0;
