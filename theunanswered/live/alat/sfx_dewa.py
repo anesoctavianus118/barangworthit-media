@@ -95,7 +95,31 @@ def jam(m):
     for i,(q,p) in enumerate(((.5,0),(.7,-.7),(.9,.7),(.4,.2),(1.2,-.4))):m(geser(nada(L(KC[i%2]),q),p,p),17.96+i*.05,.6,.7)
     for i in range(20):p=r_()*1.8-.9;m(geser(nada(pot(L('an'),.8),.8+r_()),p,p),18.1+i*.07,.13,.8)
     pad(m,18.1,2.6,(146.8,220,293.7,370,440,587),.20,.15);[m(nada(pot(L(LC),1.3),1.5+.12*((i*3)%7)),18.6+i*.17,.08,1.1) for i in range(8)]
-FILM=[(sayap,18.6),(gunung,16.1),(jam,20.8)]
+def maha(m):
+    pad(m,0,5.2,(55,82.4,110,164.8,220),.16,.7);m(amp(sapu(4.5,160,600,.6),[(0,.1),(4,1),(4.5,0)]),0,.12,.6)
+    for i in range(12):m(nada(pot(L(LC),1.8),.8+.09*i),.3+i*.10,.24,1.);m(geser(nada(pot(L(WH),.7),1.1+.05*i),-1+i*.18,1-i*.18),2.05+i*.085,.24,.4)
+    sedot(m,2.2,.72,.5);dent(m,2.9,1.,0);m(nada(L(LC)[:5*SR],.32),2.9,.8,1.3)
+    pad(m,2.9,7.2,(55,110,146.8,220,293.7,440),.30,.4);aumT(m,3.5,.55,.3,2);m(amp(jenuh(nadaS(27,36,6.,(1,.8,.5)),2.2),[(0,0),(2,1),(5.5,1),(6.,0)]),3.0,.5,.2)
+    m(nada(L(LC)[:4*SR],.45),5.2,.4,1.2);dN=(('ledakan',0),('kaca',1),('petir',2),('ledakan',3),('batu',4),('ledakan',5))
+    for i,(k,_) in enumerate(dN):
+        t=6.25+i*.42;p=-.6 if i%2==0 else .6
+        m(jenuh(sub(120,28,1.,.35),2.2),t,.75,.2);m(geser(jenuh(nada(pot(L('ledakan/ledakan_1.ogg'),2.2),.6+.05*i),2),p,p),t,.55,.5)
+        if k=='kaca':[m(geser(nada(L(KC[q%2]),.6+.2*q),p,p),t+q*.05,.4,.6) for q in range(3)]
+        if k=='petir':hal(m,t,.6,1)
+        if k=='batu':m(geser(nada(pot(L(PJ),2.),.5),p,p),t,.5,.4)
+    m(jenuh(sub(150,40,.8,.25),2.2),9.3,.9,.5);m(nada(L(KC[0]),.45),9.3,.45,1.)
+    # semesta runtuh
+    m(amp(jenuh(nadaS(66,21,4.0,(1,.8,.6,.4)),2.4),[(0,.1),(2,1),(3.95,1),(4.,0)]),9.35,.95,.15);m(amp(laju(badai(9),lambda q:.35+1.9*q*q,3.95),[(0,.1),(3.8,1),(3.95,0)]),9.38,.7,.3);m(amp(sapu(3.95,180,8000,2.),[(0,.02),(3.85,1),(3.95,0)]),9.38,.42,.3)
+    y=nada(pot(L('petir/petir_gemuruh.ogg'),4.),.8)[::-1][-int(3.*SR):];m(y,10.33,.55,.3);aumT(m,11.,.35,.24,4)
+    m(nada(pot(L(LC),.25),2.2),13.42,.10,1.)                                # satu titik cahaya di dalam sunyi
+    dent(m,13.6,1.7,0);m(jenuh(nada(pot(L('ledakan/ledakan_1.ogg'),3.4),.3),3.),13.62,1.3,1.);m(jenuh(sub(58,15,4.4,2.),2.8),13.6,1.4,.2);m(nada(L(LC)[:6*SR],.25),13.6,1.,1.5)
+    m(amp(sapu(3.2,5200,260,.6),[(0,1),(.6,.8),(3.2,0)]),13.6,.7,.6)
+    pad(m,13.7,6.8,(73.4,110,146.8,220,293.7,370,440,587,740),.42,.16);pad(m,16.6,3.7,(146.8,293.7,440,587,880),.16,.5)
+    for i in range(14):m(geser(nada(pot(L(LC),1.8),1.+.13*((i*5)%9)),-1+i*.15,-1+i*.15),15.5+i*.16,.17,1.2)
+    sedot(m,19.55,.7,.6);m(jenuh(sub(170,36,1.,.3),2.4),20.25,1.1,.6)
+    for i in range(14):p=np.cos(i/14*6.28);t=20.35+i*.105;m(geser(nada(L(KC[i%2]),.4+.05*i),p,p),t,.42,.6);m(jenuh(sub(130+6*i,34,.7,.2),2.2),t,.55,.2);m(geser(jenuh(nada(pot(L('ledakan/ledakan_2.ogg'),1.6),.55+.04*i),1.8),p,p),t,.40,.5)
+    dent(m,22.,1.6,0);m(jenuh(nada(pot(L('ledakan/ledakan_1.ogg'),3.),.3),3.),22.02,1.1,1.);m(nada(L(LC)[:4*SR],.3),22.,.8,1.4);pad(m,22.2,2.5,(110,146.8,220,293.7),.2,.1)
+FILM=[(sayap,18.6),(gunung,16.1),(jam,20.8),(maha,25.2)]
 if __name__=='__main__':
     for k in [int(a) for a in sys.argv[1:]] or range(len(FILM)):
         f,d=FILM[k];J.N=N=int((d+.4)*SR);m=J.M();f(m)
