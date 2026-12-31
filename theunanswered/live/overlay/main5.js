@@ -1,6 +1,6 @@
 // LIVE raid malam: penonton jadi pemburu, melawan bos bersama. Data pemain (poin, alat, koleksi) sama dengan versi lama.
-import {dewa} from './dewa.js?v=69';import {sayap} from './sayap.js?v=69';import {gunung} from './gunung.js?v=69';import {jam} from './jam.js?v=69';import {maha} from './maha.js?v=69';import {biasa,BIASA} from './biasa.js?v=69';
-import {bahan,dunia,pemain,tinggi,util} from './arena2.js?v=69';import {klip} from './klip.js?v=69';import {jurus,JURUS} from './jurus.js?v=69';import {efek} from './efek2.js?v=69';import {bos,NAMA,WB} from './bos2.js?v=69';
+import {dewa} from './dewa.js?v=70';import {sayap} from './sayap.js?v=70';import {gunung} from './gunung.js?v=70';import {jam} from './jam.js?v=70';import {maha} from './maha.js?v=70';import {biasa,BIASA} from './biasa.js?v=70';
+import {bahan,dunia,pemain,tinggi,util} from './arena2.js?v=70';import {klip} from './klip.js?v=70';import {jurus,JURUS} from './jurus.js?v=70';import {efek} from './efek2.js?v=70';import {bos,NAMA,WB} from './bos2.js?v=70';
 const C=window.CFG,$=i=>document.getElementById(i),q=new URLSearchParams(location.search),TES=q.has('tes'),{rnd,cl,lerp,ez,TAU}=util,pick=a=>a[Math.random()*a.length|0];
 const fit=()=>{const k=Math.min(innerWidth/1080,innerHeight/1920),x=Math.max(1,innerWidth/(1080*k));$('s').style.transform=`scale(${k*x},${k})`};fit();addEventListener('resize',fit);
 let T=0;
@@ -17,7 +17,7 @@ function noise(f0,f1,dur,v,type='bandpass',Q=1){if(!A||A.state!='running')return
 const SU=window.Bunyi({A,vol,C,noise,rnd,T:()=>T});
 /* ---- efek suara rekaman asli (overlay/sfx, kredit di KREDIT_SUARA.md) ---- */
 const SB={},SJ={},SN={tebas:6,logam:3,petir:3,auman:3,geram:3,langkah:4,genderang:2,koin:2,dentang:1,hantam:1,runtuh:1,kobar:1,rantai:1,lonceng:1,jurus:16};
-if(A&&!TES)for(const n in SN){SB[n]=[];for(let i=1;i<=SN[n];i++)fetch('sfx/'+n+(SN[n]>1?i:'')+'.mp3?v=69').then(r=>r.arrayBuffer()).then(b=>A.decodeAudioData(b)).then(b=>{if(n==='jurus')SB[n][i-1]=b;else SB[n].push(b)}).catch(()=>{})}
+if(A&&!TES)for(const n in SN){SB[n]=[];for(let i=1;i<=SN[n];i++)fetch('sfx/'+n+(SN[n]>1?i:'')+'.mp3?v=70').then(r=>r.arrayBuffer()).then(b=>A.decodeAudioData(b)).then(b=>{if(n==='jurus')SB[n][i-1]=b;else SB[n].push(b)}).catch(()=>{})}
 function sx(n,v=1,{r=1,x=0,jd=.05,t=0,i=-1,tetap=0}={}){if(!A||A.state!=='running'||!SB[n]||!SB[n].length)return;const w=A.currentTime;if(w-(SJ[n]??-9)<jd)return;SJ[n]=w;const b=SB[n],s=A.createBufferSource(),e=A.createGain(),p=A.createStereoPanner();s.buffer=i<0?b[Math.random()*b.length|0]:b[i%b.length];if(!s.buffer)return;s.playbackRate.value=tetap?1:r*rnd(.94,1.06);e.gain.value=v;p.pan.value=cl(x/5,-.7,.7);s.connect(e).connect(p).connect(vol);s.start(w+t)}
 {const L=SU.sfx,G={masuk:()=>{sx('kobar',.55,{r:1.25,jd:.3})},tiba:()=>sx('logam',.10,{r:.8,jd:.3}),pulang:()=>sx('langkah',.3),alat:()=>{sx('dentang',.7,{jd:.3});sx('logam',.6,{t:.35,jd:.3})},langkah:()=>sx('langkah',.24,{jd:.12}),tap:()=>sx('logam',.18,{r:1.5,jd:.15}),angkat:()=>sx('rantai',.22,{jd:.8})};SU.sfx=(n,...a)=>G[n]?G[n]():L(n,...a)}
 const kunci=s=>{let h=5381;for(const c of s)h=(h*33^c.codePointAt(0))>>>0;return h.toString(36)},SR=window.SUARA||{},punya=r=>SR[kunci(r)];
