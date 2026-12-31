@@ -140,3 +140,7 @@ Pronunciation note: "Coen" dibaca **"Kun"** (Belanda: [kuːn]); VOC dibaca **"ve
 - Utama: **MONTAGEM RUNE (Slowed) — WUYS & Kit**, 101 BPM (Shazam). Cocok dengan potongan referensi 2,37 dtk = 4 ketuk @101. → Ubah timeline EP01 ke 101 BPM: 1 shot = 4 ketuk = 2,376 dtk; adegan perang 1–2 ketuk (0,59–1,19 dtk).
 - Kedua: **Global warming — Shayan Nova** (BPM tidak tercantum; ukur saat dipakai).
 - Pemasangan: lewat menu Sound TikTok/IG saat posting (aman lisensi). File render: tanpa lagu, dengan klik tempo 101 BPM tersembunyi untuk sinkron + versi beat sendiri 101 BPM untuk YouTube.
+
+## VERSI HEMAT DISETUJUI (owner 31 Des 21.06, sisa kuota mingguan 14%)
+- EP01 dipadatkan ±30 dtk, 12 shot (tetap angka→eskalasi→twist→part 2). VO sekali jadi. Rebranding besok hanya: ganti nama ManaZaman + YouTube private sisa. Sembunyikan TikTok & arsip IG ditunda sampai setelah reset Senin malam. Simpan sisa kuota untuk 1 putaran perbaikan.
+- File lagu belum ada di Downloads (cek 21.06).
