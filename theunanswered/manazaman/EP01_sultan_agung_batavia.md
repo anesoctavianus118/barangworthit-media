@@ -131,3 +131,7 @@ Pronunciation note: "Coen" dibaca **"Kun"** (Belanda: [kuːn]); VOC dibaca **"ve
 - **Must fix:** owner pilih gaya kamera (lihat 3 opsi). Owner kirim judul lagu kalau mau lagu seperti referensi. Cek kredit Flow/Veo: 19 shot × 8 dtk Veo = 190 kredit, jadi perlu dipilih shot mana yang memakai Veo dan mana yang memakai gambar Nano Banana + animasi kode.
 - **Should fix:** buat **character sheet Sultan Agung** dan **environment sheet benteng Batavia** dulu (Nano Banana, 0 kredit) untuk mengunci continuity.
 - **Polish:** kartu pembuka "ManaZaman", jingle gong 1 dtk sebagai ciri channel.
+
+## KEPUTUSAN OWNER 31 Des 20.4x
+- Gaya: lanjut sesuai storyboard.
+- Lagu: pakai lagu dari video contoh @barawakt_ (judul BELUM diberikan owner — tanya; dipasang dari menu Sound TikTok/IG, render file tanpa lagu + versi beat sendiri untuk YouTube).
