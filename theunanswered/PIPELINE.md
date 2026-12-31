@@ -1,3 +1,12 @@
+# 🔄 REBRANDING TOTAL "JEJAK SEJARAH" (owner 31 Des 20.04) — MULAI DARI NOL
+- Nama baru semua platform: **Jejak Sejarah** (target username @jejaksejarah.id; cek ketersediaan, cadangan @jejaksejarah.official / @jejak.sejarah). Akun yang sama, ganti nama & username & bio. Bahasa Indonesia.
+- Konten lama DISEMBUNYIKAN (bukan dihapus):
+  - TikTok: semua video → "Only me", KECUALI Tunguska & Kamar 308 (tetap publik). Lewat TikTok Studio di laptop.
+  - Instagram: arsipkan semua post/reel. Threads: owner memilih "sembunyikan"; Threads tidak punya arsip → tanya owner sebelum hapus.
+  - YouTube: semua video → private. 10 sudah private 31 Des (CQG6PtUwTsk, kRyvf2IxwzM, 0oOpeXqjl9A, qPoN7ND60SM, 00xBhgRZMcY, tX7YRQBwFuw, dxEOkRUrHq4, CMJFNMFLxlA, 6Ve13syKR70, R_ovZ9ST-hI). SISA 10 (batas Windsor 10/hari, reset 15.00 WIB): gcgRE6lQ7v8, NxtX51EvvTc, vE0OtjUNnFA, 0LwI6dh0bsg, nZkaDvhZe9s, Gim2c4Jt-nE, _zzDKliAEdQ, vpVBg4aYsVM, tFe1_aMaiPw, ZFf-vkFnajA.
+- Gaya baru: animasi sejarah 3D sinematik ala acuan The Fahreddin Project, workflow skill historical-animation-director (REFERENCE BREAKDOWN → DESIGN BIBLE → STORYBOARD → prompt per shot → QA → REVISION QUEUE). VO Bahasa Indonesia sinkron per kata/frasa, caption 1–3 kata, foley lengkap tiap gerakan, musik pacing.
+- Semua aturan gaya lama (siluet, KASUS, Sang Penjaga, lentera) TIDAK berlaku lagi untuk akun ini sampai design bible baru disetujui owner.
+
 # ⛔ 31 Des 16.12 — KASUS #2 versi "gambar diam + musik" DITOLAK owner
 - WAJIB: setiap adegan BERGERAK sungguhan (siluet manusia berjalan, menoleh, memanjat, menekan kunci morse, kain/api/asap bergerak). Ken Burns di atas gambar diam TIDAK BOLEH lagi jadi isi utama.
 - Caranya: gambar siluet dari Flow (Nano Banana) → dianimasikan dengan Veo (image-to-video, start frame) untuk SETIAP adegan; 6–8 klip/video. Kode hanya untuk teks, transisi, efek tambahan.
