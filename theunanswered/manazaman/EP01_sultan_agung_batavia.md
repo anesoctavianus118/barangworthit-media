@@ -135,3 +135,8 @@ Pronunciation note: "Coen" dibaca **"Kun"** (Belanda: [kuːn]); VOC dibaca **"ve
 ## KEPUTUSAN OWNER 31 Des 20.4x
 - Gaya: lanjut sesuai storyboard.
 - Lagu: pakai lagu dari video contoh @barawakt_ (judul BELUM diberikan owner — tanya; dipasang dari menu Sound TikTok/IG, render file tanpa lagu + versi beat sendiri untuk YouTube).
+
+## LAGU (owner 31 Des 20.36)
+- Utama: **MONTAGEM RUNE (Slowed) — WUYS & Kit**, 101 BPM (Shazam). Cocok dengan potongan referensi 2,37 dtk = 4 ketuk @101. → Ubah timeline EP01 ke 101 BPM: 1 shot = 4 ketuk = 2,376 dtk; adegan perang 1–2 ketuk (0,59–1,19 dtk).
+- Kedua: **Global warming — Shayan Nova** (BPM tidak tercantum; ukur saat dipakai).
+- Pemasangan: lewat menu Sound TikTok/IG saat posting (aman lisensi). File render: tanpa lagu, dengan klik tempo 101 BPM tersembunyi untuk sinkron + versi beat sendiri 101 BPM untuk YouTube.
