@@ -1,3 +1,8 @@
+# 🎵 ATURAN LAGU ManaZaman (owner 31 Des 20.37)
+- Pakai lagu trending yang serupa (phonk/montagem slowed, cinematic big band/brass) — pilih yang paling cocok per episode. Bank awal: MONTAGEM RUNE (Slowed) – WUYS & Kit (101 BPM); Global warming – Shayan Nova.
+- SUNTING MENGIKUTI LAGU: petakan dulu struktur lagu (intro, build, drop, break, klimaks) dalam ketukan → tempatkan hook di detik 0, eskalasi di build, adegan paling keras (serbu/ledakan/twist) TEPAT di drop, potongan 4 ketuk saat build, 1–2 ketuk saat drop, hening/break untuk twist, akhir di frasa penutup lagu.
+- Batas teknis: TikTok/IG hanya boleh 1 lagu per postingan lewat menu Sound. Menggabungkan 2 lagu = harus ditempel ke file → risiko dibisukan/klaim. Default: 1 lagu per video, lagu bergantian antar episode.
+
 # 🔄 REBRANDING TOTAL — NAMA FINAL: "ManaZaman" (owner 31 Des 20.29, MENGGANTI "Jejak Sejarah"; target username @manazaman / @manazaman.id)
 # (catatan lama) REBRANDING "JEJAK SEJARAH" (owner 31 Des 20.04) — MULAI DARI NOL
 - Nama baru semua platform: **Jejak Sejarah** (target username @jejaksejarah.id; cek ketersediaan, cadangan @jejaksejarah.official / @jejak.sejarah). Akun yang sama, ganti nama & username & bio. Bahasa Indonesia.
