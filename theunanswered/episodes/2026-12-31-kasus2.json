@@ -1,0 +1,58 @@
+{
+ "tanggal": "2026-12-31",
+ "seri": "KASUS",
+ "nomor_kasus": 2,
+ "judul": "KASUS #2: Kapal Hantu Ourang Medan | Selat Malaka 1947",
+ "jenis_hook": "pertanyaan + kutipan SOS (format beat-sync, Ep 2 seharusnya angka; diganti pertanyaan sesuai konfirmasi @asalpahlawan 11.19)",
+ "porsi": "sejarah/kasus nyata (status: kisah tak terverifikasi)",
+ "format": "BEAT-SYNC 128 bpm: teks 2 baris putih+kuning di ketukan, ganti adegan 8 beat → 4 beat → montase tiap 1 / ½ beat, chip tanggal, kartu KASUS #2 detik 0",
+ "durasi_dtk": 46.1,
+ "suara": "tanpa VO (bercerita lewat teks, sesuai format beat-sync); musik & SFX",
+ "visual": "100% kode: siluet manusia proporsional (rig sendi + IK, mantel/kain bergerak, rim light), 12 adegan (ruang radio, kapal dalam kabut, Selat Malaka, Silver Star + lampu sorot, dek, anjungan kemudi berputar, matahari, asap palka, ledakan, buku register + cap TIDAK DITEMUKAN, penutup), kabut 2 lapis, kilau laut, motion blur ringan, grain, vignette; tanpa pixelate",
+ "veo": {
+  "klip": 0,
+  "kredit_terpakai": 0,
+  "catatan": "aturan 31 Des: Veo tidak dipakai untuk konten harian"
+ },
+ "mascot": {
+  "penutup": "tidak ada (aturan 31 Des: tanpa maskot) → EndCard asli"
+ },
+ "produk_keranjang": "AOKI Senter Kepala 800 lumen (ID 1729993051784907707, label 'Senter Penjelajah Malam')",
+ "sumber": [
+  "https://en.wikipedia.org/wiki/Ourang_Medan",
+  "https://skeptoid.com/episodes/756",
+  "https://explorersweb.com/exploration-mysteries-ourang-medan/"
+ ],
+ "cek_fakta": "SOS dilaporkan Juni 1947 (versi lain Feb 1948) di Selat Malaka; isi: semua perwira termasuk kapten mati, lalu 'I die'; penolong: Silver Star; awak ditemukan tewas tanpa luka, wajah menghadap matahari (versi cerita); api di palka → meledak & tenggelam; sumber cetak: De Locomotief 1948, Proceedings of the Merchant Marine Council (USCG) Mei 1952; tidak ada di register kapal. Teori: muatan kimia selundupan (kalium sianida/nitrogliserin), karbon monoksida ketel, senjata kimia sisa perang, atau fiksi.",
+ "caption_tiktok": "KASUS #2: Kapal hantu Ourang Medan, Selat Malaka 1947 🚢 Menurut kisahnya, kapal ini mengirim SOS: \"Semua perwira mati… aku mati.\" Kapal Silver Star datang menolong dan menemukan seluruh awak sudah tak bernyawa tanpa luka, lalu asap muncul dari palka dan kapalnya meledak. Anehnya, nama Ourang Medan tak pernah ditemukan di daftar kapal mana pun; ceritanya pertama muncul di koran De Locomotief (1948) dan majalah Penjaga Pantai AS (1952). Menurutmu: muatan kimia, asap beracun, atau cuma legenda? Tulis teorimu 👇 Follow buat KASUS #3. Jelajah malam? Senter kepala ada di keranjang kuning. (Visual dibuat dengan bantuan AI/kode · Sumber: Wikipedia 'Ourang Medan', Skeptoid #756) #misteri #kapalhantu #ourangmedan #selatmalaka #theunanswered",
+ "caption_instagram": "KASUS #2: Kapal hantu Ourang Medan, Selat Malaka 1947 🚢 Menurut kisahnya, kapal ini mengirim SOS: \"Semua perwira mati… aku mati.\" Kapal Silver Star datang menolong dan menemukan seluruh awak sudah tak bernyawa tanpa luka, lalu asap muncul dari palka dan kapalnya meledak. Anehnya, nama Ourang Medan tak pernah ditemukan di daftar kapal mana pun; ceritanya pertama muncul di koran De Locomotief (1948) dan majalah Penjaga Pantai AS (1952). Menurutmu: muatan kimia, asap beracun, atau cuma legenda? Tulis teorimu 👇 Follow buat KASUS #3. Jelajah malam? Senter kepala ada di keranjang kuning. \n(Visual dibuat dengan bantuan AI/kode · Sumber: Wikipedia 'Ourang Medan', Skeptoid #756) #misteri #kapalhantu #ourangmedan #selatmalaka #theunanswered",
+ "judul_youtube": "KASUS #2: Kapal Hantu Ourang Medan, Selat Malaka 1947 #shorts",
+ "deskripsi_youtube": "Juni 1947, sebuah kapal di Selat Malaka mengirim SOS: semua perwira mati. Saat kapal Silver Star tiba, seluruh awak tak bernyawa tanpa luka — lalu kapalnya meledak. Anehnya, Ourang Medan tak pernah terdaftar.\nSumber: Wikipedia 'Ourang Medan'; Skeptoid #756; De Locomotief (1948); Proceedings of the Merchant Marine Council (1952).\nVisual dibuat dengan kode/bantuan AI.\nSFX: sfx_lib (Wikimedia Commons; kredit di theunanswered/sfx_lib/LISENSI.md).\n#shorts #misteri #kapalhantu #theunanswered\nPlaylist: KASUS",
+ "teks_threads": "KASUS #2 🚢 Selat Malaka, 1947. Sebuah kapal mengirim SOS: \"Semua perwira mati… aku mati.\"\n\nPenolong menemukan semua awak tak bernyawa tanpa luka. Lalu kapalnya meledak. Dan yang paling aneh: nama Ourang Medan tak pernah ada di daftar kapal mana pun.\n\nMuatan kimia, asap beracun, atau cuma legenda? 👇\n(visual dibantu AI/kode) Video di TikTok/IG @theunanswered.id & YouTube @theunansweredid",
+ "komentar_sematan": "Fakta tambahan: 'Ourang Medan' artinya kira-kira 'orang dari Medan'. Kapal sebesar itu tanpa catatan register sama sekali — menurutmu ditutupi atau memang tak pernah ada? 👀",
+ "kata_kunci": {
+  "utama": "kapal hantu ourang medan",
+  "pendukung": [
+   "misteri selat malaka",
+   "kapal hantu indonesia",
+   "misteri laut",
+   "SOS misterius"
+  ]
+ },
+ "kredit_audio": "musik 128 bpm sintesis sendiri (kick, snare, hat, bass, pad Dm, riser) + morse & klakson kapal sintesis + sfx_lib: statis_radio, ombak_laut, angin_melolong, kobaran_api, lari_kabur, ledakan_1, api_whoosh, lonceng_pukul",
+ "file": "theunanswered/videos/2026-12-31/theunanswered-2026-12-31-kasus2.mp4",
+ "build": "theunanswered/praproduksi/2026-12-31-kasus2/build.py",
+ "jadwal": "2026-12-31 19:00 WIB, playlist KASUS (menunggu 'oke' pemilik)",
+ "status": "MENUNGGU OKE — belum diposting",
+ "skill": [
+  "viral-growth-video-os (router)",
+  "intent-locked-video-agent (QA lembar frame)",
+  "viral-series-architect (format KASUS)",
+  "viral-multiplatform-engine (hook, caption SEO)",
+  "shoot-edit-brief-engine (ritme 8/4/1 beat)",
+  "cinematic-3d-pipeline (kabut, rim light, sorot, partikel, motion blur)",
+  "velocity-collab-compliance-pack (audio orisinal, label AI)",
+  "post-performance-analyzer (Windsor 7 hari)"
+ ],
+ "data_windsor_7hari": "Tunguska 33.465 views/622 follower (avg 7,4 dtk); Kamar 308 7.562/293; KASUS #1 baru 14 views (avg 11,3 dtk, full 13%) — data belum matang"
+}
