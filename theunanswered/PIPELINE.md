@@ -1,3 +1,6 @@
+# 🎵 SOLUSI LAGU (owner 31 Des 20.39): owner tidak mau VO/SFX tertutup lagu yang dipasang manual.
+- DEFAULT: setiap video pakai BEAT ORISINAL buatan sendiri (skill modern-music-creator) yang MIRIP NUANSA lagu trending: tempo sama (mis. 101 BPM montagem/phonk slowed), pola drum & bass serupa, drop di titik yang sama — tapi melodi, sampel & vokal BUKAN milik lagu asli (tidak meremix/menyalin lagu berhak cipta). Beat sudah dimix di file: VO di atas, SFX jelas, musik ducking. Aman untuk TikTok, IG, YouTube.
+- OPSIONAL (discovery): lagu trending asli ditambah dari menu Sound dengan volume suara tambahan ±10–15% dan suara asli 100% (TikTok/IG punya slider volume) — VO & SFX tidak tertutup.
 # 🎵 ATURAN LAGU ManaZaman (owner 31 Des 20.37)
 - Pakai lagu trending yang serupa (phonk/montagem slowed, cinematic big band/brass) — pilih yang paling cocok per episode. Bank awal: MONTAGEM RUNE (Slowed) – WUYS & Kit (101 BPM); Global warming – Shayan Nova.
 - SUNTING MENGIKUTI LAGU: petakan dulu struktur lagu (intro, build, drop, break, klimaks) dalam ketukan → tempatkan hook di detik 0, eskalasi di build, adegan paling keras (serbu/ledakan/twist) TEPAT di drop, potongan 4 ketuk saat build, 1–2 ketuk saat drop, hening/break untuk twist, akhir di frasa penutup lagu.
