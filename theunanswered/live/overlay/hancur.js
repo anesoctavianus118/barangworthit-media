@@ -1,16 +1,52 @@
 // Kehancuran: bangunan dipecah jadi bongkahan Voronoi, seluruh gerak dihitung di GPU sebagai fungsi waktu, jadi bisa diputar balik.
 import * as T from './pustaka/three.module.js';
-const GL='attribute vec3 pu;attribute vec4 ac;uniform float hc,hg,hk,hm,hw,hi;uniform vec3 ho;mat3 hrt(vec3 a,float x){float c=cos(x),s=sin(x),t=1.-c;return mat3(t*a.x*a.x+c,t*a.x*a.y+s*a.z,t*a.x*a.z-s*a.y,t*a.x*a.y-s*a.z,t*a.y*a.y+c,t*a.y*a.z+s*a.x,t*a.x*a.z+s*a.y,t*a.y*a.z-s*a.x,t*a.z*a.z+c);}'+
-'void hcr(inout vec3 p,inout vec3 n){vec3 d3=pu-ho;float d=length(d3);float tt=hc-d*hw-ac.w*.12;if(tt<=0.){if(hi>.5)p=pu;return;}vec3 r3=ac.xyz*2.-1.;vec3 ax=normalize(r3+vec3(.001,.002,.003));vec3 c=pu;float an=0.,sc=1.;'+
-// 0: ledakan; 1: tersedot; 2: pusaran; 3: bulan; 5: lantai mengapung
-'if(hm<.5||(hm>4.5&&d<2.3)){vec3 dr=normalize(d3+vec3(0.,.9,.0)+r3*.9);float sp=hk*(7.5+5.*ac.w)/(1.+d*.16);vec3 v=dr*sp;v.y=abs(v.y)*.9+hk*(1.2+4.*ac.x);v.z=v.z*.55+hk*(.4+1.6*ac.y);float gy=max(.08,ac.z*.22);float th=(v.y+sqrt(max(0.,v.y*v.y+2.*hg*max(0.,pu.y-gy))))/hg;float ta=min(tt,th);float sl=(1.-exp(-max(0.,tt-th)*3.))*.22;c=pu+vec3(v.x,0.,v.z)*(ta+sl);c.y=max(gy,pu.y+v.y*ta-.5*hg*ta*ta);an=(2.+7.*ac.w)*(ta+sl*.4);}'+
-'else if(hm<1.5){float u=clamp(tt/(1.25+.5*ac.w),0.,1.);float q=u*u;float a=q*6.+u*1.2;vec2 e=d3.xy;float cs=cos(a),sn=sin(a);vec3 z=vec3(mat2(cs,sn,-sn,cs)*e,d3.z)*(1.-q);z+=r3*sin(u*3.14159)*.7;c=ho+z;an=tt*(2.+4.*ac.x);sc=1.-q*q;}'+
-'else if(hm<2.5){float a=tt*(2.6+1.6*ac.x)*smoothstep(0.,.8,tt);vec2 e=d3.xz;float R=length(e);float R2=mix(R,1.3+2.2*ac.y+tt*.35,smoothstep(0.,1.1,tt));vec2 k=e/max(R,.01);float cs=cos(a),sn=sin(a);c=ho+vec3((mat2(cs,sn,-sn,cs)*k*R2).x,0.,(mat2(cs,sn,-sn,cs)*k*R2).y);c.y=pu.y+tt*tt*(1.1+1.7*ac.w);an=tt*(3.+4.*ac.x);}'+
-'else if(hm<3.5){float u=1.-exp(-tt*.9);vec3 dr=normalize(vec3(d3.xy,0.)+r3*vec3(.9,.9,1.4));c=pu+dr*(1.2+3.*ac.w)*u*hk;c.y-=tt*tt*.10*ac.x;an=u*(1.+3.*ac.y);}'+
-'else{float u=1.-exp(-tt*3.);c=pu+vec3(r3.x*.10,.10+.62*ac.w+.05*sin(tt*2.+ac.x*9.),r3.z*.10)*u;c.y+=sin(min(1.,tt*1.7)*3.14159)*.55*ac.y;an=(.06+.30*ac.y)*u+.03*sin(tt*1.5+ac.z*9.);ax=normalize(vec3(r3.x,.15*r3.y,r3.z)+.001);}'+
-'if(hi>.5)sc*=smoothstep(0.,.14,tt);mat3 M=hrt(ax,an);p=c+M*(p-pu)*sc;n=M*n;}\n';
-export const HU={hc:{value:-1},ho:{value:new T.Vector3}};
-export function lekat(m,{hg=8.5,hk=1,hw=.055,normal=1,ho=null,hi=0}={}){const U={hi:{value:hi},hc:HU.hc,ho:ho?{value:ho}:HU.ho,hg:{value:hg},hk:{value:hk},hm:{value:0},hw:{value:hw}},old=m.onBeforeCompile;m.userData.H=U;m.onBeforeCompile=(s,r)=>{old&&old.call(m,s,r);Object.assign(s.uniforms,U);s.vertexShader=GL+s.vertexShader;if(normal)s.vertexShader=s.vertexShader.replace('#include <beginnormal_vertex>','#include <beginnormal_vertex>\n{vec3 q=position;hcr(q,objectNormal);}');s.vertexShader=s.vertexShader.replace('#include <project_vertex>','{vec3 nn=vec3(0.,1.,0.);hcr(transformed,nn);}\n#include <project_vertex>')};m.customProgramCacheKey=()=>'hc'+normal+(old?old.toString().length:0)+m.type;return m}
+const GL=`attribute vec3 pu;attribute vec4 ac;uniform float hc,hg,hk,hm,hw,hi,hb;uniform vec3 ho;varying vec4 vH;varying vec3 vP;
+mat3 hrt(vec3 a,float x){float c=cos(x),s=sin(x),t=1.-c;return mat3(t*a.x*a.x+c,t*a.x*a.y+s*a.z,t*a.x*a.z-s*a.y,t*a.x*a.y-s*a.z,t*a.y*a.y+c,t*a.y*a.z+s*a.x,t*a.x*a.z+s*a.y,t*a.y*a.z-s*a.x,t*a.z*a.z+c);}
+// lemparan balistik: melayang, jatuh, terseret sedikit, diam
+vec3 lempar(vec3 v,float tt,float gy,out float an){float th=(v.y+sqrt(max(0.,v.y*v.y+2.*hg*max(0.,pu.y-gy))))/hg;float ta=min(tt,th);float sl=(1.-exp(-max(0.,tt-th)*3.))*.22;vec3 c=pu+vec3(v.x,0.,v.z)*(ta+sl);c.y=max(gy,pu.y+v.y*ta-.5*hg*ta*ta);an=(2.+7.*ac.w)*(ta+sl*.4);return c;}
+void hcr(inout vec3 p,inout vec3 n){vec3 d3=pu-ho;float d=length(d3);vec3 r3=ac.xyz*2.-1.;int m=int(hm+.5);float dl=d*hw+ac.w*.12;
+ float ph=atan(d3.x,abs(d3.y)+.6);vec3 cn=normalize(vec3(-.55,.83,0.));float si=dot(pu-vec3(ho.x,3.2,0.),cn);
+ if(m==1)dl=0.;if(m==3)dl=(ph+1.4)*.34+ac.w*.10;if(m==5)dl=d*.035;if(m==6)dl=ac.w*.25+d*.02;if(m==7)dl=ac.w*1.15+ac.x*.15;if(m==8)dl=ac.w*.10+d*.015;if(m==10)dl=d*.085+ac.w*.1;if(m==11)dl=d*.10+ac.w*.05;if(hb>1.5)dl=ac.w*.1;
+ float tt=hc-dl;vH=vec4(tt,ac.w,si,ac.x);vP=p;if(tt<=0.){if(hi>.5)p=pu;return;}
+ vec3 ax=normalize(r3+vec3(.001,.002,.003)),c=pu;float an=0.,sc=1.,gy=max(.08,ac.z*.22);
+ if(hb>1.5){ // bulan
+  float u=1.-exp(-tt*.9);vec3 dr=normalize(vec3(d3.xy,0.)+r3*vec3(.9,.9,1.4));
+  if(m==1){float s=dot(d3,cn)<0.?-1.:1.;c=pu+cn*s*1.5*(1.-exp(-tt*1.4))+vec3(.83,.55,0.)*s*1.1*(1.-exp(-tt*1.4));an=0.;}
+  else if(m==4){float q=clamp(tt/(1.6+.6*ac.w),0.,1.);q*=q;float a=q*5.;float cs=cos(a),sn=sin(a);vec2 e=pu.xy-vec2(0.,14.);e=mat2(cs,sn,-sn,cs)*e*(1.-q);c=vec3(e+vec2(0.,14.),pu.z);sc=1.-q;an=tt*2.;}
+  else if(m==8){c=pu+dr*(.35+.5*ac.w)*u;an=u*.35;}
+  else if(m==10){c=pu+dr*(2.+4.*ac.w)*u;sc=1.-smoothstep(.2,1.6,tt);an=u*3.;}
+  else{float k=m==0||m==11?1.5:1.;c=pu+dr*(1.2+3.*ac.w)*u*k;c.y-=tt*tt*(m==7?.3:.10)*ac.x;an=u*(1.+3.*ac.y);}
+ }else if(m==4){float u=clamp(tt/(1.25+.5*ac.w),0.,1.);float q=u*u;float a=q*7.+u*1.2;vec2 e=d3.xy;float cs=cos(a),sn=sin(a);vec3 z=vec3(mat2(cs,sn,-sn,cs)*e,d3.z)*(1.-q);z+=r3*sin(u*3.14159)*.7;c=ho+z;an=tt*(2.+4.*ac.x);sc=1.-q*q;}
+ else if(hb>.5){ // lantai
+  float dc=length(d3.xz);
+  if(m==1){float x=d3.x+d3.z*.35,s=x<0.?-1.:1.;float u=1.-exp(-tt*1.8);c=pu+vec3(s*(.55+.12*abs(x))*u,(.17-.03*abs(x)+.06*ac.w)*u,0.);an=s*.10*u;ax=vec3(0.,0.,-1.);}
+  else if(m==2){float u=1.-exp(-tt*3.2);float h=.15+2.3*pow(ac.y,3.)*smoothstep(6.,1.,dc);c.y+=h*u;c+=r3*.10*u;an=(.10+.55*ac.x*ac.y)*u;}
+  else if(m==5){float u=1.-exp(-max(0.,tt)*3.);float st=floor(dc*1.15);c.y+=(-.62+.36*st)*u*step(dc,5.)+.9*exp(-tt*2.2)*sin(clamp(tt*3.4,0.,3.14159));c+=normalize(vec3(d3.x,0.,d3.z)+.001)*.22*u;an=.10*u*ac.y;}
+  else if(m==6){float u=1.-exp(-tt*1.6);c.y+=(.3+2.6*ac.w*ac.w)*u+.05*sin(tt*31.+ac.x*40.);c+=r3*.18*u;an=u*(.5+1.6*ac.y);if(tt>1.45){float q=tt-1.45;c+=normalize(d3+r3)*q*(3.+3.*ac.x);an+=q*5.;}}
+  else if(m==9){float a=tt*(2.2+1.4*ac.x)*smoothstep(0.,.8,tt);float R=length(d3.xz);float R2=mix(R,1.1+2.*ac.y+tt*.35,smoothstep(0.,1.1,tt));float a0=atan(d3.z,d3.x)+a;c=vec3(ho.x+cos(a0)*R2,pu.y+tt*tt*(.7+1.5*ac.w),ho.z+sin(a0)*R2);an=tt*(2.+4.*ac.x);}
+  else if(m==10){float u=1.-exp(-tt*1.3);c.y+=(.05-.5*ac.w)*u;c.z+=.4*u*ac.y;sc=1.-.75*smoothstep(.6,2.6,tt+ac.x);an=.3*u*ac.y;}
+  else if(m==11){float w=dc*.95;float up=max(0.,sin(clamp((tt)*4.2,0.,3.14159)))*(1.1-.10*dc);c.y+=up*1.6;float u=smoothstep(.5,2.6,tt);c.y-=u*(2.4*smoothstep(4.6,.5,dc)+.3*ac.w);c.xz-=d3.xz*.12*u;an=up*.5*ac.y+u*.7*ac.x;ax=normalize(vec3(-d3.z,.05,d3.x)+.001);}
+  else if(m==0&&dc<3.0||m==7&&ac.x>.55){vec3 v=normalize(d3+vec3(0.,1.1,0.)+r3*.8)*hk*(6.+5.*ac.w);v.y=abs(v.y)+2.;v.z=v.z*.5+.6;c=lempar(v,tt,gy,an);}
+  else{float u=1.-exp(-tt*3.);c=pu+vec3(r3.x*.10,.10+.62*ac.w+.05*sin(tt*2.+ac.x*9.),r3.z*.10)*u;c.y+=sin(min(1.,tt*1.7)*3.14159)*.55*ac.y;an=(.06+.30*ac.y)*u+.03*sin(tt*1.5+ac.z*9.);ax=normalize(vec3(r3.x,.15*r3.y,r3.z)+.001);if(m==8){an*=.5;c.y-=.3*ac.w*u;}}
+ }
+ else if(m==1){float s=si<0.?0.:1.;float q=max(0.,tt-.10);float sl=min(q*q*1.15,2.6);if(s>.5){vec3 dw=vec3(-.83,-.55,0.);c=pu+dw*sl+cn*.10*min(1.,q*6.);float f=max(0.,q-.95-.35*ac.w);c.y=max(gy,c.y-4.2*f*f);c+=r3*f*.9;an=f*(1.+3.*ac.x);}else{c=pu-cn*.05*min(1.,q*6.);float f=max(0.,q-1.6-.9*ac.w);c.y=max(min(gy,pu.y),c.y-1.2*f*f);an=f*.8;}}
+ else if(m==2){float u=1.-exp(-tt*(1.5+ac.x));float h=(.5+3.2*ac.w)*(.35+.65*smoothstep(8.,0.,pu.y));c=pu+vec3(r3.x*.9,h,.5*ac.y+r3.z*.5)*u;c.x+=sin(tt*1.3+ac.y*6.)*.12*u;c.y+=sin(tt*1.7+ac.x*6.)*.10*u;an=u*(1.+2.*ac.y)+tt*.25*ac.x;}
+ else if(m==3){float s=1.;vec3 v=vec3(6.5+4.*ac.w,2.+4.*ac.x,.6+2.*ac.y)*hk;v.x*=ph<.2?1.:.65;c=lempar(v,tt,gy,an);c.y+=.35*tt*tt*ac.y;sc=1.-smoothstep(.5+ac.w,1.6+ac.w,tt);}
+ else if(m==5){float u=clamp(tt/.16,0.,1.);float q=max(0.,tt-.16);vec3 h=normalize(vec3(d3.x,0.,d3.z*.4)+r3*.4);float y=mix(pu.y,gy+pu.y*.16,u*u);c=vec3(pu.x,y,pu.z)+vec3(h.x*(2.+3.5*ac.w),0.,abs(h.z)*(1.+2.*ac.y))*(1.-exp(-q*2.6))*1.0;c.y+=max(0.,(1.6+3.2*ac.x)*q-4.2*q*q);c.y=max(gy,c.y-pu.y*.16*smoothstep(0.,1.,q));an=u*.7*ac.y+(1.-exp(-q*2.4))*4.*ac.w;}
+ else if(m==6){float u=1.-exp(-tt*1.5);c=pu+vec3(r3.x*.8,.5+2.2*ac.w,r3.z*.6+.3)*u;c+=sin(vec3(37.,43.,31.)*tt+ac.xyz*40.)*.035*u;an=u*(1.2+2.*ac.y);if(tt>1.45){float q=tt-1.45;c+=normalize(d3+vec3(0.,1.,1.)+r3)*q*(6.+5.*ac.x);an+=q*7.;sc=1.-smoothstep(.5,1.4,q);}}
+ else if(m==7){float q=min(1.,tt*9.);vec3 v=vec3(r3.x*1.3,-.4,ac.y*1.3);c=lempar(v,max(0.,tt-.12),gy,an);c.x+=q*.07*(ac.z<.5?-1.:1.);an*=.55;}
+ else if(m==8){float u=(1.-exp(-tt*2.6))*.5;vec3 v=normalize(d3+vec3(0.,.4,1.2)+r3*1.1)*(2.6+4.*ac.w);c=pu+v*u;c.y=max(gy,c.y-.30*tt*tt*(.5+ac.x));an=(1.5+3.*ac.y)*(u*1.6+tt*.18);sc=1.-.45*smoothstep(1.,3.,tt);}
+ else if(m==9){float a=tt*(2.6+1.6*ac.x)*smoothstep(0.,.8,tt);vec2 e=d3.xz;float R=length(e);float R2=mix(R,1.3+2.2*ac.y+tt*.35,smoothstep(0.,1.1,tt));vec2 k=e/max(R,.01);float cs=cos(a),sn=sin(a);vec2 z=mat2(cs,sn,-sn,cs)*k*R2;c=ho+vec3(z.x,0.,z.y);c.y=pu.y+tt*tt*(1.1+1.7*ac.w);an=tt*(3.+4.*ac.x);}
+ else if(m==10){float u=tt*tt;vec3 dr=normalize(d3+vec3(0.,.1,1.2)+r3*.35);c=pu+dr*(1.2*tt+u*(2.6+3.*ac.w));an=tt*(1.+5.*ac.y);sc=1.-smoothstep(.25+.7*ac.w,1.1+.9*ac.w,tt);}
+ else if(m==11){vec3 v=vec3(r3.x*1.6+sign(d3.x)*1.2,7.5+4.5*ac.w-.25*d,.3+1.6*ac.y);c=pu+vec3(v.x,0.,v.z)*tt;c.y=max(-1.2,pu.y+v.y*tt-.5*hg*1.15*tt*tt);an=(1.+5.*ac.x)*min(tt,2.6);}
+ else{vec3 dr=normalize(d3+vec3(0.,.9,.0)+r3*.9);float sp=hk*(9.5+6.*ac.w)/(1.+d*.13);vec3 v=dr*sp;v.y=abs(v.y)*.9+hk*(1.6+4.6*ac.x);v.z=v.z*.55+hk*(.4+1.9*ac.y);c=lempar(v,tt,gy,an);}
+ if(hi>.5)sc*=smoothstep(0.,.14,tt);mat3 M=hrt(ax,an);p=c+M*(p-pu)*sc;n=M*n;}
+`;
+// bekas luka khas pada tiap bongkahan: bara, listrik, es, tepi sayatan
+const FL=`uniform float hm,hc;uniform float hb;uniform vec3 ha,hj;varying vec4 vH;varying vec3 vP;`,FI=`if(hc>0.){int m=int(hm+.5);float q=max(0.,vH.x),r=vH.y;vec3 z=vP*2.7+vH.w*9.;float ur=1.-abs(sin(z.x+1.7*sin(z.y*1.3+z.z)+1.1*sin(z.z*2.1-z.x)));float vn=.16+1.5*pow(ur,4.);if(hb>.5)vn*=hb>1.5?.8:.30;if(m==1){float e=exp(-abs(vH.z)*2.4)*exp(-max(0.,hc-.1)*.55);outgoingLight+=(ha*2.0+hj*1.3)*e*(hb>.5&&hb<1.5?.12:1.);}else if(q>0.){float L=dot(outgoingLight,vec3(.3,.6,.1));if(m==0||m==11)outgoingLight+=ha*vn*(2.6*exp(-q*2.2)+.75*exp(-q*.45));else if(m==2)outgoingLight=mix(outgoingLight,outgoingLight*vec3(.75,1.2,.8)+ha*.30*vn,min(1.,q));else if(m==3||m==10){float u=smoothstep(.0,.5,q);outgoingLight=outgoingLight*(1.-.5*u)+(ha*(.7+1.5*r)+hj*1.2*r*r)*u*vn*(m==10?2.:1.5);}else if(m==4)outgoingLight=outgoingLight*(1.-.5*min(1.,q))+ha*.7*min(1.,q)*vn;else if(m==5)outgoingLight+=(ha+hj*.6)*2.*vn*exp(-q*2.6);else if(m==6){float f=step(.72,fract(sin(floor(hc*22.)*12.9+r*78.2)*4375.5));outgoingLight+=(ha*1.6+hj*.8)*f*min(1.,q*3.)*vn+ha*.20*vn;}else if(m==7)outgoingLight+=(ha*1.6+hj*.8)*vn*exp(-q*2.4);else if(m==8)outgoingLight=mix(outgoingLight,vec3(.16,.38,.58)*(.35+L*7.)+hj*.16*r,.88);else if(m==9)outgoingLight+=ha*(.5+1.*r)*vn*min(1.,q)*exp(-q*.35);}else if(m==8)outgoingLight=mix(outgoingLight,vec3(.16,.38,.58)*(.35+dot(outgoingLight,vec3(2.1,4.2,.7))),.7);}
+#include <opaque_fragment>`;
+export const HU={hc:{value:-1},hm:{value:0},ho:{value:new T.Vector3},ha:{value:new T.Color},hj:{value:new T.Color}};
+export function lekat(m,{hg=8.5,hk=1,hw=.055,normal=1,ho=null,hi=0,hb=0}={}){const U={hi:{value:hi},hb:{value:hb},hc:HU.hc,ha:HU.ha,hj:HU.hj,ho:ho?{value:ho}:HU.ho,hg:{value:hg},hk:{value:hk},hm:HU.hm,hw:{value:hw}},old=m.onBeforeCompile;m.userData.H=U;m.onBeforeCompile=(s,r)=>{old&&old.call(m,s,r);Object.assign(s.uniforms,U);s.vertexShader=GL+s.vertexShader;if(normal)s.vertexShader=s.vertexShader.replace('#include <beginnormal_vertex>','#include <beginnormal_vertex>\n{vec3 q=position;hcr(q,objectNormal);}');s.vertexShader=s.vertexShader.replace('#include <project_vertex>','{vec3 nn=vec3(0.,1.,0.);hcr(transformed,nn);}\n#include <project_vertex>');if(s.fragmentShader.includes('#include <opaque_fragment>'))s.fragmentShader=FL+s.fragmentShader.replace('#include <opaque_fragment>',FI)};m.customProgramCacheKey=()=>'hc'+normal+(old?old.toString().length:0)+m.type;return m}
 const ac=(a,b)=>a+Math.random()*(b-a);
 // potong segitiga besar lalu kelompokkan ke bongkahan
 export function pecahGeo(g0,sel=.6,maks=.75){const g=g0.index?g0.toNonIndexed():g0,P=g.attributes.position.array,N=g.attributes.normal.array,C=g.attributes.color.array,A=[];const v=i=>[P[i*3],P[i*3+1],P[i*3+2],N[i*3],N[i*3+1],N[i*3+2],C[i*3],C[i*3+1],C[i*3+2]],tg=(a,b)=>a.map((x,i)=>(x+b[i])/2),d=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1],a[2]-b[2]);
