@@ -1,5 +1,5 @@
 // Jurus pamungkas: film pendek satu tembakan. Dunia (tanah, langit, asap) dihitung per piksel pada setengah resolusi, tokoh dan benda dari mesh.
-import {T,util,alatBentuk,bahan} from './arena2.js?v=61';
+import {T,util,alatBentuk,bahan} from './arena2.js?v=62';
 const{rnd,cl,lerp,ez,TAU}=util,P=Math.PI,{abs,sin,cos,min,max,exp,hypot,pow,sqrt}=Math,ss=(a,b,x)=>{x=cl((x-a)/(b-a));return x*x*(3-2*x)},ka=(t,K)=>{let i=0;while(i<K.length-2&&t>K[i+1][0])i++;const a=K[i],b=K[i+1],u=ss(a[0],b[0],t);return a.slice(1).map((x,j)=>lerp(x,b[j+1],u))};
 export const DERAU=`float h1(float n){return fract(sin(n*127.1)*43758.5453);}float h2(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
 float n2(vec2 x){vec2 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(mix(h2(i),h2(i+vec2(1,0)),f.x),mix(h2(i+vec2(0,1)),h2(i+vec2(1,1)),f.x),f.y);}
@@ -38,5 +38,5 @@ export function dewa(D){const R=D.R,PO=D.PO,W=new T.Scene,cam=new T.PerspectiveC
   gambar:lukis,
   selesai(){if(!X)return;const{r,induk,s,p,f}=X;f.G.visible=false;f.selesai&&f.selesai(X);(induk||D.S).add(r);r.scale.setScalar(s);r.position.copy(p);r.rotation.set(0,X.ry,0);X=null}}}
 /* pose tokoh: ry arah, condong, tangan kiri/kanan [x,z], kaki, kepala */
-export function pose(P_,{x=0,y=0,z=0,ry=0,rx=0,rz=0,L=[0,-.1],K=[0,.1],kaki=0,jongkok=0,kep=0,bd=0}){const r=P_.r;r.rotation.order='YXZ';r.position.set(x,y,z);r.rotation.set(rx,ry,rz);P_.b.rotation.x=bd;P_.b.position.y=P_.HP-jongkok*.26;P_.ln[0].rotation.set(L[0],0,L[1]);P_.ln[1].rotation.set(K[0],0,K[1]);P_.k.rotation.x=kep;P_.kk[0].position.z=kaki*.18;P_.kk[1].position.z=-kaki*.18;P_.kk[0].rotation.x=-kaki*.5;P_.kk[1].rotation.x=kaki*.7;P_.jb&&(P_.jb.rotation.x=.12+.35*abs(kaki));P_.by.visible=false;P_.aura.material.opacity=0;P_.lk.material.opacity=0;P_.lb.visible=false;P_.seru.visible=false;P_.bn.visible=P_.tg.visible=false}
+export function pose(P_,{x=0,y=0,z=0,ry=0,rx=0,rz=0,L=[0,-.1],K=[0,.1],kaki=0,jongkok=0,kep=0,bd=0}){const r=P_.r;r.rotation.order='YXZ';r.position.set(x,y,z);r.rotation.set(rx,ry,rz);P_.b.rotation.x=bd;P_.b.position.y=P_.HP-jongkok*.26;P_.ln[0].rotation.set(L[0],0,L[1]);P_.ln[1].rotation.set(K[0],0,K[1]);P_.k.rotation.x=kep;P_.kk[0].position.z=kaki*.18;P_.kk[1].position.z=-kaki*.18;P_.kk[0].rotation.x=-kaki*.5;P_.kk[1].rotation.x=kaki*.7;P_.jb&&(P_.jb.rotation.x=max(.03,.12+.2*abs(kaki)-bd*.6));P_.by.visible=false;P_.aura.material.opacity=0;P_.lk.material.opacity=0;P_.lb.visible=false;P_.seru.visible=false;P_.bn.visible=P_.tg.visible=false}
 export{UNSUR,buluG,ka,ss};

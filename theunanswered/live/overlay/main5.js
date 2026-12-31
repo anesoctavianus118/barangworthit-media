@@ -1,6 +1,6 @@
 // LIVE raid malam: penonton jadi pemburu, melawan bos bersama. Data pemain (poin, alat, koleksi) sama dengan versi lama.
-import {dewa} from './dewa.js?v=61';import {sayap} from './sayap.js?v=61';import {biasa,BIASA} from './biasa.js?v=61';
-import {bahan,dunia,pemain,tinggi,util} from './arena2.js?v=61';import {klip} from './klip.js?v=61';import {jurus,JURUS} from './jurus.js?v=61';import {efek} from './efek2.js?v=61';import {bos,NAMA,WB} from './bos2.js?v=61';
+import {dewa} from './dewa.js?v=62';import {sayap} from './sayap.js?v=62';import {gunung} from './gunung.js?v=62';import {biasa,BIASA} from './biasa.js?v=62';
+import {bahan,dunia,pemain,tinggi,util} from './arena2.js?v=62';import {klip} from './klip.js?v=62';import {jurus,JURUS} from './jurus.js?v=62';import {efek} from './efek2.js?v=62';import {bos,NAMA,WB} from './bos2.js?v=62';
 const C=window.CFG,$=i=>document.getElementById(i),q=new URLSearchParams(location.search),TES=q.has('tes'),{rnd,cl,lerp,ez,TAU}=util,pick=a=>a[Math.random()*a.length|0];
 const fit=()=>{const k=Math.min(innerWidth/1080,innerHeight/1920),x=Math.max(1,innerWidth/(1080*k));$('s').style.transform=`scale(${k*x},${k})`};fit();addEventListener('resize',fit);
 let T=0;
@@ -183,7 +183,7 @@ let ok=false,wsK=0;function sambung(){let w;const u=()=>setTimeout(sambung,3000)
 {const d=document.createElement('div');d.id='hub';$('s').append(d);const t0=Date.now(),iv=setInterval(()=>{tx(d,ok?'● chat tersambung · '+SK.size+' pemain tersimpan':'○ chat belum tersambung');if(Date.now()-t0>25e3){d.remove();clearInterval(iv)}},500)}
 /* ---- kekuatan super: tiap penonton punya satu, tampil sinematik ---- */
 const JX=o=>o.contoh?(o.jx||0):hash('j'+o.id)%JURUS.length;
-const DW=dewa(D);DW.tambah(sayap);
+const DW=dewa(D);DW.tambah(sayap);DW.tambah(gunung);
 const JR=jurus(D,{suara:v=>sx('jurus',1,{i:v,jd:0,tetap:1}),petir:(...a)=>FX.petir(...a),kena:(o,v)=>{for(const z of O)if(z!==o&&z.st!=='pulang'&&z.st!=='ulti')z.hop=.6+rnd(0,.15);if(BS.st==='lawan'){const d=Math.round((60+o.al*30+o.lv*20)*rnd(.9,1.3));FS.hp-=d;o.dm=(o.dm||0)+d;BS.kena(1.6);angka(d,JURUS[v].w,1.9)}}});
 JR_=()=>!!(JR.ada||bI);const KV=klip($('klip'),/[?&]klip/.test(location.search));let hv=null;const JQ=[];let jT=6,jD=60,jN=0,jM=-99;const nyataJ=()=>O.some(o=>!o.contoh&&o.st!=='pulang');
 function antreJ(o,maksa){if(!o||o.contoh||JQ.some(x=>x.o===o)||(JR.ada&&JR.ada.o===o))return false;if(!maksa&&JQ.length>=4)return false;if(maksa&&T-(o.jT??-99)<40){o.lb_='jurus terisi '+Math.ceil(40-(T-o.jT))+' dtk';setTimeout(()=>{if(String(o.lb_).startsWith('jurus'))o.lb_=null},2500);return false}if(JQ.length>=6)return false;if(!maksa){if(JS.has(o.id))return false;JS.add(o.id)}(maksa?JQ.splice(JQ.filter(x=>!x.baru).length,0,{o}):JQ.push({o,baru:1}));return true}
@@ -197,7 +197,7 @@ function introB(dt){if(!bI)return;bI.t+=dt;if(bI.v.ended||bI.t>(bI.v.duration||5
 const TK_=new Set;
 /* tiga tingkat jurus: BIASA (komentar / tiap 20 tap), EPIK (tiap 300 tap sendiri), DEWA (tap bersama). Hadiah hanya jalur cepat ke jurus yang sama, tanpa undian. */
 const DW_=[{n:'ENAM SAYAP',w:'#ffd27a'},{n:'GUNUNG LAHIR',w:'#ff8a3a'},{n:'JAM SEMESTA',w:'#ffcf5a'}],nJ=v=>v<12?JURUS[v]:DW_[v-12];
-const BS_=biasa(D);const TAP={b:20,e:300,d:3000};let PT_=new Map,tapB=0,dN=0;
+const BS_=biasa(D);const TAP={b:20,e:300,d:10000};let PT_=new Map,tapB=0,dN=0;
 function biasaJ(o,minta){if(!o||o.st==='pulang'||JR.ada||DW.ada)return false;const jeda=o.contoh?0:minta?12:4;if(T-(o.bJ??-99)<jeda)return false;o.bJ=T;o.bN=(o.bN??hash('b'+o.id))+7;const j=BS_.pakai(o,o.bN%BIASA.length);o.lb_=j.n+'!';o.lbW=j.w;const s=o.lb_;setTimeout(()=>{if(o.lb_===s){o.lb_=null;o.lbW=null}},3400);sx(['tebas','hantam','kobar','runtuh','tebas','geram'][j.b],.42,{jd:.5,r:rnd(.9,1.2)});if(o.st==='diam'||o.st==='gali')o.hop=.8;return true}
 function tapTap(id,who,n){let p=PT_.get(id);if(!p)PT_.set(id,p={n:0,s:0,who});const a=p.n;p.n+=n;p.s+=n;p.who=who;tapB+=n;if(KS.test(who))return;const o=O.find(o=>o.id===id&&o.st!=='pulang')||(p.n>=TAP.b?cari_(id,who)[0]:null);if(!o)return;o.akt=T;
  if((a/TAP.e|0)<(p.n/TAP.e|0)){const v=(hash('j'+id)+(p.n/TAP.e|0))%12;if(!JQ.some(x=>x.o===o))JQ.push({o,v,h:1,tap:1})}else if((a/TAP.b|0)<(p.n/TAP.b|0))biasaJ(o);
