@@ -1,6 +1,6 @@
 // GOD OF ALL GOD: dua belas kekuatan bersatu, raksasa bintang bangkit, galaksi digenggam, semesta runtuh, dentuman besar, lalu seluruh semesta dihancurkan.
-import {T,util} from './arena2.js?v=73';
-import {DERAU,buluG,ka,ss,pose} from './dewa.js?v=73';
+import {T,util} from './arena2.js?v=74';
+import {DERAU,buluG,ka,ss,pose} from './dewa.js?v=74';
 const{rnd,cl,lerp,ez,TAU}=util,P=Math.PI,{abs,sin,cos,min,max,exp,hypot,pow}=Math;
 const C12=['#ff6a1a','#6fb8ff','#2fe07a','#ff3a1a','#9a4dff','#4a9cff','#38b6ff','#ffb52e','#7fd4ff','#ff5a14','#ff8a14','#ffa040'],CB=['#ff7a20','#4a90ff','#30e080','#ff3a50','#a050ff','#ffd040','#30d0ff','#ff60c0','#90ff50','#ff5010','#60ffe0','#c0a0ff','#ffe8a0','#5070ff'];
 export const maha=api=>{const{G,cam,KU,dunia,hemi,sun,tepi,dada}=api,v=x=>({value:x});
