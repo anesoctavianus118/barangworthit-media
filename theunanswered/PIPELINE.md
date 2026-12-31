@@ -1,4 +1,5 @@
-# 🔄 REBRANDING TOTAL "JEJAK SEJARAH" (owner 31 Des 20.04) — MULAI DARI NOL
+# 🔄 REBRANDING TOTAL — NAMA FINAL: "ManaZaman" (owner 31 Des 20.29, MENGGANTI "Jejak Sejarah"; target username @manazaman / @manazaman.id)
+# (catatan lama) REBRANDING "JEJAK SEJARAH" (owner 31 Des 20.04) — MULAI DARI NOL
 - Nama baru semua platform: **Jejak Sejarah** (target username @jejaksejarah.id; cek ketersediaan, cadangan @jejaksejarah.official / @jejak.sejarah). Akun yang sama, ganti nama & username & bio. Bahasa Indonesia.
 - Konten lama DISEMBUNYIKAN (bukan dihapus):
   - TikTok: semua video → "Only me", KECUALI Tunguska & Kamar 308 (tetap publik). Lewat TikTok Studio di laptop.
