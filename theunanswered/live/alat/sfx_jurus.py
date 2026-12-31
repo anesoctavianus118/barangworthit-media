@@ -2,7 +2,7 @@
 import sys,subprocess,numpy as np
 import sfx_raid as z
 from sfx_raid import s,SR,lib,nada,ruang,rapat,sub,D
-r=np.random.default_rng(11);AD=1.65;N=int(7.6*SR);tt=lambda n:np.arange(n)/SR
+r=np.random.default_rng(11);AD=1.65;N=int(10.4*SR);tt=lambda n:np.arange(n)/SR
 C={}
 def L(p):
     if p not in C:C[p]=rapat(lib(p)) if '/' in p else rapat(D[p]);C[p]=C[p]/np.abs(C[p]).max()
@@ -26,6 +26,7 @@ def nadaS(f0,f1,d,h=(1,.5,.3)):t=tt(int(d*SR));f=f0*(f1/f0)**(t/d);p=2*np.pi*np.
 class M:
     def __init__(q):q.y=np.zeros((N,2));q.b=np.zeros((N,2))
     def __call__(q,y,t,g,gm=.25,mx=None):
+        if len(y)==0:return
         y=y/ (np.abs(y).max()+1e-9)*g;i=int(t*SR)
         if i<0:y=y[-i:];i=0
         y=y[:max(0,N-i)];q.y[i:i+len(y)]+=y;q.b[i:i+len(y)]+=y*gm
@@ -44,6 +45,20 @@ def dentum(m,e,w=1.,puing=1.):
     m(jenuh(sub(105,25,2.8,.85),2.2),t,.95*w,.05);m(sub(210,48,.5,.09),t,.7*w,.2)
     m(nada(pot(L('petir/petir_gemuruh.ogg'),4.5,0,.05,2.),.72),t+.12,.40*w,.5)
     if puing:m(nada(pot(L('puing_runtuh/puing_jatuh.ogg'),3),.72),t+.22,.42*puing,.35);m(nada(L('puing_runtuh/batu_jatuh.ogg'),.6),t+.7,.36*puing,.4);m(nada(L('puing_runtuh/runtuh_tunda.ogg'),.8),t+1.0,.24*puing,.4)
+def hancur(m,e):                      # semuanya runtuh: kaca layar, gerbang, lantai, bulan, ledakan susulan, lalu waktu diputar balik
+    t=AD+e;k1,k2=L('kaca_pecah/kaca_pecah_1.ogg'),L('kaca_pecah/kaca_pecah_2.ogg')
+    m(nada(k1,.72),t+.02,.62,.5);m(geser(nada(k2,1.05),-.8,-.4),t+.07,.34,.5);m(geser(nada(k2,.55),.8,.3),t+.12,.36,.6)
+    pj=L('puing_runtuh/puing_jatuh.ogg')
+    for i,(d,n,g,p) in enumerate(((.30,.62,.62,-.6),(.62,.5,.60,.6),(1.0,.8,.42,-.2),(1.5,.42,.55,.3),(2.2,.66,.34,-.5))):a=nada(pot(pj,2.8),n);m(geser(a,p,-p*.4),t+d,g,.35)
+    for d,n,g,p in((.94,.8,.62,-.7),(1.30,.7,.66,.7),(1.67,.45,.80,0)):   # tiga ledakan susulan
+        m(jenuh(geser(nada(pot(L('ledakan/ledakan_1.ogg'),2.6),n),p,p),2.2),t+d,g,.5);m(jenuh(sub(120*n,26,1.6,.5),2),t+d,g*.95,.1);m(nada(pot(L('petir/petir_gemuruh.ogg'),2.4),n),t+d+.05,g*.5,.5)
+    m(nada(k2,.3),t+.85,.42,.9);m(jenuh(sub(70,22,3.4,1.3),2),t+.85,.7,.3)          # bulan pecah
+    m(amp(jenuh(ulang(L('puing_runtuh/batu_jatuh.ogg'),3.4),1.6),[(0,.9),(1.5,.7),(3.4,0)]),t+.4,.34,.3)
+    m(amp(ulang(L('api_besar/kobaran_api.ogg'),3.4),[(0,0),(.6,1),(3,.8),(3.4,0)]),t+.6,.36,.2);m(amp(jenuh(nadaS(38,30,3.2,(1,.6,.4)),2.2),[(0,0),(.3,1),(2.8,.7),(3.2,0)]),t+.4,.42,.1)
+    b=t+4.05                                                                      # diputar balik
+    for y,g in((nada(pot(pj,1.5),.9)[::-1],.62),(nada(pot(L('ledakan/ledakan_1.ogg'),1.3),.9)[::-1],.60),(amp(sapu(1.15,300,5200,1.3),[(0,.05),(1.1,1),(1.15,0)]),.36)):m(y[-int(1.15*SR):],b+1.15-min(len(y),int(1.15*SR))/SR,g,.25)
+    m(jenuh(sub(130,42,.7,.18),1.8),b+1.15,.75,.5);m(nada(pot(L('lonceng/lonceng_pukul.ogg'),1.8),.75),b+1.15,.22,.9)
+IMP=[1.25,.36,.40,1.52,2.47,.98,1.60,1.74,2.22,2.57,1.72,.82]
 def halilintar(m,e,g=.5,k=0):m(pot(L(['petir/petir_dekat.ogg','petir/petir_tepuk.ogg'][k%2]),2.2),AD+e,g,.35)
 G=None
 def geraman():
@@ -108,10 +123,10 @@ def j11(m): # tinju raksasa
 if __name__=='__main__':
     P=[int(a) for a in sys.argv[1:]] or range(12)
     for k in P:
-        m=M();naik(m);judul(m);globals()['j%d'%k](m)
+        m=M();naik(m);judul(m);globals()['j%d'%k](m);hancur(m,IMP[k])
         ir=ruang(np.eye(1,2,0)*0+np.concatenate([np.ones((1,2)),np.zeros((10,2))]),1.,3.4,5200)
         from scipy.signal import fftconvolve
         n=int(3.4*SR);q=r.standard_normal((n,2))*np.exp(-np.arange(n)/SR/.75)[:,None];q=s.sar(q,5200,'low');q=s.sar(q,150,'high');q/=np.sqrt((q**2).sum(0));b=np.stack([fftconvolve(m.b[:,c],q[:,c])[:N] for c in(0,1)],1)
-        y=s.sar(m.y+b*.8,26,'high');y=np.tanh(y*.95)/np.tanh(.95*1.6);y=y/np.abs(y).max()*.9;A=int(AD*SR);y*=min(1,10**(-13.5/20)/np.sqrt((y[A:A+3*SR]**2).mean()));y[-int(1.2*SR):]*=np.linspace(1,0,int(1.2*SR))[:,None]
+        y=s.sar(m.y+b*.8,26,'high');y=np.tanh(y*.95)/np.tanh(.95*1.6);y=y/np.abs(y).max()*.9;A=int(AD*SR);y*=min(1.6,10**(-13/20)/np.sqrt((y[A:A+4*SR]**2).mean()));y=np.tanh(y*1.05);Z=int((AD+IMP[k]+6.4)*SR);y=y[:Z];y[-int(.9*SR):]*=np.linspace(1,0,int(.9*SR))[:,None]
         subprocess.run(['ffmpeg','-y','-v','error','-f','f32le','-ar',str(SR),'-ac','2','-i','-','-af','acompressor=threshold=-16dB:ratio=2.5:attack=12:release=180,alimiter=limit=.93','-b:a','160k','../overlay/sfx/jurus%d.mp3'%(k+1)],input=y.astype('f4').tobytes(),check=True)
         A=int(AD*SR);R=lambda a:20*np.log10(np.sqrt((a**2).mean())+1e-9);print(k,'naik %.1f sela %.1f isi %.1f'%(R(y[:A-3000]),R(y[A-1700:A-200]),R(y[A:A+3*SR])))
