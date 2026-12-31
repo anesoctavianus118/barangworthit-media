@@ -53,23 +53,23 @@ html,body{background:#07060a}#vg{background:radial-gradient(130% 80% at 50% 42%,
 #s.jr #altar,#s.jr #kitab,#s.jr #ajak,#s.jr #fase,#s.jr #top,#s.jr #baru,#s.jr #kartu,#s.jr #soal,#s.jr #judul,#s.jr #ucap,#s.jr #orang{opacity:0!important}#orang,#ajak,#fase{transition:opacity .2s}
 
 #hub{top:148px}#orang{z-index:3}#kartu{background:linear-gradient(180deg,#1c1512,#090708)}
-/* tata letak: tiap kotak punya tempat sendiri, tidak ada yang saling menutupi */
-#cara{position:absolute;left:150px;width:780px;top:186px;font-size:26px;line-height:30px;letter-spacing:3px;color:#ffd58a;text-align:center;z-index:8;paint-order:stroke fill;-webkit-text-stroke:6px #080404;transition:opacity .2s}
-#ajak{top:220px;height:108px;display:grid;grid-template-columns:1fr 1fr;gap:6px}#ajak b,#ajak b.on{font-size:27px;line-height:47px;letter-spacing:0;color:#efe4cc;white-space:nowrap}#ajak u{text-decoration:none;color:#ffc95a;font-size:31px;letter-spacing:1px;margin-right:4px}
-#fase{top:336px;height:46px}#fase b{font-size:29px;line-height:44px}
-#altar,#kitab{top:392px;height:342px;padding:8px 12px;background:linear-gradient(180deg,rgba(20,14,12,.90),rgba(8,6,7,.86))}.pn h1{font-size:27px;line-height:32px;letter-spacing:1px;text-align:center;white-space:nowrap}
-#altar .bt{height:38px;margin:4px 0 0;background:#17110e;overflow:hidden}#altar .bt i{background:linear-gradient(180deg,var(--w),#6b3410);opacity:.85}#altar .bt b{inset:0 auto 0 9px;text-align:left;font-size:26px;line-height:33px;letter-spacing:-.2px;-webkit-text-stroke:5px #080404;paint-order:stroke fill;text-shadow:none;white-space:nowrap}#altar .bt span{position:absolute;right:8px;top:0;font-size:22px;letter-spacing:-.5px;line-height:33px;color:#ffe9b8;-webkit-text-stroke:5px #080404;paint-order:stroke fill;white-space:nowrap}
+/* tata letak ringkas: semua kotak hanya di pita atas (190-430), arena di bawahnya bebas */
+#cara{position:absolute;left:150px;width:780px;top:190px;height:46px;font-size:31px;line-height:44px;color:#efe4cc;text-align:center;z-index:8;white-space:nowrap;background:rgba(10,7,7,.62);border-bottom:2px solid #7d6030;transition:opacity .2s}#cara u{text-decoration:none;color:#ffc95a;letter-spacing:1px}
+#ajak{display:none}#fase{top:240px;height:32px}#fase i,#fase s{border-width:2px}#fase s{top:4px;bottom:4px}#fase b{font-size:23px;line-height:30px}
+#altar,#kitab{top:276px;height:150px;padding:4px 10px;background:rgba(10,7,7,.62);border-width:2px}.pn h1{font-size:23px;line-height:27px;letter-spacing:1px;text-align:center;white-space:nowrap}
+#altar .bt{height:34px;margin:4px 0 0;background:rgba(20,14,12,.8);overflow:hidden}#altar .bt i{background:linear-gradient(180deg,var(--w),#6b3410);opacity:.85}#altar .bt b{inset:0 auto 0 8px;text-align:left;font-size:25px;line-height:29px;letter-spacing:-.2px;-webkit-text-stroke:5px #080404;paint-order:stroke fill;text-shadow:none;white-space:nowrap}#altar .bt span{position:absolute;right:7px;top:0;font-size:22px;letter-spacing:-.5px;line-height:30px;color:#ffe9b8;-webkit-text-stroke:5px #080404;paint-order:stroke fill;white-space:nowrap}
 #altar .bt.dkt{border-color:#ffd25e;animation:dkt .8s infinite alternate}@keyframes dkt{to{box-shadow:0 0 18px #ffb52e}}
-#altar p{margin-top:5px;font-size:27px;line-height:32px;text-align:center;color:#ffd58a}#kitab div{height:254px;margin-top:2px}#kitab p{font-size:29px;line-height:50px;letter-spacing:-.4px}#kitab div p+p{border-top:1px solid rgba(125,96,48,.35)}#kitab p.kk{line-height:36px;justify-content:center;color:#cbbd9c;font-size:25px;border-top:1px solid #6f5527;margin-top:3px}
-#kartu,#soal{top:746px}#s.bos #altar,#s.bos #kitab{opacity:0}
+#kitab p{font-size:28px;line-height:38px;letter-spacing:-.4px}
+#kartu{top:438px;height:104px;padding:4px 16px 4px 6px;gap:10px}#kg{width:92px;height:92px}#kg:before{transform:scale(.535);transform-origin:0 0}#kj{font-size:20px;line-height:22px}#kn{font-size:35px;line-height:38px}#ko{font-size:25px;line-height:30px}#kp,#kb{display:none}
+#soal{top:438px;padding:6px 14px 10px}#soal h2{font-size:22px;line-height:25px}#soal h3{font-size:31px;line-height:35px;margin:0 0 6px}#soal p{height:48px;font-size:28px;line-height:43px}
 #s.jr #cara{opacity:0!important}
 </style></head><body><div id="s"><canvas id="gl"></canvas><div id="vg"></div><div id="orang"></div>
 <div id="cara">CARA MAIN · TULIS DI KOMENTAR</div><div id="ajak"><b><u>JURUS</u> keluarkan kekuatan</b><b><u>SERANG</u> pukul bosnya</b><b><u>MISTERI</u> dengar cerita</b><b><u>TANYA</u> apa saja, dijawab</b></div>
 <div id="fase"><i></i><s></s><b></b></div>
 <div id="top" class="pp" style="display:none"><h1>TOP MINGGU INI</h1><div></div></div><div id="baru" class="pp" style="display:none"><h1>TEMUAN TERBARU</h1><div></div></div>
-<div id="klip"></div><div id="altar" class="pn"><h1>TAP TAP → JURUS</h1><div class="bt"><i></i><b></b><span></span></div><div class="bt"><i></i><b></b><span></span></div><div class="bt"><i></i><b></b><span></span></div><div class="bt"><i></i><b></b><span></span></div><div class="bt"><i></i><b></b><span></span></div><div class="bt"><i></i><b></b><span></span></div><p></p></div><div id="kitab" class="pn"><h1>GIFT → JURUS LANGSUNG</h1><div></div><p class="kk">Gift 18+, tidak wajib</p></div>
+<div id="klip"></div><div id="altar" class="pn"><h1>TAP TAP → JURUS</h1><div class="bt"><i></i><b></b><span></span></div><div class="bt"><i></i><b></b><span></span></div><div class="bt"><i></i><b></b><span></span></div></div><div id="kitab" class="pn"><h1>GIFT 18+ · TIDAK WAJIB</h1><div></div></div>
 <div id="kartu" class="off"><div id="kg"></div><div><div id="kj"></div><div id="kn"></div><div id="ko"></div><div id="kp"></div> <div id="kb"></div></div></div>
 <div id="soal" class="off"><h2></h2><h3></h3><div><p><u></u><span></span></p><p><u></u><span></span></p></div></div>
 <div id="judul"><b></b><i></i></div><div id="ucap"></div></div>
-<script src="config.js?v=74"></script><script src="suara.js?v=74" onerror="0"></script><script src="benda.js?v=74"></script><script src="benda_tambah.js?v=74"></script><script src="bunyi.js?v=74"></script><script src="jawab.js?v=74"></script><script type="module" src="main5.js?v=74"></script>
+<script src="config.js?v=75"></script><script src="suara.js?v=75" onerror="0"></script><script src="benda.js?v=75"></script><script src="benda_tambah.js?v=75"></script><script src="bunyi.js?v=75"></script><script src="jawab.js?v=75"></script><script type="module" src="main5.js?v=75"></script>
 </body></html>
