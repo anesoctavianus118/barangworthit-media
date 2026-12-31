@@ -1,6 +1,6 @@
 // LIVE raid malam: penonton jadi pemburu, melawan bos bersama. Data pemain (poin, alat, koleksi) sama dengan versi lama.
-import {dewa} from './dewa.js?v=60';import {sayap} from './sayap.js?v=60';import {biasa,BIASA} from './biasa.js?v=60';
-import {bahan,dunia,pemain,tinggi,util} from './arena2.js?v=60';import {klip} from './klip.js?v=60';import {jurus,JURUS} from './jurus.js?v=60';import {efek} from './efek2.js?v=60';import {bos,NAMA,WB} from './bos2.js?v=60';
+import {dewa} from './dewa.js?v=61';import {sayap} from './sayap.js?v=61';import {biasa,BIASA} from './biasa.js?v=61';
+import {bahan,dunia,pemain,tinggi,util} from './arena2.js?v=61';import {klip} from './klip.js?v=61';import {jurus,JURUS} from './jurus.js?v=61';import {efek} from './efek2.js?v=61';import {bos,NAMA,WB} from './bos2.js?v=61';
 const C=window.CFG,$=i=>document.getElementById(i),q=new URLSearchParams(location.search),TES=q.has('tes'),{rnd,cl,lerp,ez,TAU}=util,pick=a=>a[Math.random()*a.length|0];
 const fit=()=>{const k=Math.min(innerWidth/1080,innerHeight/1920),x=Math.max(1,innerWidth/(1080*k));$('s').style.transform=`scale(${k*x},${k})`};fit();addEventListener('resize',fit);
 let T=0;
@@ -50,7 +50,7 @@ const BS=bos(D);const MAX=16,O=[],lap=$('orang'),hash=s=>{let h=7;for(const c of
 const POLA=[[1,[1],.98,8.6,2.5,1.95,[.5]],[2,[2],.94,8.7,2.5,1.95,[.5]],[3,[2,1],.90,8.8,2.8,1.9,[.9,-.9]],[5,[2,3],.82,8.9,3.2,1.8,[1.0,-1.1]],[8,[3,2,3],.72,9.0,3.7,1.65,[1.3,-.3,-1.9]],[11,[3,4,4],.66,9.1,4.0,1.55,[1.5,-.2,-1.9]],[16,[3,4,5,4],.60,9.2,4.3,1.45,[1.7,.4,-.9,-2.2]]];
 let pola=POLA[0],TP=[];function atur(){const n=Math.max(1,O.filter(o=>o.st!=='pulang').length),p=POLA.find(p=>n<=p[0])||POLA[6];if(p===pola&&TP.length)return;pola=p;TP=[];const B=p[1],zs=p[6];B.forEach((m,b)=>{const z=zs[b],h=(p[3]+1.1-z)*.121-(m>1?.10:0);for(let i=0;i<m;i++)TP.push([m===1?(b?0:-.12):lerp(-h,h,m===2?(i?.80:.20):i/(m-1))+(b&1?.06:-.06),z+(i%2?.16:0)])});
  const L=O.filter(o=>o.st!=='pulang').sort((a,b)=>b.akt-a.akt);const bebas=TP.map((_,i)=>i);for(const o of L){let b=-1,d=1e9;for(const i of bebas){const e=Math.hypot(TP[i][0]-o.x,(TP[i][1]-o.z)*.8);if(e<d){d=e;b=i}}o.tp=b;bebas.splice(bebas.indexOf(b),1);if(o.st==='diam')ke(o,b)}}
-const ke=(o,i)=>{o.tp=i;o.gx=TP[i][0];o.gz=TP[i][1];o.st='jalan';o.t=0};
+const ke=(o,i)=>{if(!TP[i])i=Math.abs(i|0)%TP.length;o.tp=i;o.gx=TP[i][0];o.gz=TP[i][1];o.st='jalan';o.t=0};
 function buat(id,who,contoh){if(O.filter(o=>o.st!=='pulang').length>=MAX){const l=O.filter(o=>o.st!=='pulang'&&o.id!==id).sort((a,b)=>a.akt-b.akt)[0];pulang(l)}
  const jm=[0,1,2,3,4,5].map(k=>O.filter(o=>o.v===k).length),m=Math.min(...jm),z=[0,1,2,3,4,5].filter(k=>jm[k]===m),v=z[hash(id)%z.length],P=pemain(v),e=document.createElement('div');e.className='nm'+(contoh?' ct':'');e.append(document.createElement('b'),document.createElement('i'),document.createElement('q'));e.children[0].textContent=huruf(who);lap.append(e);
  const s=Math.random()<.5?-1:1,o={id,who,contoh,v,P,e,x:s*3.4,z:.9,ry:0,st:'jalan',t:0,f:rnd(0,6),akt:T,al:0,lv:0,jr:contoh?0:juaraKe(id),hd:0,sk:0,sisi:1,kc:.01,baruT:T};O.push(o);D.S.add(P.r);if(!contoh){hadirHari(id,who)}segar(o);atur();
