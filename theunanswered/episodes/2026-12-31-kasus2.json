@@ -7,7 +7,7 @@
  "porsi": "sejarah/kasus nyata (status: kisah tak terverifikasi)",
  "format": "BEAT-SYNC 128 bpm: teks 2 baris putih+kuning di ketukan, ganti adegan 8 beat → 4 beat → montase tiap 1 / ½ beat, chip tanggal, kartu KASUS #2 detik 0",
  "durasi_dtk": 46.1,
- "suara": "tanpa VO (bercerita lewat teks, sesuai format beat-sync); musik & SFX",
+ "suara": "VO Neno sinkron per baris + foley lengkap + organ arpeggio (mix_v2.py)",
  "visual": "100% kode: siluet manusia proporsional (rig sendi + IK, mantel/kain bergerak, rim light), 12 adegan (ruang radio, kapal dalam kabut, Selat Malaka, Silver Star + lampu sorot, dek, anjungan kemudi berputar, matahari, asap palka, ledakan, buku register + cap TIDAK DITEMUKAN, penutup), kabut 2 lapis, kilau laut, motion blur ringan, grain, vignette; tanpa pixelate",
  "veo": {
   "klip": 0,
@@ -40,10 +40,10 @@
   ]
  },
  "kredit_audio": "musik 128 bpm sintesis sendiri (kick, snare, hat, bass, pad Dm, riser) + morse & klakson kapal sintesis + sfx_lib: statis_radio, ombak_laut, angin_melolong, kobaran_api, lari_kabur, ledakan_1, api_whoosh, lonceng_pukul",
- "file": "theunanswered/videos/2026-12-31/theunanswered-2026-12-31-kasus2.mp4",
+ "file": "theunanswered/videos/2026-12-31/theunanswered-2026-12-31-kasus2-vo.mp4",
  "build": "theunanswered/praproduksi/2026-12-31-kasus2/build.py",
  "jadwal": "2026-12-31 19:00 WIB, playlist KASUS (menunggu 'oke' pemilik)",
- "status": "MENUNGGU OKE — belum diposting",
+ "status": "DISETUJUI owner 16.43 (\"Oke\") — dijadwalkan tayang 19.00 WIB (TikTok, IG, Threads, YouTube) oleh chat utama",
  "skill": [
   "viral-growth-video-os (router)",
   "intent-locked-video-agent (QA lembar frame)",
