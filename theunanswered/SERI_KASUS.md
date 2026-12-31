@@ -1,3 +1,16 @@
+# DAFTAR TOPIK BARU (31 Des) — pakai urutan ini, abaikan sisa daftar lama yang belum tayang
+Gaya: siluet stick figure, tanpa maskot. Hook ≤1.5 s.
+2. Ourang Medan — kapal Belanda di Selat Malaka 1947, semua awak ditemukan membeku ketakutan. Hook: "Kapal ini mengirim SOS: 'Semua mati. Aku juga.'"
+3. Dyatlov Pass — 9 pendaki keluar dari tenda tanpa sepatu di -30°C (1959). Hook: "Mereka merobek tenda dari DALAM."
+4. Gunung Salak — "segitiga bermuda" Indonesia, puluhan pesawat jatuh. Hook angka.
+5. Legenda Desa Penari (KKN) — kisah viral, diceritakan sebagai budaya, tanpa visual seram eksplisit.
+6. Wow! Signal 1977 — sinyal 72 detik dari luar angkasa, tak pernah terulang.
+7. Lawang Sewu — sejarah gedung 1000 pintu + legenda.
+8. Segitiga Bermuda — fakta vs mitos, angka asli.
+9. Tuyul — asal-usul legenda & penjelasan sosialnya.
+10. Pulau Poveglia — pulau terlarang di Italia.
+11. Sinyal "Bloop" 1997 — suara terkeras dari dasar laut.
+
 # SERI "KASUS #" — mulai 30 Des 2026 (pemilik setuju arah pertumbuhan)
 
 Format tetap (±30 dtk, gaya komik dark fantasy 2.5D + pixel, dianimasikan dengan kode, TANPA perkenalan):
