@@ -1,3 +1,9 @@
+# ⛔ 31 Des 16.12 — KASUS #2 versi "gambar diam + musik" DITOLAK owner
+- WAJIB: setiap adegan BERGERAK sungguhan (siluet manusia berjalan, menoleh, memanjat, menekan kunci morse, kain/api/asap bergerak). Ken Burns di atas gambar diam TIDAK BOLEH lagi jadi isi utama.
+- Caranya: gambar siluet dari Flow (Nano Banana) → dianimasikan dengan Veo (image-to-video, start frame) untuk SETIAP adegan; 6–8 klip/video. Kode hanya untuk teks, transisi, efek tambahan.
+- MUSIK harus catchy: pakai skill modern-music-creator — dark phonk/trap 125–130 bpm dengan motif hook (cowbell/bell gelap atau pluck minor yang diulang), 808 slide, drum punchy, drop di klimaks. Beat polos tanpa hook DITOLAK.
+- Kalau kredit Flow/Veo tidak cukup untuk 6–8 klip per video: lapor ke owner dulu, jangan kirim versi gambar diam.
+
 # ✅ Dikonfirmasi @asalpahlawan "Jenderal Sudirman" (±163K like): hook PERTANYAAN, teks 2 warna putih+KUNING, chip tanggal di atas, ganti adegan tiap kalimat, karakter selalu bergerak sedikit. Musik: skill modern-music-creator (beat original).
 # ⚠️ FORMAT "BEAT-SYNC" (31 Des 11.09) — acuan @kenapaya Lawang Sewu (8.3K like), acuan/acuan_kenapaya_lawangsewu.jpg
 Dipakai untuk SEMUA KASUS mulai sekarang, dengan gaya siluet manusia kita.
