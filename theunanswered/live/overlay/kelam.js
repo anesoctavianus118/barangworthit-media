@@ -1,6 +1,6 @@
 // Tampilan kelam: bahan batu/logam/kulit nyata (derau prosedural), api & asap shader, bloom + gradasi film.
 import * as T from './pustaka/three.module.js';
-export const LUK=/[?&]gaya=asli/.test(location.search)?'0.':'1.';
+export const LUK=/[?&]gaya=lukis/.test(location.search)?'1.':'0.';
 const DERAU='float hs(vec3 p){p=fract(p*.3183099+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}float ns(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(mix(mix(hs(i),hs(i+vec3(1,0,0)),f.x),mix(hs(i+vec3(0,1,0)),hs(i+vec3(1,1,0)),f.x),f.y),mix(mix(hs(i+vec3(0,0,1)),hs(i+vec3(1,0,1)),f.x),mix(hs(i+vec3(0,1,1)),hs(i+vec3(1,1,1)),f.x),f.y),f.z);}';
 // warna: "!" menyala (+2), "*" logam (+4). opsi: skala derau, kasar, benjol, tepi, lahar (warna), kuat
 export function nyata(m,{sk=9,bj=.03,tepi=.5,wt='#6f9cff',lahar=null,lk=0,kotor=.55,ruwet=0,uf=1.1}={}){const U={rk:{value:tepi},rw:{value:new T.Color(wt)},sk:{value:sk},bj:{value:bj},lw:{value:new T.Color(lahar||'#000')},lk:{value:lk},kt:{value:kotor},wk:{value:0},rt:{value:ruwet},uf:{value:uf}};m.userData.U=U;m.onBeforeCompile=s=>{Object.assign(s.uniforms,U);s.vertexShader='varying vec3 vO;uniform float rt,uf;\n'+DERAU+'\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvO=position;if(rt>0.){vec3 q=position*uf;transformed+=(vec3(ns(q),ns(q+17.3),ns(q+41.7))-.5)*rt+(vec3(ns(q*3.1),ns(q*3.1+7.3),ns(q*3.1+21.7))-.5)*rt*.35;}\n#ifdef USE_INSTANCING\nvO+=vec3(instanceMatrix[3][0],instanceMatrix[3][1],instanceMatrix[3][2]);\n#endif');

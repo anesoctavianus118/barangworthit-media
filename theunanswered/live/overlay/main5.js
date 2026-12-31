@@ -1,5 +1,5 @@
 // LIVE raid malam: penonton jadi pemburu, melawan bos bersama. Data pemain (poin, alat, koleksi) sama dengan versi lama.
-import {bahan,dunia,pemain,tinggi,util} from './arena2.js?v=56';import {klip} from './klip.js?v=56';import {jurus,JURUS} from './jurus.js?v=56';import {efek} from './efek2.js?v=56';import {bos,NAMA,WB} from './bos2.js?v=56';
+import {bahan,dunia,pemain,tinggi,util} from './arena2.js?v=57';import {klip} from './klip.js?v=57';import {jurus,JURUS} from './jurus.js?v=57';import {efek} from './efek2.js?v=57';import {bos,NAMA,WB} from './bos2.js?v=57';
 const C=window.CFG,$=i=>document.getElementById(i),q=new URLSearchParams(location.search),TES=q.has('tes'),{rnd,cl,lerp,ez,TAU}=util,pick=a=>a[Math.random()*a.length|0];
 const fit=()=>{const k=Math.min(innerWidth/1080,innerHeight/1920),x=Math.max(1,innerWidth/(1080*k));$('s').style.transform=`scale(${k*x},${k})`};fit();addEventListener('resize',fit);
 let T=0;
@@ -176,7 +176,7 @@ let ok=false,wsK=0;function sambung(){let w;const u=()=>setTimeout(sambung,3000)
 /* ---- kekuatan super: tiap penonton punya satu, tampil sinematik ---- */
 const JX=o=>o.contoh?(o.jx||0):hash('j'+o.id)%JURUS.length;
 const JR=jurus(D,{suara:v=>sx('jurus',1,{i:v,jd:0,tetap:1}),petir:(...a)=>FX.petir(...a),kena:(o,v)=>{for(const z of O)if(z!==o&&z.st!=='pulang'&&z.st!=='ulti')z.hop=.6+rnd(0,.15);if(BS.st==='lawan'){const d=Math.round((60+o.al*30+o.lv*20)*rnd(.9,1.3));FS.hp-=d;o.dm=(o.dm||0)+d;BS.kena(1.6);angka(d,JURUS[v].w,1.9)}}});
-JR_=()=>!!(JR.ada||bI);const KV=klip($('klip'),!TES||/klip/.test(location.search));let hv=null;const JQ=[];let jT=6,jD=10,jN=0,jM=-99;const nyataJ=()=>O.some(o=>!o.contoh&&o.st!=='pulang');
+JR_=()=>!!(JR.ada||bI);const KV=klip($('klip'),/[?&]klip/.test(location.search));let hv=null;const JQ=[];let jT=6,jD=10,jN=0,jM=-99;const nyataJ=()=>O.some(o=>!o.contoh&&o.st!=='pulang');
 function antreJ(o,maksa){if(!o||o.contoh||JQ.some(x=>x.o===o)||(JR.ada&&JR.ada.o===o))return false;if(!maksa&&JQ.length>=4)return false;if(maksa&&T-(o.jT??-99)<40){o.lb_='jurus terisi '+Math.ceil(40-(T-o.jT))+' dtk';setTimeout(()=>{if(String(o.lb_).startsWith('jurus'))o.lb_=null},2500);return false}if(JQ.length>=6)return false;if(!maksa){if(JS.has(o.id))return false;JS.add(o.id)}(maksa?JQ.splice(JQ.filter(x=>!x.baru).length,0,{o}):JQ.push({o,baru:1}));return true}
 const JS=new Set,JD_=[6,4,8,0,10,3,7,5,9,2,11,1];let jB=0;
 /* hadiah memunculkan jurus tertentu yang SUDAH diumumkan (tidak ada undian, tidak ada poin). JURUS lewat komentar tetap gratis. */
