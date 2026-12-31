@@ -1,6 +1,6 @@
 // ENAM SAYAP: enam sayap unsur, terjun, enam negeri, roda raksasa, angin penyapu.
-import {T,util,alatBentuk,bahan} from './arena2.js?v=72';
-import {UNSUR,DERAU,buluG,ka,ss,pose} from './dewa.js?v=72';
+import {T,util,alatBentuk,bahan} from './arena2.js?v=73';
+import {UNSUR,DERAU,buluG,ka,ss,pose} from './dewa.js?v=73';
 const{rnd,cl,lerp,ez,TAU}=util,{gabung,rb,ku}=alatBentuk,P=Math.PI,{abs,sin,cos,min,max,exp,hypot,pow}=Math;
 const C6=['#e8b050','#2a90ff','#a8e8ff','#ff7a18','#8ad848','#8a48ff'];   // pasir air es api daun batu
 const TG=[4.15,4.95];

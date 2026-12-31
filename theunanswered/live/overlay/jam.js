@@ -1,6 +1,6 @@
 // JAM SEMESTA: badai dihentikan di tengah sambaran, jam emas raksasa terbuka di langit, lengan yang berputar membawa dunia mundur melewati zaman.
-import {T,util,alatBentuk,bahan} from './arena2.js?v=72';
-import {DERAU,buluG,ka,ss,pose} from './dewa.js?v=72';
+import {T,util,alatBentuk,bahan} from './arena2.js?v=73';
+import {DERAU,buluG,ka,ss,pose} from './dewa.js?v=73';
 const{rnd,cl,lerp,ez,TAU}=util,{gabung,rb,ku,tr}=alatBentuk,P=Math.PI,{abs,sin,cos,min,max,exp,hypot,pow}=Math;
 const CJ=[0,31,-46],RJ=19;
 export const jam=api=>{const{G,cam,KU,dunia,hemi,sun,tepi,dada}=api,v=x=>({value:x});
