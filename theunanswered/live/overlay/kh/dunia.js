@@ -1,5 +1,5 @@
 // Panggung: ALTAR (balai Sang Penjaga), GELAP (siluet berputar), ALAM tiap unsur, ARENA angkasa. Plus kamera, cahaya, dan pascaolah.
-import{T,Tulang,BAHAN,RIM,cl,lerp,ss,rnd,hash}from'./bentuk.js?v=85';import{UNSUR}from'./khodam.js?v=85';
+import{T,Tulang,BAHAN,RIM,cl,lerp,ss,rnd,hash}from'./bentuk.js?v=86';import{UNSUR}from'./khodam.js?v=86';
 const S=Math.sin,C=Math.cos,PI=Math.PI;
 const FS='varying vec2 u;void main(){u=uv;gl_Position=vec4(position.xy,0.,1.);}';
 const BISING=`float h1(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}float n2(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h1(i),h1(i+vec2(1.,0.)),f.x),mix(h1(i+vec2(0.,1.)),h1(i+vec2(1.,1.)),f.x),f.y);}float fb(vec2 p){return n2(p)*.55+n2(p*2.1+3.)*.28+n2(p*4.3+9.)*.17;}`;
