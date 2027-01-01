@@ -195,6 +195,44 @@ def bam(k):   # BAM kekuatan bangun: lima tingkat
 for k in range(5):S['bam%d'%k]=(lambda k=k:bam(k))
 @S_
 def _ultimate():m=M(3.4);m(bum(3.2,210,27,4),.12,1);m(swip(.5,200,8000,.9,3),0,.6);m(K.terompet(46.2,2.8),.12,.75);m(rek('petir2',.9),.12,.5);m(K.koor((185,277,370),2.4,.1,1.),.14,.4);simpan('ultimate',m,.28,1.8,bit='160k')
+@S_
+def _bamA():
+    d=3.6;m=M(d);m(bum(d,172,30,3.5),0,1.1);m(swip(.5,7000,260,.05),0,.5);m(rek('hantam',.9),0,.5);m(raungan(1.6,62),.10,.45);m(rek('auman1',1.05)[:int(2.4*SR)],.12,.5)
+    for j,f in enumerate((220,277.2,329.6,440)):m(lebar(f,2.6)*lengkung(2.6,.01,.4,.5)[:,None],.02,.22);m(lonceng(f*2,1.8),.05+j*.05,.2)
+    m(K.terompet(55,2.8),.02,.6);m(bum(2.6,190,28),.42,.7);simpan('bamA',m,.3,1.75,.97,'160k',rt=.62)
+@S_
+def _laserisi():m=M(1.25);d=1.2;u=np.linspace(0,1,int(d*SR));m(np.sin(2*np.pi*np.cumsum(90+1500*u**2.4)/SR)*u**1.4*(1+.5*np.sin(2*np.pi*(12+40*u)*u)),0,.5);m(swip(d,300,9000,.97,3),0,.8);m(lebar(55,d)*(u**1.5)[:,None],0,.6);simpan('laserisi',m,.12,1.5,keluar=.02)
+@S_
+def _laser():
+    d=2.3;m=M(d+.3);t=tt(d);e=amp(d,(0,1),(1.7,.9),(d,0));x=sum(np.sign(np.sin(2*np.pi*f*t+3*np.sin(2*np.pi*17*t+i))) for i,f in enumerate((73,110,146.5,220.7)));m(lp(np.stack([x,np.roll(x,90)],1),2600)*e,0,.55);m(bp(N(d),900,7000)*e,0,.55);m(lp(N(d),170,3)*e,0,1);m(bum(1.8,210,30),0,1);m(hp(N(.3),2500)*np.exp(-tt(.3)/.05)[:,None],0,.7);simpan('laser',m,.25,1.8,bit='160k')
+@S_
+def _gong():m=M(4.2);m(lonceng(82,4.1,(1,1.48,1.92,2.55,3.4),(1,.9,.8,.6,.4),(1,.7,.6,.5,.35)),0,1);m(hp(lp(N(3.),5200),700)*(np.clip(tt(3.)/.25,0,1)*np.exp(-tt(3.)/.9))[:,None],0,.35);m(bum(2.,130,32),0,.8);simpan('gong',m,.4,1.5,bit='160k',rt=.8)
+@S_
+def _kerumun():
+    d=2.8;m=M(d+.2);t=tt(d)
+    for i in range(12):p=R.uniform(170,310);m(np.sign(np.sin(2*np.pi*np.cumsum(p*(1+.06*np.sin(2*np.pi*R.uniform(2,7)*t+i)))/SR))*(1+.5*np.sin(2*np.pi*R.uniform(1,4)*t))*np.sin(np.pi*t/d)**.5,0,.16,R.uniform(-.9,.9))
+    m.y=bp(m.y,260,3800);m(bum(1.2,110,40),1.3,.6);simpan('kerumun',m,.15,1.5)
+@S_
+def _gerinda():
+    d=2.2;m=M(d+.2);t=tt(d);e=amp(d,(0,0),(.35,1),(1.7,1),(d,0));p=70+150*np.clip(t/.6,0,1);x=np.sign(np.sin(2*np.pi*np.cumsum(p)/SR));m(bp(np.stack([x,np.roll(x,60)],1),200,3000)*e,0,.6);m(bp(N(d),2600,9000)*e*(1+.6*np.sin(2*np.pi*31*t))[:,None],0,.5)
+    for i in range(6):m(rek('logam%d'%(1+i%3),1.2),.5+i*.22,.35,(-1)**i*.6)
+    simpan('gerinda',m,.15,1.7)
+@S_
+def _rantai():
+    m=M(2.)
+    for i in range(24):m(rek('logam%d'%(1+i%3),R.uniform(.9,1.7)),i*.045+R.random()*.03,.3+.4*R.random(),R.uniform(-.8,.8))
+    m(bum(1.3,150,40),.72,.9);m(rek('dentang',.9),.72,.6);simpan('rantai',m,.25,1.6)
+@S_
+def _bosdatang():
+    m=M(6.4)
+    for t in(0,1.25,2.5):m(bum(2.2,130,28),t,.95);m(rek('runtuh',.8)[:int(1.3*SR)],t,.4)
+    for i in range(3):m(K.terompet(41.2,1.5),.2+i*1.25,.7);m(K.terompet(61.7,1.4),.21+i*1.25,.4)
+    m(rek('auman1',.6),3.5,1);m(raungan(2.6,40),3.5,.5);m(K.koor((82.4,123.5,164.8,196),5.6,1.,1.6),.3,.45);simpan('bosdatang',m,.32,1.9,bit='160k',rt=.7)
+@S_
+def _naiklevel():
+    m=M(2.4)
+    for i,f in enumerate((392,523.3,659.3,784,1046.5)):m(lonceng(f,1.6),i*.085,.5,(-1)**i*.35);m(lebar(f/2,.5)*lengkung(.5,.01,.1,.25)[:,None],i*.085,.25)
+    m(K.koor((523.3,659.3,784),1.7,.05,.9),.42,.4);m(bum(1.3,150,45),.42,.6);simpan('naiklevel',m,.3,1.2,.9)
 if __name__=='__main__':
     from multiprocessing import Pool
     P=sys.argv[1] if len(sys.argv)>1 else '.'

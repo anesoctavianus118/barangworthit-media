@@ -16,8 +16,8 @@ for g,a in J['N'].items():
         t=re.sub(r'^\{n\},? *','',s);t=t[0].upper()+t[1:] if '{n}' not in t else t
         if '{n}' in t:t=t.replace(' {n}','').replace('untuk!','telah tiba!').replace('Hidup!','Hidup raja baru!')
         L.append((g[:2]+':'+s,t,1 if g[:2]=='k_' else 7,.95 if g[:2]=='k_' else .84,'kunang' if g[:2]=='k_' else 'penjaga'))
-for i,s in enumerate(J['TKS']):L.append(('tk:%d'%i,s,6,.60,'langit%d'%i))
-for n,j,t in J['D']:L.append(('kk:'+n,besar(n)+'!',6,.58,'langit%d'%t));L.append(('jr:'+j,besar(j)+'!',6,.64,'langit%d'%min(t,3)))
+for i,s in enumerate(J['TKS']):L.append(('tk:%d'%i,s,6,.60,'langit%d'%[0,1,2,2,3,4][i]))
+for n,j,t in J['D']:L.append(('kk:'+n,besar(n)+'!',6,.58,'langit%d'%[0,1,2,2,3,4][t]));L.append(('jr:'+j,besar(j)+'!',6,.64,'langit%d'%[0,1,2,2,3,3][t]))
 for n in dict.fromkeys(J['nm']):L.append(('nm:'+n.lower(),n+'!',7,.80,'penjaga'))
 def dasar(k,t,sid,sp,lg='id'):
     f=f'{TMP}/{kunci(k+t+str(sid)+str(sp))}.wav'
@@ -47,6 +47,8 @@ def jadi(a):
 if __name__=='__main__':
     from multiprocessing import Pool
     A=L if len(sys.argv)<2 else [x for x in L if re.search(sys.argv[1],x[0])]
+    if os.environ.get('BARU'):old=json.loads(open(O+'ku/suara.js').read().split('=',1)[1].rstrip(';\n'));A=[x for x in A if kunci(x[0]) not in old or x[0].startswith('tk:')]
+    print(len(A),flush=True)
     with Pool(2) as p:r=dict(p.imap_unordered(jadi,A))
     f=O+'ku/suara.js';old={}
     if os.path.exists(f):old=json.loads(open(f).read().split('=',1)[1].rstrip(';\n'))
