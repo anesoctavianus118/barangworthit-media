@@ -1,5 +1,5 @@
 // Efek balok: kubus, gumpalan api, duri, cincin, tiang cahaya, petir, serpihan.
-import{T,cl,lerp,ss,rnd,pilih}from'./bentuk.js?v=81';import{UNSUR}from'./khodam.js?v=81';
+import{T,cl,lerp,ss,rnd,pilih}from'./bentuk.js?v=82';import{UNSUR}from'./khodam.js?v=82';
 const S=Math.sin,C=Math.cos,PI=Math.PI,_m=new T.Matrix4,_q=new T.Quaternion,_e=new T.Euler,_s=new T.Vector3,_p=new T.Vector3,_c=new T.Color,nol=new T.Matrix4().makeScale(0,0,0);
 function kawanan(geo,mat,n,W){const m=new T.InstancedMesh(geo,mat,n);m.frustumCulled=false;m.instanceColor=new T.InstancedBufferAttribute(new Float32Array(n*3),3);for(let i=0;i<n;i++)m.setMatrixAt(i,nol);W.add(m);return{m,A:Array(n).fill(null),i:0}}
 export function Efek(W){const bas=o=>new T.MeshBasicMaterial({fog:false,...o});

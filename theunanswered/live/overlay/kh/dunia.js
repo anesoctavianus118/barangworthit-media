@@ -1,5 +1,5 @@
 // Panggung: ALTAR (balai Sang Penjaga), GELAP (siluet berputar), ALAM tiap unsur, ARENA angkasa. Plus kamera, cahaya, dan pascaolah.
-import{T,Tulang,BAHAN,RIM,cl,lerp,ss,rnd,hash}from'./bentuk.js?v=81';import{UNSUR}from'./khodam.js?v=81';
+import{T,Tulang,BAHAN,RIM,cl,lerp,ss,rnd,hash}from'./bentuk.js?v=82';import{UNSUR}from'./khodam.js?v=82';
 const S=Math.sin,C=Math.cos,PI=Math.PI;
 const FS='varying vec2 u;void main(){u=uv;gl_Position=vec4(position.xy,0.,1.);}';
 const BISING=`float h1(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}float n2(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h1(i),h1(i+vec2(1.,0.)),f.x),mix(h1(i+vec2(0.,1.)),h1(i+vec2(1.,1.)),f.x),f.y);}float fb(vec2 p){return n2(p)*.55+n2(p*2.1+3.)*.28+n2(p*4.3+9.)*.17;}`;
@@ -83,6 +83,6 @@ export function Dunia(cv,kual=1){
  function langkah(dt){Tt+=dt;if(K.b){K.t+=dt;let u=cl(K.t/K.d);u=K.e==='cepat'?1-Math.pow(1-u,4):u*u*(3-2*u);kp.lerpVectors(K.a.p,K.b.p,u);kl.lerpVectors(K.a.l,K.b.l,u);K.fov=lerp(K.a.f,K.b.f,u);if(K.t>=K.d)K.b=null}
   cam.position.copy(kp);const g=K.gc;K.gc*=Math.exp(-dt*5);cam.position.x+=S(Tt*.6)*.07*K.ay+S(Tt*61)*g*.35;cam.position.y+=S(Tt*.83)*.05*K.ay+S(Tt*73)*g*.35;cam.lookAt(kl.x+S(Tt*51)*g*.1,kl.y+C(Tt*57)*g*.1,kl.z);cam.rotateZ(S(Tt*47)*g*.03);cam.fov=K.fov;cam.updateProjectionMatrix();cam.updateMatrixWorld();langit.position.copy(cam.position);LU.t.value=Tt;LU.wk.value+=dt*(K.wk??1);LU.kt.value*=Math.exp(-dt*9);mt.target.position.set(kl.x,0,kl.z);mt.position.set(kl.x+4,8,kl.z+6);
   aL.userData.u.t.value=vL.userData.u.t.value=xL.userData.u.t.value=Tt;VU.t.value+=dt*VU.v.value;if(G.altar.visible){H.lentera.position.y=4.6+S(Tt*.9)*.16;H.lentera.rotation.y=Tt*.25;H.lu.t.value=Tt;H.rg.forEach((m,i)=>m.rotation.set(1.2+S(Tt*.5+i)*.4,Tt*(.4+.2*i),i));const[m,d]=H.lp,M=new T.Matrix4;d.forEach(([x,y,z,f,s],i)=>{M.makeScale(s,s,s);M.setPosition(x+S(Tt*.3+f)*.6,y+S(Tt*.5+f*2)*.5,z);m.setMatrixAt(i,M)});m.instanceMatrix.needsUpdate=true;pt.intensity=9*H.lu.k.value;pt.position.set(0,4.2,-.6)}if(G.arena.visible)XR.forEach(([m,s,y],i)=>{m.rotation.y+=dt*s;if(y!=null)m.position.y=y+S(Tt*.7+i)*.3});
-  Q.fl.value=Math.max(0,Q.fl.value-dt*2.6);Q.rb.value=Math.max(0,Q.rb.value-dt*.55);MC.uniforms.gl.value=Q.gl.value}
- const kilat=(w='#fff',k=1)=>{Q.fw.value.set(w);Q.fl.value=k};
+  Q.fl.value=Math.max(0,Q.fl.value-dt*4.2);Q.rb.value=Math.max(0,Q.rb.value-dt*.55);MC.uniforms.gl.value=Q.gl.value}
+ const kilat=(w='#fff',k=1)=>{Q.fw.value.set(w);Q.fl.value=Math.min(.9,k)};
  return{LU,fog,aturL,sinar,grup,mt,rim,langit,lantaiU,R,W,cam,G,VU,H,Q,KA:K,kam,guncang,kilat,langkah,gambar,pindah,ukuran,alam,get kini(){return kini},vP,vL,hemi,mt,RIM,ALAM,get T(){return Tt},kl,kp}}

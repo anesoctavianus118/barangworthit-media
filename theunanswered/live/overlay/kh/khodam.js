@@ -1,5 +1,5 @@
 // Puluhan khodam balok. Tiap rangka punya gerak sendiri; hiasan unsur (api, es, petir, …) dipasang di atasnya.
-import{T,Tulang,cl,lerp,ss,rnd,hash}from'./bentuk.js?v=81';
+import{T,Tulang,cl,lerp,ss,rnd,hash}from'./bentuk.js?v=82';
 const S=Math.sin,C=Math.cos,PI=Math.PI;
 const gelap=(c,k)=>'#'+new T.Color(c).multiplyScalar(k).getHexString(),campur=(a,b,k)=>'#'+new T.Color(a).lerp(new T.Color(b),k).getHexString();
 function mata(h,x,y,z,s,w='#1a1010',o={}){for(const d of[-1,1]){if(o.samping){h.kotak(d*x,y,z,s*.3,s,s,'#ffffff',{r:s*.12});h.kotak(d*(x+s*.10),y,z+s*.12,s*.25,s*.62,s*.5,w,{r:s*.1,nyala:o.nyala})}else{h.kotak(d*x,y,z,s,s,s*.3,'#ffffff',{r:s*.12});h.kotak(d*(x-s*.08),y-s*.04,z+s*.12,s*.55,s*.62,s*.2,w,{r:s*.08,nyala:o.nyala});h.kotak(d*x+s*.02,y+s*.14,z+s*.24,s*.18,s*.18,s*.06,'#ffffff',{r:.01,nyala:1.6})}if(o.alis!==0)h.kotak(d*x*(o.samping?1.05:1),y+s*.66,z+s*.08,s*(o.samping?.4:1.15),s*.28,s*(o.samping?1.1:.36),o.alis||'#1a1010',{rz:o.samping?0:d*.34,rx:o.samping?.3:0,r:s*.08})}}

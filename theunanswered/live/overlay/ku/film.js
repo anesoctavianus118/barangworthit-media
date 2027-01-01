@@ -1,5 +1,5 @@
 // Pertunjukan tiap kekuatan. Tiga film dewa (enam, gunung, jam) mengikuti naskah pemilik; yang lain memakai standar yang sama.
-import{T,Tulang,HITAM,cl,lerp,ss,rnd,pilih,hash}from'../kh/bentuk.js?v=81';import{UNSUR,DAFTAR as KHO,buatKhodam}from'../kh/khodam.js?v=81';import{buatBadan}from'./badan.js?v=81';
+import{T,Tulang,HITAM,cl,lerp,ss,rnd,pilih,hash}from'../kh/bentuk.js?v=82';import{UNSUR,DAFTAR as KHO,buatKhodam}from'../kh/khodam.js?v=82';import{buatBadan}from'./badan.js?v=82';
 const S=Math.sin,C=Math.cos,PI=Math.PI;
 export const TANAH={api:4,air:2,angin:0,batu:1,racun:6,daun:5,es:3,petir:7,cahaya:9,gelap:10,semesta:8,dewa:9},LANGITU={api:'abu',air:'laut',angin:'siang',batu:'senja',racun:'badai',daun:'hutan',es:'es',petir:'badai',cahaya:'emas',gelap:'merah',semesta:'semesta',dewa:'emas'};
 export function Film(D,FX,K,X){/* X: {dt, ls, sx, angka, judul, judulOff, pemain} */

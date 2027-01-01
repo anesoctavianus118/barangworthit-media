@@ -1,5 +1,5 @@
 // Alat kehancuran untuk film jurus: tanah berganti dunia, tsunami, gunung, jam emas, puyuh, hutan, basalt, lubang hitam, hujan beku, …
-import{T,Tulang,NYALA,BAHAN,cl,lerp,ss,hash,rnd,pilih}from'../kh/bentuk.js?v=81';
+import{T,Tulang,NYALA,BAHAN,cl,lerp,ss,hash,rnd,pilih}from'../kh/bentuk.js?v=82';
 const S=Math.sin,C=Math.cos,PI=Math.PI,_m=new T.Matrix4,_q=new T.Quaternion,_e=new T.Euler,_s=new T.Vector3,_p=new T.Vector3,_c=new T.Color,NOL=new T.Matrix4().makeScale(0,0,0);
 const BIS=`float h1(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}float n2(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h1(i),h1(i+vec2(1.,0.)),f.x),mix(h1(i+vec2(0.,1.)),h1(i+vec2(1.,1.)),f.x),f.y);}`;
 export function Kuasa(D,FX){const G=D.grup('pentas'),A=[];let Tt=0;const pj=new T.Group;G.add(pj);

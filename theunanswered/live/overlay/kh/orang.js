@@ -1,5 +1,5 @@
 // Avatar balok penonton + Sang Penjaga (kepala lentera) + Kunang (kunang-kunang usil).
-import{T,Tulang,cl,lerp,ss,hash}from'./bentuk.js?v=81';
+import{T,Tulang,cl,lerp,ss,hash}from'./bentuk.js?v=82';
 const S=Math.sin,C=Math.cos,PI=Math.PI,KULIT=['#ffd8b0','#f0b888','#d8935e','#a8683c','#7a4a2c','#ffe4c8'],RB=['#2a1c18','#4a2c1a','#1a1a24','#8a4a1e','#e8b04a','#d84a3a','#5a7ae8','#e87ab8'],BJ=['#ff5a5a','#3a8aff','#ffb92e','#4ac86a','#a85aff','#ff7ab8','#2ac8c8','#f4f4ff','#3a3a4e','#ff8a3a'],CL=['#2a3a6a','#3a3a44','#6a4a34','#4a6ad8','#1e2a3a','#8a8aa0'];
 const gl=(c,k)=>'#'+new T.Color(c).multiplyScalar(k).getHexString();
 export function buatOrang(id){const h=hash(id),P=(a,k)=>a[(h>>>k)%a.length],ku=P(KULIT,1),rb=P(RB,4),bj=P(BJ,7),cl_=P(CL,11),cw=(h>>>14)&1,gy=(h>>>15)%5,ak=(h>>>18)%6,R=new Tulang,bd=R.anak(0,.98,0),kp=bd.anak(0,.72,0),ln=[],kk=[];
