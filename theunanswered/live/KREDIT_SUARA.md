@@ -16,3 +16,7 @@ Api unggun "Campfire sound ambience.ogg" — Glaneur de sons (CC BY 3.0); jangkr
 - genderang: sintetis buatan sendiri.
 - Huruf overlay/Crimson.ttf: Crimson Text (SIL Open Font License 1.1).
 - jurus1–15.mp3 (alat/sfx_jurus.py): campuran dari rekaman di atas (petir, ledakan Fg2 [PD], puing/batu/pedang/salju/kaca Gravity Sound [CC BY 4.0], angin W.carter [CC BY-SA 4.0], angin Tvabutzku1234 [CC0], api Glaneur de sons [CC BY 3.0] & Dma62 [CC0], badai salju Fabricio Cardenas, ranting stephan, derit ezwa [PD]) + sub/riser sintetis. Karena memuat bahan CC BY-SA, jurus1–12.mp3 berlisensi CC BY-SA 4.0. Rincian: ../sfx_lib/LISENSI.md
+
+## ADU KEKUATAN (ku/)
+- `ku/v/` ucapan: suara AI Supertonic 3 (bobot Open RAIL-M), dijalankan sendiri lewat sherpa-onnx. Diberi tahu di layar: "suara dibuat dengan AI".
+- `ku/s/` efek: sintesis sendiri (alat/sfx_kuasa.py) dicampur rekaman di `sfx/` yang sumbernya tercantum di atas.
