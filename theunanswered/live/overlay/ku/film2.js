@@ -1,5 +1,5 @@
 // Jurus racikan: pembuka, raksasa muncul, satu sampai lima serangan utama (d.r, misal 'jatuh:palu+hujan:pedang'), raksasa hancur, pose akhir.
-import{T,Tulang,HITAM,cl,lerp,ss,rnd,pilih,hash}from'../kh/bentuk.js?v=84';import{UNSUR}from'../kh/khodam.js?v=84';import{buatBadan}from'./badan.js?v=84';import{ANGKA}from'./daftar.js?v=84';
+import{T,Tulang,HITAM,cl,lerp,ss,rnd,pilih,hash}from'../kh/bentuk.js?v=85';import{UNSUR}from'../kh/khodam.js?v=85';import{buatBadan}from'./badan.js?v=85';import{ANGKA}from'./daftar.js?v=85';
 const S=Math.sin,C=Math.cos,PI=Math.PI,cm=(a,b,k)=>'#'+new T.Color(a).lerp(new T.Color(b),k).getHexString(),L1={logam:1};
 /* ---- benda raksasa (tinggi ±2 satuan, berpusat di 0) ---- */
 export function benda(n,w='#ffb92e',w2='#ffffff'){const t=new Tulang(null),k=(...a)=>t.kotak(...a),B='#dfe6f2',K='#6a4428',D_='#3a3a48';const gd=cm(w,'#000000',.45);

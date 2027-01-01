@@ -1,5 +1,5 @@
 // Tubuh petarung ala Roblox + kostum tiap kekuatan + pose berbobot (ancang-ancang, pukul, reda).
-import{T,Tulang,NYALA,cl,lerp,ss,hash,rnd}from'../kh/bentuk.js?v=84';
+import{T,Tulang,NYALA,cl,lerp,ss,hash,rnd}from'../kh/bentuk.js?v=85';
 const S=Math.sin,C=Math.cos,PI=Math.PI,KULIT=['#ffd8b0','#f0b888','#d8935e','#a8683c','#7a4a2c','#ffe4c8'],RB=['#2a1c18','#4a2c1a','#1a1a24','#8a4a1e','#e8b04a','#d84a3a','#5a7ae8','#e87ab8'],BJ=['#ff5a5a','#3a8aff','#ffb92e','#4ac86a','#a85aff','#ff7ab8','#2ac8c8','#f4f4ff','#3a3a4e','#ff8a3a'],CL=['#2a3a6a','#3a3a44','#6a4a34','#4a6ad8','#1e2a3a','#8a8aa0'];
 const gl=(c,k)=>'#'+new T.Color(c).multiplyScalar(k).getHexString(),cm=(a,b,k)=>'#'+new T.Color(a).lerp(new T.Color(b),k).getHexString();
 /* pose: sudut sendi. bd=[x miring,y putar,z guling], kp kepala, aL/aR lengan [x,y,z], eL/eR siku, hL/hR paha [x,z], kL/kR lutut, y tinggi */

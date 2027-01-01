@@ -1,12 +1,12 @@
 // ADU KHODAM — antre, siluet berputar di kegelapan, BAM khodam muncul, lalu diadu merebut takhta.
-import{T,HITAM,cl,lerp,ss,rnd,pilih,hash,pantul}from'./bentuk.js?v=84';import{DAFTAR,TK,UNSUR,buatKhodam}from'./khodam.js?v=84';import{buatOrang,buatPenjaga,buatKunang}from'./orang.js?v=84';import{Efek}from'./efek.js?v=84';import{Dunia}from'./dunia.js?v=84';
+import{T,HITAM,cl,lerp,ss,rnd,pilih,hash,pantul}from'./bentuk.js?v=85';import{DAFTAR,TK,UNSUR,buatKhodam}from'./khodam.js?v=85';import{buatOrang,buatPenjaga,buatKunang}from'./orang.js?v=85';import{Efek}from'./efek.js?v=85';import{Dunia}from'./dunia.js?v=85';
 const q=new URLSearchParams(location.search),TES=q.has('tes'),C=window.CFG||{},$=i=>document.getElementById(i),S=Math.sin,PI=Math.PI;
 const D=Dunia($('gl'),+q.get('kual')||1),FX=Efek(D.W);const tx=(e,s)=>{if(e.textContent!==s)e.textContent=s};
 {const u=()=>{const a=innerWidth/1080,b=innerHeight/1920;$('s').style.transform=Math.abs(a/b-1)<.12?`scale(${a},${b})`:`scale(${Math.min(a,b)})`};u();addEventListener('resize',u)}
 /* ---- suara ---- */
 const A=TES?null:new(window.AudioContext||window.webkitAudioContext)();const BF={},NS='tik wus wus2 jantung naik bam0 bam1 bam2 bam3 bam4 bam5 raung0 raung1 raung2 raung3 pukul0 pukul1 pukul2 ultimate hadiah menang kalah sorak masuk bip tantang lagu_balai lagu_arena'.split(' ');let vol,mus;
 if(A){vol=A.createGain();mus=A.createGain();mus.gain.value=.0;const L=A.createDynamicsCompressor();L.threshold.value=-3;L.knee.value=2;L.ratio.value=16;L.attack.value=.002;L.release.value=.1;vol.connect(L);mus.connect(L);L.connect(A.destination);const bg=()=>{if(A.state!=='running')A.resume().catch(()=>{})};bg();setInterval(bg,2000);addEventListener('pointerdown',bg);
- for(const n of NS)fetch('kh/s/'+n+'.mp3?v=84').then(r=>r.arrayBuffer()).then(b=>A.decodeAudioData(b)).then(b=>{BF[n]=b}).catch(()=>{})}
+ for(const n of NS)fetch('kh/s/'+n+'.mp3?v=85').then(r=>r.arrayBuffer()).then(b=>A.decodeAudioData(b)).then(b=>{BF[n]=b}).catch(()=>{})}
 const JD={};function sx(n,v=.8,r=1,t=0,jd=.03){if(TES){(window.SXL??=[]).push([Tk,n,v,r,t]);return}if(!A||A.state!=='running'||!BF[n])return;const w=A.currentTime;if(w-(JD[n]??-9)<jd)return;JD[n]=w;const s=A.createBufferSource(),g=A.createGain();s.buffer=BF[n];s.playbackRate.value=r;g.gain.value=v;s.connect(g).connect(vol);s.start(w+t);return s}
 let lg=null,lgN='',mV=.3,mT=.3;function lagu(n){if(lgN===n)return;lgN=n;if(TES)(window.SXL??=[]).push([Tk,'*'+n,1,1,0]);if(!A)return;const k=()=>{if(lgN!==n)return;if(!BF[n]||A.state!=='running')return setTimeout(k,400);if(lg){const o=lg;o.g.gain.setTargetAtTime(0,A.currentTime,.25);setTimeout(()=>o.s.stop(),1500)}const s=A.createBufferSource(),g=A.createGain();s.buffer=BF[n];s.loop=true;g.gain.value=0;g.gain.setTargetAtTime(1,A.currentTime,.4);s.connect(g).connect(mus);s.start();lg={s,g}};k()}
 /* suara Sang Penjaga: rekaman yang sudah ada (nama & sapaan); kalimat lain pakai bunyi bip */
